@@ -292,12 +292,12 @@ ask_until() {
   done
 }
 
-# ask_default VAR PROMPT DEFAULT CHECK PROBLEM: like ask_until, with a public default that Enter accepts (the value
-# saved by an earlier run wins over DEFAULT).
+# ask_default VAR PROMPT DEFAULT CHECK PROBLEM [live]: like ask_until, with a public default that Enter accepts (the
+# value saved by an earlier run wins over DEFAULT, unless DEFAULT is live: read just now from the service itself).
 ask_default() {
-  local var=$1 prompt=$2 default=$3 check=$4 problem=$5 current input tries=0
+  local var=$1 prompt=$2 default=$3 check=$4 problem=$5 live=${6:-} current input tries=0
   current=$(_existing "$var" || true)
-  [[ -n "$current" ]] && default=$current
+  if [[ -n "$current" && ( -z "$live" || -z "$default" ) ]]; then default=$current; fi
   while :; do
     if [[ -n "$default" ]]; then
       printf '  %s%s%s %s[Enter for %s]%s ' "$BOLD" "$prompt" "$RESET" "$DIM" "$default" "$RESET"
@@ -340,7 +340,7 @@ is_r2_credential(){ [[ "$1" =~ ^[A-Za-z0-9]{20,}$ ]]; }
 is_account_id()  { [[ "$1" =~ ^[a-f0-9]{32}$ ]]; }
 is_host()        { [[ "$1" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$ ]]; }
 is_email()       { [[ "$1" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$ ]]; }
-is_part_size()   { [[ "$1" =~ ^[1-9][0-9]*$ ]] && (( $1 <= 200 )); }
+is_part_size()   { [[ "$1" =~ ^[1-9][0-9]*$ ]] && (( $1 <= 400 )); }
 is_optional_https(){ [[ -z "$1" || "$1" =~ ^https://[^[:space:]]+$ ]]; }
 is_optional_secret(){ [[ -z "$1" || ${#1} -ge 16 ]]; }
 
@@ -399,7 +399,15 @@ convex() {
 convex_env_set() { convex env set "$1" || die "Convex refused to set $1; run the wizard again to retry this stage."; }
 convex_env_put() { printf '%s' "$2" | convex_env_set "$1"; }
 
-convex_env_names() { convex env list --names-only 2>/dev/null | grep -oE '^[A-Z][A-Z0-9_]*' || true; }
+# convex_env_names: the names set on the selected deployment; fails, printing nothing, when Convex does not list them,
+# so a failed listing is never read as an empty environment.
+convex_env_names() {
+  local listing
+  listing=$(convex env list --names-only 2>/dev/null) || return 1
+  printf '%s\n' "$listing" | grep -oE '^[A-Z][A-Z0-9_]*' || true
+}
+ENV_LIST_FAILED="Convex did not list the deployment's environment; check npx convex login status and the network, then run again."
+
 
 # has_line TEXT LINE: whether TEXT holds LINE as a whole line. (Never `producer | grep -q`: under pipefail, grep's early
 # exit can fail the producer with SIGPIPE and turn a match into a miss.)
@@ -571,8 +579,8 @@ stage_convex() {
   [[ -n "$site" ]] || site="${url%.convex.cloud}.convex.site"
   say ""
   say "The dashboard shows both addresses under the deployment's Settings → URL & Deploy Key."
-  ask_default IMMERSE_CONVEX_URL "The deployment's address:" "$url" is_https_url "It is https://<name>.convex.cloud."
-  ask_default CONVEX_SITE_URL "Its HTTP actions address:" "$site" is_https_url "It is https://<name>.convex.site."
+  ask_default IMMERSE_CONVEX_URL "The deployment's address:" "$url" is_https_url "It is https://<name>.convex.cloud." live
+  ask_default CONVEX_SITE_URL "Its HTTP actions address:" "$site" is_https_url "It is https://<name>.convex.site." live
   IMMERSE_CONVEX_URL=${IMMERSE_CONVEX_URL%/}
   CONVEX_SITE_URL=${CONVEX_SITE_URL%/}
   write_env IMMERSE_CONVEX_URL "$IMMERSE_CONVEX_URL"
@@ -610,7 +618,7 @@ stage_clerk_keys() {
   say ""
   step "3. The Frontend API URL is on the same page (and in the Convex integration); it is the issuer."
   ask_default CLERK_JWT_ISSUER_DOMAIN "The Frontend API URL:" "$(issuer_from_key "$IMMERSE_CLERK_PUBLISHABLE_KEY")" \
-    is_https_url "It is https://<instance>.clerk.accounts.dev or your own Clerk domain."
+    is_https_url "It is https://<instance>.clerk.accounts.dev or your own Clerk domain." live
   CLERK_JWT_ISSUER_DOMAIN=${CLERK_JWT_ISSUER_DOMAIN%/}
   write_env CLERK_JWT_ISSUER_DOMAIN "$CLERK_JWT_ISSUER_DOMAIN"
   say ""
@@ -647,7 +655,7 @@ stage_cloudflare_r2() {
   accounts=$(wrangler whoami 2>/dev/null | grep -oE '[a-f0-9]{32}' | sort -u || true)
   say ""
   if [[ $(printf '%s\n' "$accounts" | grep -c .) -eq 1 ]]; then
-    ask_default R2_ACCOUNT_ID "The Cloudflare account ID:" "$accounts" is_account_id "An account ID is 32 hexadecimal characters."
+    ask_default R2_ACCOUNT_ID "The Cloudflare account ID:" "$accounts" is_account_id "An account ID is 32 hexadecimal characters." live
   else
     step "Your Cloudflare accounts (from npx wrangler whoami):"
     wrangler whoami 2>/dev/null | sed 's/^/    /' || true
@@ -734,8 +742,8 @@ stage_join_worker() {
   say "One Worker serves the join page, the web album and Apple's association file (SETUP.md step 4a)."
   say "It holds no bucket credential; it asks Convex, proving itself with a secret both sides share."
   say ""
-  note "ALBUM_PART_PICTURES: pictures per part of the album's download; 20 on Cloudflare's free plan, up to 200 on a paid one."
-  ask_default ALBUM_PART_PICTURES "Pictures per album part:" 20 is_part_size "A whole number from 1 to 200."
+  note "ALBUM_PART_PICTURES: pictures per part of the album's download; 20 on Cloudflare's free plan, up to 400 on a paid one."
+  ask_default ALBUM_PART_PICTURES "Pictures per album part:" 20 is_part_size "A whole number from 1 to 400."
   write_env ALBUM_PART_PICTURES "$ALBUM_PART_PICTURES"
 
   local draft="$WORK_DIR/wrangler.jsonc"
@@ -777,7 +785,9 @@ stage_convex_env() {
   convex_env_set APNS_PRIVATE_KEY < "$APNS_P8_PATH"
 
   # JOIN_CODE_SECRET derives every Join Code: once events exist, changing it breaks every printed code and link.
-  if has_line "$(convex_env_names)" JOIN_CODE_SECRET; then
+  local names
+  names=$(convex_env_names) || die "$ENV_LIST_FAILED JOIN_CODE_SECRET was left as it is."
+  if has_line "$names" JOIN_CODE_SECRET; then
     ok "JOIN_CODE_SECRET is already set; it is never changed (SETUP.md step 5)"
   else
     local JOIN_CODE_SECRET
@@ -876,17 +886,20 @@ stage_verify() {
       failures+=("The deployment did not answer accounts:me; run --redo push (or --redo convex).")
     fi
     local names missing=()
-    names=$(convex_env_names)
-    for key in "${REQUIRED_CONVEX_ENV[@]}"; do
-      has_line "$names" "$key" || missing+=("$key")
-    done
-    if (( ${#missing[@]} == 0 )); then
-      ok "the deployment's environment has all ${#REQUIRED_CONVEX_ENV[@]} values Stages 1 to 3 need"
+    if names=$(convex_env_names); then
+      for key in "${REQUIRED_CONVEX_ENV[@]}"; do
+        has_line "$names" "$key" || missing+=("$key")
+      done
+      if (( ${#missing[@]} == 0 )); then
+        ok "the deployment's environment has all ${#REQUIRED_CONVEX_ENV[@]} values Stages 1 to 3 need"
+      else
+        failures+=("The deployment's environment lacks ${missing[*]}.")
+      fi
+      if ! has_line "$names" SUPPORT_REPORT_WEBHOOK_URL; then
+        warn "No support relay yet: reports wait on the server (stage support-relay)."
+      fi
     else
-      failures+=("The deployment's environment lacks ${missing[*]}.")
-    fi
-    if ! has_line "$names" SUPPORT_REPORT_WEBHOOK_URL; then
-      warn "No support relay yet: reports wait on the server (stage support-relay)."
+      failures+=("$ENV_LIST_FAILED")
     fi
   else
     failures+=("No Convex deployment is known; run --redo convex.")

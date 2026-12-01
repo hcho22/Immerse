@@ -50,9 +50,10 @@ if args[:1] == ["convex"]:
     elif a[:2] == ["project", "create"]:
         pass
     elif a[:2] == ["deployment", "create"]:
+        name = open(path("next-deployment")).read() if os.path.exists(path("next-deployment")) else "__DEPLOYMENT__"
         with open(".env.local", "w") as env:
-            env.write("CONVEX_DEPLOYMENT=dev:__DEPLOYMENT__ # team: t, project: immerse\n")
-            env.write("CONVEX_URL=https://__DEPLOYMENT__.convex.cloud\n")
+            env.write("CONVEX_DEPLOYMENT=dev:" + name + " # team: t, project: immerse\n")
+            env.write("CONVEX_URL=https://" + name + ".convex.cloud\n")
     elif a[:2] == ["env", "set"]:
         if os.path.basename(os.getcwd()) != "Backend":
             sys.exit("convex env set ran outside Backend")
@@ -60,6 +61,8 @@ if args[:1] == ["convex"]:
         env = load("convex-env"); env[a[2]] = value; save("convex-env", env)
         print("Successfully set " + a[2])
     elif a[:2] == ["env", "list"]:
+        if os.path.exists(path("env-list-fails")):
+            sys.exit("Error: could not reach the deployment")
         print("\n".join(sorted(load("convex-env"))))
     elif a[:1] == ["dev"]:
         open(path("pushed"), "w").close()
@@ -338,6 +341,39 @@ class SetupV2ServicesTests(unittest.TestCase):
         self.assertNotIn("No support relay yet", relay.stdout)
         self.assertIn("✓ support-relay", self.run_wizard([], "--list").stdout)
         self.assert_no_secret_anywhere()
+
+    def test_a_failed_environment_listing_stops_the_stage_and_never_replaces_the_join_code_secret(self):
+        finished = self.run_wizard(self.first_answers() + self.FROM_CLERK_KEYS)
+        self.assertEqual(finished.returncode, 0, finished.stdout + finished.stderr)
+        join_code_secret = self.stub("convex-env")["JOIN_CODE_SECRET"]
+        open(os.path.join(self.state, "env-list-fails"), "w").close()
+
+        checked = self.run_wizard(["", ""])
+        self.assertEqual(checked.returncode, 1, checked.stdout + checked.stderr)
+        self.assertIn("Convex did not list the deployment's environment", checked.stdout)
+        self.assertNotIn("lacks", checked.stdout)
+
+        stopped = self.run_wizard(["", ""], "--redo", "convex-env")
+        self.assertEqual(stopped.returncode, 1, stopped.stdout + stopped.stderr)
+        self.assertIn("Convex did not list the deployment's environment", stopped.stderr)
+        self.assertEqual(self.stub("convex-env")["JOIN_CODE_SECRET"], join_code_secret,
+                         "JOIN_CODE_SECRET must never change")
+        self.assertNotIn("✓ convex-env", self.run_wizard([], "--list").stdout)
+        self.assert_no_secret_anywhere()
+
+    def test_a_redone_convex_stage_offers_the_newly_selected_deployment_not_the_saved_one(self):
+        finished = self.run_wizard(self.first_answers() + self.FROM_CLERK_KEYS)
+        self.assertEqual(finished.returncode, 0, finished.stdout + finished.stderr)
+        with open(os.path.join(self.state, "next-deployment"), "w") as file:
+            file.write("brave-heron-456")
+
+        redone = self.run_wizard(["", "n", "", "", ""], "--redo", "convex")
+        self.assertIn("[Enter for https://brave-heron-456.convex.cloud]", redone.stdout)
+        self.assertIn("[Enter for https://brave-heron-456.convex.site]", redone.stdout)
+        with open(self.progress) as file:
+            progress = file.read().splitlines()
+        self.assertIn("IMMERSE_CONVEX_URL=https://brave-heron-456.convex.cloud", progress)
+        self.assertIn("CONVEX_SITE_URL=https://brave-heron-456.convex.site", progress)
 
     def test_the_check_names_what_is_missing_and_keeps_the_stages(self):
         finished = self.run_wizard(self.first_answers() + self.FROM_CLERK_KEYS)
