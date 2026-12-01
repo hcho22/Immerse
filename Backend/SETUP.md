@@ -11,6 +11,17 @@ Stage 4 adds step 10 (App Store Connect: the Roll packs, the In-App Purchase key
 Each step names the values it produces and where they go.
 Where a vendor's dashboard has moved since 2026-11-22, the vendor's own page linked in the step is the authority.
 
+## The guided script
+
+`bash Scripts/setup-v2-services.sh`, run from the repository's root on the Mac that builds for the iPhones, walks through steps 1, 1a, 2, 3, 4, 4a, 5, 5a, 6 and 7 in that order.
+It does itself what Convex's and Cloudflare's command-line tools can do once the captain has logged in to them in the browser (the Convex project, its development deployment, its environment and the push; the R2 bucket and the join page's Worker; every generated secret), and pauses with the exact dashboard steps, links and values to copy where only the captain's own login can act (Apple Developer, Clerk, Google Cloud, Cloudflare's R2 token and the join host's domain).
+It writes `Backend/worker/wrangler.jsonc`, `App/Immerse/Config/Server.local.xcconfig` and `Backend/.env.local` (which Convex's CLI writes to select the deployment), refusing to start unless git ignores all three.
+Secrets are read with hidden prompts or from the push key's own `.p8` file and go only to the Convex deployment's environment and the Worker's secrets, never to the terminal, a log or a file.
+Progress, stage marks and public values only, is kept outside the repository, in `~/.local/state/immerse/setup-v2-services.state` (or under `$XDG_STATE_HOME`): a run stopped anywhere resumes at the stage it stopped in, a finished stage is skipped, `--list` shows each stage and whether it is done, and `--redo <stage>` runs one again.
+It ends with a check: the deployment answers with the functions pushed and has every value of step 5, the configuration file sets every key of step 7 and the app's own rule (`ServerConfiguration` in `Packages/ImmerseServer`, compiled from its source) accepts it, publishable key included, and the join host serves Apple's association file.
+Step 8 (after the Host signs up), step 9 (after a build of the **ImmerseWithClip** scheme is uploaded) and step 10 (after the pricing decision) are left for later, and the script says so when it ends.
+`Scripts/Tests/test_setup_v2_services.py` runs it end to end against stand-ins for the vendors' tools.
+
 ## Before you start
 
 1. **Clerk's plan: the free Hobby plan (open check OC-8, the captain's decision of 2026-11-23).**
@@ -59,6 +70,7 @@ It needs identifiers of its own, which only the account's owner can create; noth
 2. Note the development deployment's address, `https://<name>.convex.cloud`, which the app needs as `IMMERSE_CONVEX_URL`, and its site address, `https://<name>.convex.site`, which receives Clerk's webhook.
 3. Create a deploy key for the deployment (Settings, Deploy Keys); it lets a Mac push the functions with `npx convex deploy` from `Backend/`.
    It is a secret: keep it in the Mac's environment as `CONVEX_DEPLOY_KEY`.
+   The guided script needs none: it creates the deployment with `npx convex deployment create --type dev --default --select`, which records it in the git-ignored `Backend/.env.local`, and sets the environment and pushes with the captain's Convex login.
 4. The functions are pushed in step 6, after the environment is set, because `auth.config.ts` reads `CLERK_JWT_ISSUER_DOMAIN` at push time.
 
 ## 3. Clerk: the application, its sign-in methods and the link to Convex
@@ -97,6 +109,7 @@ It needs identifiers of its own, which only the account's owner can create; noth
 
    A Cloudflare Worker or Pages site on the operator's zone can serve it; Apple's CDN fetches it when the app is installed ([Apple: supporting associated domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains)).
    Until step 4a, the link opened on a device without Immerse finds no page there; Stage 2's guests install the full app first.
+   The guided script deploys step 4a's Worker at once, so it never makes this file by hand.
 
 ## 4a. Cloudflare: the join page and the web album (Stage 3)
 
@@ -177,6 +190,8 @@ Restrict sandbox crediting before any public TestFlight link or public launch.
 `APPLE_ROOT_CA_PEM` and `APP_STORE_API_ORIGIN` stay unset: only the tests set them, to a certificate chain and an App Store Server API stand-in of their own; the server pins Apple Root CA - G3 itself (`convex/lib/appleSigned.ts`).
 A pack's Rolls are fixed in each purchase's record when the server first sees it, so changing `ROLL_PACKS` later never changes what an earlier purchase credited or what its refund removes; a product taken out of `ROLL_PACKS` is no longer sold, and a purchase of it that the server has not yet seen waits, unfinished on the iPhone, until the product is named again.
 
+The guided script generates `JOIN_CODE_SECRET` only while the deployment has none, and `WEB_GATEWAY_SECRET` afresh on the deployment and the Worker together; for the support relay it takes the signing secret the relay already keeps, rather than making one the relay would then need to be given.
+
 `JOIN_CODE_SECRET` derives every event's Join Code (`convex/lib/joinCode.ts`); the database keeps only each code's verifier.
 **Never change it once events exist**: every printed code and link would stop working.
 
@@ -189,6 +204,7 @@ Convex posts each report, as JSON, to `SUPPORT_REPORT_WEBHOOK_URL`, signed with 
 The relay is any small endpoint the operator runs that checks the signature and forwards the report to the support address by email: for example a Cloudflare Worker with Email Routing's send binding, or an email provider's inbound webhook.
 The body carries `type` (`picture.reported`), `reportId`, `eventId`, `eventTitle`, `hostLeft`, `pictureId`, `pictureState`, `reason`, `reportedAt` (milliseconds) and `reporter` (an opaque membership id, never a name).
 The support address itself goes only into the relay and the app's `IMMERSE_SUPPORT_ADDRESS` (step 7), never into the repository.
+Hosting works without the relay: until it is set, each report waits on the server, `support:openReports` lists it, and the guided script asks for the relay again on each run.
 Support answers from these commands, with the deployment's key:
 
 ```sh
@@ -205,6 +221,7 @@ npm ci --prefix Backend
 ```
 
 The push checks the schema and type-checks the functions.
+The guided script pushes to the deployment `Backend/.env.local` selects with `npx convex dev --once --typecheck enable --codegen disable`, which leaves the committed `convex/_generated` as it is; `npx convex deploy` without a deploy key targets the project's production deployment instead.
 
 ## 7. The app's configuration on the Mac that builds for the iPhones
 
