@@ -213,9 +213,9 @@ final class HostingSession {
 
     static func words(for error: Error) -> String {
         switch error as? ServerError {
-        case .unreachable: return "Immerse could not reach its server. Check the connection and try again."
+        case .unreachable: return "Immersia could not reach its server. Check the connection and try again."
         case .refused(.accountDeleted): return "This Account was deleted. Sign in again to make a new one."
-        case .refused, .failed: return "Something went wrong on Immerse's server. Try again."
+        case .refused, .failed: return "Something went wrong on Immersia's server. Try again."
         case nil:
             if let signInError = error as? HostSignInError { return signInError.words }
             return "Sign-in did not finish. Try again."

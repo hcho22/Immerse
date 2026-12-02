@@ -156,7 +156,7 @@ final class GroupFilms {
             try FileManager.default.createDirectory(at: placesURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             try JSONEncoder().encode(places).write(to: placesURL, options: .atomic)
         } catch {
-            notice = "Immerse could not save this iPhone's Group Films. Free space and try again."
+            notice = "Immersia could not save this iPhone's Group Films. Free space and try again."
         }
     }
 
@@ -456,7 +456,7 @@ final class GroupFilms {
         let done = await run {
             try await self.server.report(eventID: eventID, pictureID: pictureID, reason: reason, as: try self.caller(for: place))
         }
-        if done { notice = "Thank you. The Host and Immerse's support have the report." }
+        if done { notice = "Thank you. The Host and Immersia's support have the report." }
         return done
     }
 

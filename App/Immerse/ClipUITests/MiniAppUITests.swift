@@ -67,7 +67,7 @@ final class MiniAppUITests: ScreenTestCase {
         XCTAssertTrue(app.staticTexts["group-event-title"].exists(within: 10))
         XCTAssertTrue(app.staticTexts["27 of 27 exposures left"].exists(within: 5))
         XCTAssertTrue(app.buttons["group-open-camera"].exists)
-        XCTAssertTrue(text(app, containing: "Installing Immerse keeps your place").exists, "An unsigned mini-app guest is told where their place lives")
+        XCTAssertTrue(text(app, containing: "Installing Immersia keeps your place").exists, "An unsigned mini-app guest is told where their place lives")
         XCTAssertFalse(app.buttons["group-claim"].exists, "Signing in is the full app's")
         XCTAssertFalse(text(app, containing: "Your Group Film").exists, "Hosting is the full app's")
         keep(app, "MiniApp-event-page")
@@ -110,7 +110,7 @@ final class MiniAppUITests: ScreenTestCase {
         XCTAssertTrue(count.exists(within: 10))
         XCTAssertEqual(count.label, "1 waiting to send, 0 sent")
         XCTAssertFalse(app.staticTexts["All your pictures are sent"].exists)
-        XCTAssertTrue(text(app, containing: "Keep Immerse open until all your pictures are sent, or come back through the same link.").exists)
+        XCTAssertTrue(text(app, containing: "Keep Immersia open until all your pictures are sent, or come back through the same link.").exists)
         keep(app, "MiniApp-waiting")
     }
 
@@ -120,7 +120,7 @@ final class MiniAppUITests: ScreenTestCase {
         XCTAssertTrue(pictures.firstMatch.exists(within: 15), "Opened with no link, the mini-app shows the event's album")
         XCTAssertEqual(pictures.count, 3)
         XCTAssertTrue(app.descendants(matching: .any)["group-album-gap"].exists)
-        let invitation = text(app, containing: "Get Immerse to be told when a Film is ready")
+        let invitation = text(app, containing: "Get Immersia to be told when a Film is ready")
         scrollUp(app, until: invitation)
         XCTAssertTrue(invitation.exists, "The invitation to install the full app")
         XCTAssertTrue(text(app, containing: "This mini-app saves one picture at a time, through the share sheet.").exists)

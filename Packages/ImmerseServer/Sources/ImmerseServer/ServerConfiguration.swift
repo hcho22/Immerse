@@ -1,6 +1,6 @@
 import Foundation
 
-/// Where Immerse's server is, and the Clerk instance Hosts sign in with (v2 PRD section 9).
+/// Where Immersia's server is, and the Clerk instance Hosts sign in with (v2 PRD section 9).
 ///
 /// Both come from the app's Info.plist, which takes them from an untracked build configuration file
 /// (`App/Immerse/Config/Server.local.xcconfig`; `Backend/SETUP.md`). A build without them, such as every build made from

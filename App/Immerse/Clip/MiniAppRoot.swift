@@ -13,8 +13,8 @@ struct MiniAppRoot: View {
         } else if let groupFilms = miniApp.groupFilms {
             MiniAppEvents(groupFilms: groupFilms)
         } else {
-            MiniAppMessage(symbol: "qrcode.viewfinder", title: "Immerse",
-                           message: "This mini-app could not start on this iPhone. Install Immerse to join.",
+            MiniAppMessage(symbol: "qrcode.viewfinder", title: "Immersia",
+                           message: "This mini-app could not start on this iPhone. Install Immersia to join.",
                            identifier: "mini-app-unavailable")
         }
     }
@@ -80,7 +80,7 @@ private struct MiniAppEvents: View {
                 .padding(.horizontal, Orbit.gutter).padding(.vertical, 16)
             }
             .orbitGround()
-            .navigationTitle("Immerse").toolbarTitleDisplayMode(.inline)
+            .navigationTitle("Immersia").toolbarTitleDisplayMode(.inline)
         }
     }
 }
@@ -93,11 +93,11 @@ private struct MiniAppHandedOver: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            MiniAppMessage(symbol: "arrow.up.forward.app", title: "Continue in Immerse",
-                           message: "Immerse is installed on this iPhone. Your place, your Roll and your pictures are there, with any still waiting to send.",
+            MiniAppMessage(symbol: "arrow.up.forward.app", title: "Continue in Immersia",
+                           message: "Immersia is installed on this iPhone. Your place, your Roll and your pictures are there, with any still waiting to send.",
                            identifier: "mini-app-handed-over")
             if let link {
-                Button("Open Immerse") { openURL(link) }
+                Button("Open Immersia") { openURL(link) }
                     .primaryAction()
                     .frame(maxWidth: 260)
                     .accessibilityIdentifier("mini-app-open-immerse")

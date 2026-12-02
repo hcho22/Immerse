@@ -1,9 +1,9 @@
 // Reporting a picture (v2 PRD V2-FR-54, OQ-12): after the reveal any guest can report a picture they think is
 // inappropriate or unsafe. The report reaches the Host in the app (`hosting:view` lists it, never with its reporter) and
-// Immerse's support address, through the relay the operator configures: the server posts each report, signed, to
+// Immersia's support address, through the relay the operator configures: the server posts each report, signed, to
 // SUPPORT_REPORT_WEBHOOK_URL, which forwards it to the support address (Backend/SETUP.md). The address itself is
 // configuration and is never committed. A report removes nothing by itself; the Host or support removes a picture.
-// Immerse's operator answers reports within 48 hours (OQ-12, answered 2026-11-23); `support:openReports` lists the
+// Immersia's operator answers reports within 48 hours (OQ-12, answered 2026-11-23); `support:openReports` lists the
 // ones past it.
 import { v } from "convex/values";
 import { internal } from "./_generated/api";

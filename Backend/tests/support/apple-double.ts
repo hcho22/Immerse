@@ -35,7 +35,7 @@ export async function makeChain(options: { leafMarker?: boolean; intermediateMar
   const rootKeys = await keys();
   const root = await x509.X509CertificateGenerator.createSelfSigned({
     serialNumber: "01",
-    name: "CN=Test Root CA, O=Immerse tests",
+    name: "CN=Test Root CA, O=Immersia tests",
     notBefore,
     notAfter,
     signingAlgorithm: ALGORITHM,
@@ -45,7 +45,7 @@ export async function makeChain(options: { leafMarker?: boolean; intermediateMar
   const intermediateKeys = await keys();
   const intermediate = await x509.X509CertificateGenerator.create({
     serialNumber: "02",
-    subject: "CN=Test WWDR CA, O=Immerse tests",
+    subject: "CN=Test WWDR CA, O=Immersia tests",
     issuer: root.subject,
     notBefore,
     notAfter,
@@ -60,7 +60,7 @@ export async function makeChain(options: { leafMarker?: boolean; intermediateMar
   const leafKeys = await keys();
   const leaf = await x509.X509CertificateGenerator.create({
     serialNumber: "03",
-    subject: "CN=Test StoreKit Signing, O=Immerse tests",
+    subject: "CN=Test StoreKit Signing, O=Immersia tests",
     issuer: intermediate.subject,
     notBefore,
     notAfter,

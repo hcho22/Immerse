@@ -86,7 +86,7 @@ final class MiniApp {
 /// across phones is in the full app (V2-FR-04).
 @MainActor
 private final class NoSignIn: HostSignIn {
-    private static let unavailable = HostSignInError(words: "Signing in is in the Immerse app.")
+    private static let unavailable = HostSignInError(words: "Signing in is in the Immersia app.")
     var hasSession: Bool { false }
     var sessionIsKnown: Bool { true }
     var suggestedDisplayName: String? { nil }

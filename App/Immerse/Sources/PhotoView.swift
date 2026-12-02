@@ -377,7 +377,7 @@ struct PhotoView: View {
             }
             .safeAreaBar(edge: .bottom) {
                 // Darkroom, white, and Discard, as labelled round actions (H03). An event Roll's print has neither: event
-                // pictures are never edited in Immerse (v2 PRD section 2.2), and its shooter withdraws rather than discards.
+                // pictures are never edited in Immersia (v2 PRD section 2.2), and its shooter withdraws rather than discards.
                 if eventShooting == nil {
                 HStack(spacing: 48) {
                     Button("Darkroom", systemImage: "slider.horizontal.3") { editing = true }

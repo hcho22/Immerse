@@ -693,9 +693,9 @@ struct OriginalChoiceView: View {
                         OrbitSectionLabel(heading).padding(.top, 4)
                         VStack(spacing: 10) {
                             // A revealed print is saved as soon as its choice is confirmed, so its rows say what happens now.
-                            OrbitRadioRow(title: startsDevelopment ? "Save Originals to Photos after reveal" : "Save to Photos, then remove from Immerse",
+                            OrbitRadioRow(title: startsDevelopment ? "Save Originals to Photos after reveal" : "Save to Photos, then remove from Immersia",
                                           selected: choice == true) { choice = true }
-                            OrbitRadioRow(title: startsDevelopment ? "Remove originals after verified Development" : "Remove from Immerse without saving",
+                            OrbitRadioRow(title: startsDevelopment ? "Remove originals after verified Development" : "Remove from Immersia without saving",
                                           selected: choice == false) { choice = false }
                         }
                         .accessibilityElement(children: .contain)
