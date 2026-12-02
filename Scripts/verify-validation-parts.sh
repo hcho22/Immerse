@@ -48,13 +48,13 @@ for name in $mac_probes $built_probes; do
     [ -f "Probes/$name/Package.swift" ] || fail "Probes/$name is listed as a package and has no Package.swift"
 done
 
-for target in $(test_targets App/Immerse/project.yml); do
+for target in $(test_targets App/Immersia/project.yml); do
     listed "$target" "$app_unit_test_target $app_screen_test_target $mini_app_screen_test_target" \
         || fail "the app's test target $target belongs to no part"
 done
 for target in $app_unit_test_target $app_screen_test_target $mini_app_screen_test_target; do
-    listed "$target" "$(test_targets App/Immerse/project.yml | tr '\n' ' ')" \
-        || fail "validation selects the app's test target $target, which App/Immerse/project.yml does not define"
+    listed "$target" "$(test_targets App/Immersia/project.yml | tr '\n' ' ')" \
+        || fail "validation selects the app's test target $target, which App/Immersia/project.yml does not define"
 done
 for target in $(test_targets "Probes/$harness_probe/project.yml"); do
     listed "$target" "$harness_test_targets" || fail "the harness test target $target belongs to no part"
@@ -64,13 +64,13 @@ for target in $harness_test_targets; do
         || fail "harness_test_targets names $target, which the harness project does not define"
 done
 
-screen_suites=$(suites App/Immerse/UITests | tr '\n' ' ')
+screen_suites=$(suites App/Immersia/UITests | tr '\n' ' ')
 flow_suites=""
 for suite in $screen_suites; do
     listed "$suite" "$text_size_suites" || flow_suites="$flow_suites $suite"
 done
 for suite in $text_size_suites $dark_suites; do
-    listed "$suite" "$screen_suites" || fail "validation selects the suite $suite, which App/Immerse/UITests does not define"
+    listed "$suite" "$screen_suites" || fail "validation selects the suite $suite, which App/Immersia/UITests does not define"
 done
 [ -n "$flow_suites" ] || fail "every suite of $app_screen_test_target is a text-size suite, so ui-flows would run nothing"
 

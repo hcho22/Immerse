@@ -93,7 +93,7 @@ final class RecordedReceiptCalls: TrialKeychainCalling, Sendable {
     }
 
     private func allowed(_ service: String) -> Bool {
-        service == configuration.service && service.hasPrefix("com.immerse.validation.receipt035.")
+        service == configuration.service && service.hasPrefix("app.immersiacamera.validation.receipt035.")
     }
 
     private func underlyingRead() -> TrialKeychainRead {

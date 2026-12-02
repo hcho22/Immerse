@@ -43,7 +43,7 @@ class CollectFailureEvidenceTests(unittest.TestCase):
 
     def collect(self, **options):
         return self.sandbox.run(["sh", "Scripts/collect-failure-evidence.sh", "out"], self.fixture, environment={
-            "IMMERSE_EVIDENCE_REPORT_DIRS": self.reports, "IMMERSE_EVIDENCE_FILMS_DIR": self.films}, **options)
+            "IMMERSIA_EVIDENCE_REPORT_DIRS": self.reports, "IMMERSIA_EVIDENCE_FILMS_DIR": self.films}, **options)
 
     def test_keeps_the_decoder_reports_the_filtered_log_and_every_film(self):
         result = self.collect()

@@ -1,0 +1,21 @@
+// Copy to Server.local.xcconfig (ignored by git) and fill in from Backend/SETUP.md. Never commit the filled-in file.
+//
+// xcconfig treats "//" as the start of a comment, so write a URL's "//" as "/$()/".
+IMMERSIA_CONVEX_URL = https:/$()/your-deployment.convex.cloud
+// The Clerk instance's publishable key (pk_test_... or pk_live_...). It is public by design, but stays out of the
+// repository with the rest of the configuration.
+IMMERSIA_CLERK_PUBLISHABLE_KEY = pk_test_REPLACE_ME
+// The host of a Group Film's Join Code link, https://<host>/j/<code>, which the join page serves and the app's associated
+// domain claims (Backend/SETUP.md, step 7). A bare host name.
+IMMERSIA_JOIN_HOST = join.example.com
+// The support address reports go to, shown in the app (OQ-12). Use the operator's own address; never commit it.
+IMMERSIA_SUPPORT_ADDRESS = support@example.com
+// Sign in with Apple, push notifications, Declared Age Range and Associated Domains, which the App ID must have enabled
+// first.
+IMMERSIA_V2_ENTITLEMENTS = Config/ImmersiaV2.entitlements
+// The mini-app (v2 Stage 3; Backend/SETUP.md, step 1a). The App Group must be registered and enabled on both App IDs
+// first, and the App Clip's App ID must exist with its capabilities. Build the ImmersiaWithClip scheme for the app with
+// the App Clip inside it; the Immersia scheme stays the app alone.
+IMMERSIA_APP_GROUP = group.com.example.immersia
+IMMERSIA_CLIP_ENTITLEMENTS = Config/ImmersiaClip.entitlements
+IMMERSIA_V2_WITH_CLIP_ENTITLEMENTS = Config/ImmersiaV2WithClip.entitlements

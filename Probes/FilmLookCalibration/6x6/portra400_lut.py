@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Immerse - 6x6 Medium Format, color Film Stock
+Immersia - 6x6 Medium Format, color Film Stock
 3D LUT generator for a Kodak Portra 400 look (internal Format Reference only;
 never show the film or camera name in the product).
 
@@ -25,7 +25,7 @@ Source labels on every constant:
   [T] tuned by hand on top of the fit; validate against real scans.
 
 Usage:
-    python3 portra400_lut.py                     # app LUT: immerse_6x6_color_scan_applelog_33.cube
+    python3 portra400_lut.py                     # app LUT: immersia_6x6_color_scan_applelog_33.cube
     python3 portra400_lut.py --size 65           # 65^3 app LUT (recommended for log input)
     python3 portra400_lut.py --input srgb        # desktop preview LUT (sRGB photo in)
     python3 portra400_lut.py --look print        # Endura print reference look (QA only)
@@ -168,7 +168,7 @@ def smoothstep(a, b, x):
 
 
 # --------------------------------------------------------------------------
-# The film model (same function for every colour negative stock in Immerse)
+# The film model (same function for every colour negative stock in Immersia)
 # --------------------------------------------------------------------------
 def film(scene709, p):
     """scene-linear Rec.709 (N,3) -> display-linear Rec.709 (N,3)."""
@@ -267,9 +267,9 @@ def build(path=None, look="scan", n=33, input_space="applelog"):
         note = "Input: sRGB-encoded photo (preview use only)."
     out = render_scene709(scene709, look)
     # No film or camera brand names in shipped files (ADR 0015).
-    path = path or f"immerse_6x6_color_{look}_{input_space}_{n}.cube"
+    path = path or f"immersia_6x6_color_{look}_{input_space}_{n}.cube"
     with open(path, "w") as f:
-        f.write(f'TITLE "Immerse 6x6 color - {look}"\n')
+        f.write(f'TITLE "Immersia 6x6 color - {look}"\n')
         f.write(f"# {note} Output: sRGB / Rec.709 display.\n")
         f.write(f"LUT_3D_SIZE {n}\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n")
         for q in out:

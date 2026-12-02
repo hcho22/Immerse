@@ -84,7 +84,7 @@ describe("Stage 1 on Convex's local backend", () => {
   });
 
   test("the iPhone's own Swift client sends a picture-sized file with URLSession, and is refused a sealed read", async () => {
-    // The ImmerseServer package's LocalBackendTests, pointed at these stand-ins; a session token that outlasts the
+    // The ImmersiaServer package's LocalBackendTests, pointed at these stand-ins; a session token that outlasts the
     // Swift build is minted for it.
     // Asynchronously: the Clerk issuer stand-in answers Convex's key requests from this process's event loop.
     let output: string;
@@ -99,12 +99,12 @@ describe("Stage 1 on Convex's local backend", () => {
   }, 900_000);
 
   function runSwift() {
-    return promisify(execFile)("swift", ["test", "--package-path", resolve(import.meta.dirname, "../../Packages/ImmerseServer"), "--filter", "LocalBackendTests"], {
+    return promisify(execFile)("swift", ["test", "--package-path", resolve(import.meta.dirname, "../../Packages/ImmersiaServer"), "--filter", "LocalBackendTests"], {
       env: {
         ...process.env,
-        IMMERSE_LOCAL_CONVEX_URL: backend.url,
-        IMMERSE_LOCAL_SESSION_TOKEN: clerk.sessionToken("user_maya", 30 * 60),
-        IMMERSE_LOCAL_EVENT_ID: eventId,
+        IMMERSIA_LOCAL_CONVEX_URL: backend.url,
+        IMMERSIA_LOCAL_SESSION_TOKEN: clerk.sessionToken("user_maya", 30 * 60),
+        IMMERSIA_LOCAL_EVENT_ID: eventId,
       },
       encoding: "utf8",
       maxBuffer: 16 * 1024 * 1024,

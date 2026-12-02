@@ -49,7 +49,7 @@ printf '%s\n' "$status" > "$OUT/exit.txt"
 if [ -d "$RESULT" ]; then
   xcrun xcresulttool get test-results summary --path "$RESULT" --format json > "$OUT/summary.json"
 fi
-container=$(xcrun simctl get_app_container "$SIM" com.immerse.validation.ReceiptScenarioHarness035 data)
+container=$(xcrun simctl get_app_container "$SIM" app.immersiacamera.validation.ReceiptScenarioHarness035 data)
 if [ -d "$container/Documents/ReceiptScenarios" ]; then
   cp -R "$container/Documents/ReceiptScenarios" "$OUT/scenarios"
 fi

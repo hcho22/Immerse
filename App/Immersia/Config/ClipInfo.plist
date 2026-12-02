@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSAppClip</key>
+	<dict>
+		<key>NSAppClipRequestEphemeralUserNotification</key>
+		<false/>
+		<key>NSAppClipRequestLocationConfirmation</key>
+		<false/>
+	</dict>
+	<key>ImmersiaConvexURL</key>
+	<string>$(IMMERSIA_CONVEX_URL)</string>
+	<key>ImmersiaJoinHost</key>
+	<string>$(IMMERSIA_JOIN_HOST)</string>
+	<key>ImmersiaSupportAddress</key>
+	<string>$(IMMERSIA_SUPPORT_ADDRESS)</string>
+	<key>ImmersiaAppGroup</key>
+	<string>$(IMMERSIA_APP_GROUP)</string>
+</dict>
+</plist>

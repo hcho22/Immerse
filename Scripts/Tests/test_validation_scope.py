@@ -52,7 +52,7 @@ class ValidationScopeTests(unittest.TestCase):
                 self.assertEqual(parts, EVERY)
 
     def test_markdown_where_xcode_bundles_what_it_finds_counts_as_code(self):
-        for path in ("App/Immerse/Sources/Resources/Credits.md", "App/Immerse/README.md",
+        for path in ("App/Immersia/Sources/Resources/Credits.md", "App/Immersia/README.md",
                      "Probes/PopulatedJournalHarness/Sources/Notes.md"):
             with self.subTest(path):
                 parts, note = self.scope("pull_request", ["README.md", path])

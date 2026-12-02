@@ -57,7 +57,7 @@ def sheet(cols, rows, out_path, tile_w=480):
     canvas.save(out_path)
 
 
-def main(prefix="immerse_16mm_color"):
+def main(prefix="immersia_16mm_color"):
     print_lut = colour.read_LUT(V.build("/tmp/claude-0/16_print.cube", "print", 33))
     scan_lut = colour.read_LUT(V.build("/tmp/claude-0/16_scan.cube", "scan", 33))
     rows = []

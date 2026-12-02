@@ -1,7 +1,7 @@
 import XCTest
 
 /// Requires host-side simulator state before launch:
-/// `xcrun simctl privacy $SIM revoke photos-add com.immerse.PopulatedJournalHarness`.
+/// `xcrun simctl privacy $SIM revoke photos-add app.immersiacamera.PopulatedJournalHarness`.
 /// The harness has no Photos usage key, so each test confirms the denied status in
 /// Settings before touching an export control and can never reach a system prompt.
 @MainActor final class PhotosPermissionWorkflowTests: HarnessTestCase {
@@ -51,7 +51,7 @@ import XCTest
         for _ in 0..<6 where !photos.isHittable { app.swipeUp() }
         snapshot(app, "settings-privacy-status")
         guard photos.exists, photos.label == "Photos (add only), Off" else {
-            XCTFail("Revoke photos-add for com.immerse.PopulatedJournalHarness before launch; never prompt without a usage key")
+            XCTFail("Revoke photos-add for app.immersiacamera.PopulatedJournalHarness before launch; never prompt without a usage key")
             throw XCTSkip("Photos add-only access is not denied")
         }
         app.navigationBars["Settings"].buttons.firstMatch.tap()

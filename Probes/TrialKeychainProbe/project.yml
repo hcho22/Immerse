@@ -14,7 +14,7 @@ targets:
       - Sources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.immerse.TrialKeychainProbe
+        PRODUCT_BUNDLE_IDENTIFIER: app.immersiacamera.TrialKeychainProbe
         PRODUCT_NAME: TrialKeychainProbe
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "Trial Keychain Probe"

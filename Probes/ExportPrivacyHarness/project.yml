@@ -33,7 +33,7 @@ targets:
       - package: RenderFixtures
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.immerse.validation.ExportPrivacyHarness036
+        PRODUCT_BUNDLE_IDENTIFIER: app.immersiacamera.validation.ExportPrivacyHarness036
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "Export Scenarios"
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
@@ -47,7 +47,7 @@ targets:
       - target: ExportPrivacyHarness
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.immerse.validation.ExportPrivacyHarness036.Tests
+        PRODUCT_BUNDLE_IDENTIFIER: app.immersiacamera.validation.ExportPrivacyHarness036.Tests
         GENERATE_INFOPLIST_FILE: YES
   ExportPrivacyUITests:
     type: bundle.ui-testing
@@ -58,7 +58,7 @@ targets:
       - package: RenderCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.immerse.validation.ExportPrivacyHarness036.UITests
+        PRODUCT_BUNDLE_IDENTIFIER: app.immersiacamera.validation.ExportPrivacyHarness036.UITests
         GENERATE_INFOPLIST_FILE: YES
   DevelopmentObserverTests:
     type: bundle.unit-test
@@ -69,7 +69,7 @@ targets:
       - target: ExportPrivacyHarness
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.immerse.validation.ExportPrivacyHarness036.DevelopmentTests
+        PRODUCT_BUNDLE_IDENTIFIER: app.immersiacamera.validation.ExportPrivacyHarness036.DevelopmentTests
         GENERATE_INFOPLIST_FILE: YES
   ReceiptFIFOTests:
     type: bundle.unit-test
@@ -80,7 +80,7 @@ targets:
       - target: ExportPrivacyHarness
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.immerse.validation.ExportPrivacyHarness036.ReceiptFIFOTests
+        PRODUCT_BUNDLE_IDENTIFIER: app.immersiacamera.validation.ExportPrivacyHarness036.ReceiptFIFOTests
         GENERATE_INFOPLIST_FILE: YES
   ReceiptScopeTests:
     type: bundle.unit-test
@@ -92,7 +92,7 @@ targets:
       - target: ExportPrivacyHarness
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.immerse.validation.ExportPrivacyHarness036.ReceiptScopeTests
+        PRODUCT_BUNDLE_IDENTIFIER: app.immersiacamera.validation.ExportPrivacyHarness036.ReceiptScopeTests
         GENERATE_INFOPLIST_FILE: YES
 schemes:
   ExportPrivacyHarness:

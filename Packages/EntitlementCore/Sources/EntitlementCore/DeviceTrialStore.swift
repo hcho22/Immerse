@@ -57,7 +57,7 @@ public struct TrialKeychainError: LocalizedError, Equatable, Sendable {
 public struct KeychainDeviceTrialStore: DeviceTrialStoring {
     private let service: String
     private let calls: any TrialKeychainCalling
-    public init(service: String = "com.immerse.device-trial.v1",
+    public init(service: String = "app.immersiacamera.device-trial.v1",
                 calls: any TrialKeychainCalling = SystemTrialKeychainCalls()) {
         self.service = service
         self.calls = calls

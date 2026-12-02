@@ -7,7 +7,7 @@ paths. It does not use native PhotoKit, Camera, microphone, StoreKit, Security,
 network or personal data. Synthetic Films have explicit fixture subscription
 grants; no production entitlement bypass is added.
 
-App identifier: `com.immerse.validation.ExportPrivacyHarness036`. Test histories
+App identifier: `app.immersiacamera.validation.ExportPrivacyHarness036`. Test histories
 live under its `Documents/ExportScenarios/<UUID>`, never the shipping container.
 `App/` is the actual private repository. `ExternalCopies/` is a test-only directory
 representing an independently completed external copy. `Fixtures/` and `Evidence/`

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Immerse - 16mm Cinema, color Film Stock
+Immersia - 16mm Cinema, color Film Stock
 3D LUT generator for a Kodak Vision3 250D (5207/7207) look, printed to Kodak
 Vision 2383 (internal Format Reference only; never show the film or camera
 name in the product).
@@ -27,7 +27,7 @@ Source labels on every constant:
   [T]   tuned by hand on top of the fit; validate against real 16mm scans.
 
 Usage:
-    python3 vision3_250d_lut.py                  # app LUT: immerse_16mm_color_print_applelog_33.cube
+    python3 vision3_250d_lut.py                  # app LUT: immersia_16mm_color_print_applelog_33.cube
     python3 vision3_250d_lut.py --size 65        # 65^3 (recommended for video/log input)
     python3 vision3_250d_lut.py --input srgb     # desktop preview LUT (sRGB image in)
     python3 vision3_250d_lut.py --look scan      # flat scan variant
@@ -176,7 +176,7 @@ def smoothstep(a, b, x):
 
 
 # --------------------------------------------------------------------------
-# The film model (same function for every colour negative stock in Immerse)
+# The film model (same function for every colour negative stock in Immersia)
 # --------------------------------------------------------------------------
 def film(scene709, p):
     """scene-linear Rec.709 (N,3) -> display-linear Rec.709 (N,3)."""
@@ -275,9 +275,9 @@ def build(path=None, look="print", n=33, input_space="applelog"):
         note = "Input: sRGB-encoded photo (preview use only)."
     out = render_scene709(scene709, look)
     # No film or camera brand names in shipped files (ADR 0015).
-    path = path or f"immerse_16mm_color_{look}_{input_space}_{n}.cube"
+    path = path or f"immersia_16mm_color_{look}_{input_space}_{n}.cube"
     with open(path, "w") as f:
-        f.write(f'TITLE "Immerse 16mm color - {look}"\n')
+        f.write(f'TITLE "Immersia 16mm color - {look}"\n')
         f.write(f"# {note} Output: sRGB / Rec.709 display.\n")
         f.write(f"LUT_3D_SIZE {n}\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n")
         for q in out:

@@ -1,8 +1,8 @@
-# Immerse
+# Immersia
 
-Immerse is an iPhone camera app that brings back the patience of shooting film.
+Immersia is an iPhone camera app that brings back the patience of shooting film.
 You load a Film into one of five period Cameras, capture without seeing results, and develop the whole Film to reveal it in a personal Film Journal.
-"Immerse" is a working title: the final brand, product name and user-facing terminology are still open (DEC-01).
+"Immersia" is a working title: the final brand, product name and user-facing terminology are still open (DEC-01).
 
 This README describes the app as it exists on `main` today.
 Where the product documents and the code differ, it describes the code and notes the gap.
@@ -47,7 +47,7 @@ Movie capture uses a 4:3 native format that is provisional pending DEC-04.
 
 ### Film lifecycle
 
-All screens live in [`App/Immerse/Sources`](App/Immerse/Sources).
+All screens live in [`App/Immersia/Sources`](App/Immersia/Sources).
 
 - **Load.** Start a Film from the Journal, pick a Camera, name the Film, on the 6×6 and the 16mm choose Color or Black and white, and for Movie Cameras choose Portrait or Landscape.
   The Camera, Film Stock and Movie orientation cannot change after loading.
@@ -94,7 +94,7 @@ These are reversible engineering defaults in the code, not approved decisions:
 - **Render output.** Export sizes and formats and the Darkroom's ranges are no longer provisional: the captain approved them on 2026-10-13.
   Nor are the Instant's contrast and print-to-print variation or the toning range, which he decided the same day ([`Evidence/NativeApp/instant-study-and-toning-061.md`](Evidence/NativeApp/instant-study-and-toning-061.md)).
   The looks themselves are no longer provisional (see Cameras above); the earlier versions, `film-look-1-provisional` and `film-look-2-provisional`, stay renderable unchanged for Films that started with them.
-- **Assets.** [`App/Immerse/Sources/Resources/MediaCatalog.json`](App/Immerse/Sources/Resources/MediaCatalog.json) is empty, so the build shows no Camera samples and no built-in soundtracks (the Soundtrack picker stays hidden).
+- **Assets.** [`App/Immersia/Sources/Resources/MediaCatalog.json`](App/Immersia/Sources/Resources/MediaCatalog.json) is empty, so the build shows no Camera samples and no built-in soundtracks (the Soundtrack picker stays hidden).
   By the captain's decision of 2026-10-13 (DEC-05) it stays empty until he supplies his own sample shots, one for each Camera and Film Stock, and until a license allows a soundtrack inside exported Movies.
   Draft review material is in [`Evidence/AssetReview`](Evidence/AssetReview/README.md) and is not production clearance.
 - **Pricing.** No prices or live product IDs exist pending DEC-02.
@@ -119,19 +119,19 @@ These are reversible engineering defaults in the code, not approved decisions:
 
 ### Open and run in the simulator
 
-The Xcode project [`App/Immerse/Immerse.xcodeproj`](App/Immerse/Immerse.xcodeproj) is committed, so you can open it directly.
-It is generated from [`App/Immerse/project.yml`](App/Immerse/project.yml); after changing targets, packages or build settings there, regenerate it from the repository root and commit both:
+The Xcode project [`App/Immersia/Immersia.xcodeproj`](App/Immersia/Immersia.xcodeproj) is committed, so you can open it directly.
+It is generated from [`App/Immersia/project.yml`](App/Immersia/project.yml); after changing targets, packages or build settings there, regenerate it from the repository root and commit both:
 
 ```sh
-xcodegen generate --spec App/Immerse/project.yml
+xcodegen generate --spec App/Immersia/project.yml
 ```
 
-In Xcode, choose the **Immerse** scheme and an iPhone simulator, then Run.
+In Xcode, choose the **Immersia** scheme and an iPhone simulator, then Run.
 All dependencies are local Swift packages, so no package resolution against the network is needed.
 To build from the command line:
 
 ```sh
-xcodebuild -project App/Immerse/Immerse.xcodeproj -scheme Immerse \
+xcodebuild -project App/Immersia/Immersia.xcodeproj -scheme Immersia \
     -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData/Simulator build
 ```
 
@@ -147,12 +147,12 @@ Product IDs and production assets are not configured, so plans and samples look 
 
 ### Debug testing unlock
 
-Debug builds include a testing unlock ([`App/Immerse/Sources/TestingUnlock.swift`](App/Immerse/Sources/TestingUnlock.swift)) that is on by default.
+Debug builds include a testing unlock ([`App/Immersia/Sources/TestingUnlock.swift`](App/Immersia/Sources/TestingUnlock.swift)) that is on by default.
 While on, every Camera loads as a subscription Film without reading or writing the iPhone's Trial record or touching StoreKit, and the Load Film and Subscription screens show "Testing unlock - Debug build".
-Turn it off in **Settings > Debug testing** to check the Trial and plan screens; the choice persists on the device, and UI tests pass `-ImmerseDebugTestingUnlock NO` to get the shipping gate.
+Turn it off in **Settings > Debug testing** to check the Trial and plan screens; the choice persists on the device, and UI tests pass `-ImmersiaDebugTestingUnlock NO` to get the shipping gate.
 The code is compiled only under `#if DEBUG`, and [`Scripts/verify-release-excludes-testing-unlock.sh`](Scripts/verify-release-excludes-testing-unlock.sh) fails if the Release binary contains it.
 
-See [`App/Immerse/README.md`](App/Immerse/README.md) for product configuration, StoreKit fixtures, Keychain behavior and limits in detail.
+See [`App/Immersia/README.md`](App/Immersia/README.md) for product configuration, StoreKit fixtures, Keychain behavior and limits in detail.
 
 ## Testing
 
@@ -167,22 +167,22 @@ This runs the scripts' own tests, the requirement-map check, every package's `sw
 Set simulator IDs to add the UI and StoreKit suites:
 
 ```sh
-IMMERSE_SIMULATOR_UDID=<ios26.5-sim-udid> \
-IMMERSE_STOREKIT_SIMULATOR_UDID=<ios26.2-sim-udid> \
-IMMERSE_WORKFLOW_SIMULATOR_UDID=<ios26.5-sim-udid> \
+IMMERSIA_SIMULATOR_UDID=<ios26.5-sim-udid> \
+IMMERSIA_STOREKIT_SIMULATOR_UDID=<ios26.2-sim-udid> \
+IMMERSIA_WORKFLOW_SIMULATOR_UDID=<ios26.5-sim-udid> \
 sh Scripts/validate-local.sh
 ```
 
-- `IMMERSE_SIMULATOR_UDID` reruns the `RenderCore` tests inside the simulator (all but `LegacyLookTests`), since Core Image differs between a Mac and iOS, runs `ImmerseUITests` in light appearance and large text, then reruns the suites with accessibility audits (`dark_suites` in [`Scripts/validation-parts.sh`](Scripts/validation-parts.sh)) in dark appearance.
-- `IMMERSE_STOREKIT_SIMULATOR_UDID` runs the hosted `ImmerseTests`, including local StoreKit tests, on iOS 26.2, because the StoreKit fixture does not activate on iOS 26.5.
-- `IMMERSE_WORKFLOW_SIMULATOR_UDID` runs the populated Journal harness in [`Probes/PopulatedJournalHarness`](Probes/PopulatedJournalHarness/README.md).
+- `IMMERSIA_SIMULATOR_UDID` reruns the `RenderCore` tests inside the simulator (all but `LegacyLookTests`), since Core Image differs between a Mac and iOS, runs `ImmersiaUITests` in light appearance and large text, then reruns the suites with accessibility audits (`dark_suites` in [`Scripts/validation-parts.sh`](Scripts/validation-parts.sh)) in dark appearance.
+- `IMMERSIA_STOREKIT_SIMULATOR_UDID` runs the hosted `ImmersiaTests`, including local StoreKit tests, on iOS 26.2, because the StoreKit fixture does not activate on iOS 26.5.
+- `IMMERSIA_WORKFLOW_SIMULATOR_UDID` runs the populated Journal harness in [`Probes/PopulatedJournalHarness`](Probes/PopulatedJournalHarness/README.md).
 
 Use simulators you own for the run, never a physical-device ID.
 For dark-mode coverage beyond the audits, and for small-screen checks on an iPhone SE (3rd generation) simulator, see the notes in [`AGENTS.md`](AGENTS.md) and [`Evidence/NativeApp/visual-sweep-048.md`](Evidence/NativeApp/visual-sweep-048.md).
 A single package can be tested on its own, for example `swift test --package-path Packages/FilmRuntime`.
 
 CI ([`.github/workflows/native.yml`](.github/workflows/native.yml)) runs the same script on `macos-26` with Xcode 26.5 for every pull request and push to `main`, creating its own iOS 26.5 and iOS 26.2 simulators and keeping the `.xcresult` bundles as artifacts.
-It runs the script as five parts side by side, chosen with `IMMERSE_VALIDATE_PART` (`packages`, `harness`, `ui-text`, `ui-flows`, `mini-app`), each with a 110-minute limit, and one summary check, `local-native`, is green only when every part is.
+It runs the script as five parts side by side, chosen with `IMMERSIA_VALIDATE_PART` (`packages`, `harness`, `ui-text`, `ui-flows`, `mini-app`), each with a 110-minute limit, and one summary check, `local-native`, is green only when every part is.
 A pull request that changes only Markdown runs the `packages` part alone.
 A failed screen test is run once more only when the simulator's own log shows it dropped that test's touch, and a run that passed that way says so ([`Evidence/NativeApp/dropped-touch-059.md`](Evidence/NativeApp/dropped-touch-059.md)).
 A failed `packages` part also keeps what the machine recorded about a media read that did not finish, as the `failure-evidence-packages` artifact ([`Scripts/collect-failure-evidence.sh`](Scripts/collect-failure-evidence.sh)).
@@ -192,7 +192,7 @@ The scripts have their own tests: `python3 -m unittest discover -s Scripts/Tests
 
 | Path | Contents |
 | --- | --- |
-| [`App/Immerse`](App/Immerse/README.md) | The iOS app: SwiftUI sources, unit and UI tests, `project.yml` and the generated Xcode project |
+| [`App/Immersia`](App/Immersia/README.md) | The iOS app: SwiftUI sources, unit and UI tests, `project.yml` and the generated Xcode project |
 | [`Packages`](Packages) | Local Swift packages the app is built from (below) |
 | [`Probes`](Probes) | Non-shipping probes and harnesses for Trial, receipt, export, accessibility and populated-Journal scenarios, the look review boards and the captain's look calibration files, each with its own README |
 | [`Evidence`](Evidence) | Dated test results, diagnoses and validation handoffs that back each requirement |
@@ -244,4 +244,4 @@ DEC-09, DEC-11 (since 2026-10-13) and DEC-15 to DEC-17 are decided and recorded 
 - [ADR collection](2026-09-29-film-camera-experience-v1/2026-09-29-film-camera-experience-v1-adrs.md) and [individual ADRs](2026-09-29-film-camera-experience-v1/adr)
 - [Task tracker](2026-09-29-film-camera-experience-v1/2026-09-29-film-camera-experience-v1-task-tracker.md)
 - [Native app candidate evidence](Evidence/NativeApp/2026-10-01-native-candidate.md)
-- [App README](App/Immerse/README.md) and [AGENTS.md](AGENTS.md)
+- [App README](App/Immersia/README.md) and [AGENTS.md](AGENTS.md)

@@ -219,7 +219,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.NativeAdaptersCompileProbe;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.NativeAdaptersCompileProbe;
 				PRODUCT_NAME = NativeAdaptersCompileProbe;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -241,7 +241,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.NativeAdaptersCompileProbe;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.NativeAdaptersCompileProbe;
 				PRODUCT_NAME = NativeAdaptersCompileProbe;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;

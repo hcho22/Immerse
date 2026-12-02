@@ -147,7 +147,7 @@ describe("a subscriber's free Rolls", () => {
     );
     const forged = await signWith(apple.forger, transactionPayload({ transactionId: transactionId(), productId: MONTHLY }));
     const rollPack = await apple.purchase({ transactionId: transactionId(), productId: PACK_SMALL });
-    const otherProduct = await apple.subscribe({ transactionId: transactionId(), productId: "test.immerse.other", type: "Auto-Renewable Subscription" });
+    const otherProduct = await apple.subscribe({ transactionId: transactionId(), productId: "test.immersia.other", type: "Auto-Renewable Subscription" });
     for (const signedTransaction of [forged, rollPack, otherProduct]) {
       expect(await refusalCode(link(host, signedTransaction))).toBe("purchaseRefused");
     }

@@ -55,7 +55,7 @@ private struct FixtureTrialStore: DeviceTrialStoring {
         try FileManager.default.createDirectory(at: evidence, withIntermediateDirectories: true)
         inspectionCount = try FileManager.default.contentsOfDirectory(atPath: evidence.path).filter { $0.hasSuffix(".json") }.count
         #if DEBUG
-        // `-ImmerseDebugFreeSpace <bytes>` sets the free-space reading, as in the app's own Debug build.
+        // `-ImmersiaDebugFreeSpace <bytes>` sets the free-space reading, as in the app's own Debug build.
         model = try JournalModel(root: directory.appendingPathComponent("App"), trialStore: FixtureTrialStore(),
                                  freeSpace: DebugFreeSpace(defaults: .standard))
         #else

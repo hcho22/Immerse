@@ -101,7 +101,7 @@ async function signature(secret: string, body: string): Promise<string> {
   return bytesToHex(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(body))));
 }
 
-// Posts a report to the support relay, signed with SUPPORT_REPORT_WEBHOOK_SECRET in `x-immerse-signature`, and keeps
+// Posts a report to the support relay, signed with SUPPORT_REPORT_WEBHOOK_SECRET in `x-immersia-signature`, and keeps
 // trying until the relay accepts it. A deployment without a relay keeps the report for `support:openReports` and tries
 // again, so a relay configured later still receives it.
 export const deliver = internalAction({
@@ -117,7 +117,7 @@ export const deliver = internalAction({
       try {
         const response = await fetch(url, {
           method: "POST",
-          headers: { "content-type": "application/json", "x-immerse-signature": `sha256=${await signature(secret, body)}` },
+          headers: { "content-type": "application/json", "x-immersia-signature": `sha256=${await signature(secret, body)}` },
           body,
         });
         delivered = response.ok;

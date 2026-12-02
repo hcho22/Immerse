@@ -1,6 +1,6 @@
 # Film Camera Experience - Rename PRD: Immerse becomes Immersia
 
-**Document date:** December 1, 2026 · **Version:** 1.2 (version 1.1 with facts corrected against the repository; the captain approved version 1.1 on 2026-12-01)\
+**Document date:** December 1, 2026 · **Version:** 1.3 (RN-31 corrected while building it; version 1.1 with facts corrected against the repository; the captain approved version 1.1 on 2026-12-01)\
 **Platform:** iOS 26 app and App Clip, the Convex backend, the Cloudflare join Worker, and the repository and tooling around them\
 **Status:** Approved by the captain on 2026-12-01.\
 **Scope:** every place the name "Immerse" appears, from what a person sees on their iPhone to bundle identifiers, server resources and the repository itself.\
@@ -236,7 +236,8 @@ Apple never frees a removed bundle ID, which does not matter once the new one is
 
 **Proposed.**
 The wizard's state moves to `~/.local/state/immersia/`; on first run it moves the old state file if one exists and the new one does not.
-It clears the marks of the stages whose values change (`apple-capabilities`, `app-clip`, `clerk-app`, `cloudflare-r2`, `r2-token`) so a rerun redoes only those, and it rewrites `Server.local.xcconfig`, `Backend/.env.local` and `Backend/worker/wrangler.jsonc` with the new keys and values.
+It clears the marks of the stages whose values change (`apple-capabilities`, `app-clip`, `cloudflare-r2`, `r2-token`, and any later stage already done) so a rerun redoes only those; `clerk-app` keeps its mark, since redoing it would create a second application, and the wizard asks for the renames of RN-32 and RN-33 first.
+It writes `Server.local.xcconfig` and `Backend/worker/wrangler.jsonc` with the new keys and values; `Backend/.env.local` names only the deployment, which does not change.
 Its tests cover the move, the cleared marks and the rewrite.
 
 #### RN-32 - Convex

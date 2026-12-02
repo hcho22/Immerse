@@ -28,7 +28,7 @@ targets:
         product: FilmRuntime
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.immerse.NativeAdaptersCompileProbe
+        PRODUCT_BUNDLE_IDENTIFIER: app.immersiacamera.NativeAdaptersCompileProbe
         PRODUCT_NAME: NativeAdaptersCompileProbe
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "Native Adapters Compile Probe"

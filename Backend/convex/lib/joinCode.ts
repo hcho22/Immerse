@@ -21,10 +21,10 @@ export async function joinCodeFor(eventId: string, generation: number): Promise<
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret()), { name: "HMAC", hash: "SHA-256" }, false, [
     "sign",
   ]);
-  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`immerse-join:${eventId}:${generation}`));
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`immersia-join:${eventId}:${generation}`));
   return bytesToBase64Url(new Uint8Array(mac).slice(0, 16));
 }
 
 export function joinCodeVerifier(code: string): Promise<string> {
-  return sha256Hex(`immerse-join-code:${code}`);
+  return sha256Hex(`immersia-join-code:${code}`);
 }

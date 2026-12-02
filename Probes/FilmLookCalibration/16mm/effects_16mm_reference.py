@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Immerse - 16mm Cinema: numpy reference implementation of the per-frame passes.
+Immersia - 16mm Cinema: numpy reference implementation of the per-frame passes.
 
 This is the ground truth the Metal shaders should match (diff a few frames
 against it in a unit test). Order follows the PRD rules for the 16mm Cinema:

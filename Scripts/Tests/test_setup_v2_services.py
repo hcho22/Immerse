@@ -17,7 +17,7 @@ import unittest
 from support import ROOT
 
 ACCOUNT_ID = "0123456789abcdef0123456789abcdef"
-TEAM_ID = "QH9S83CX4Y"  # App/Immerse/project.yml's DEVELOPMENT_TEAM, which the wizard offers as the default
+TEAM_ID = "QH9S83CX4Y"  # App/Immersia/project.yml's DEVELOPMENT_TEAM, which the wizard offers as the default
 DEPLOYMENT = "quiet-otter-123"
 # A publishable key Clerk's iOS SDK decodes: base64url of "clever-bat-12.clerk.accounts.dev$".
 PUBLISHABLE_KEY = "pk_test_Y2xldmVyLWJhdC0xMi5jbGVyay5hY2NvdW50cy5kZXYk"
@@ -52,7 +52,7 @@ if args[:1] == ["convex"]:
     elif a[:2] == ["deployment", "create"]:
         name = open(path("next-deployment")).read() if os.path.exists(path("next-deployment")) else "__DEPLOYMENT__"
         with open(".env.local", "w") as env:
-            env.write("CONVEX_DEPLOYMENT=dev:" + name + " # team: t, project: immerse\n")
+            env.write("CONVEX_DEPLOYMENT=dev:" + name + " # team: t, project: immersia\n")
             env.write("CONVEX_URL=https://" + name + ".convex.cloud\n")
     elif a[:2] == ["env", "set"]:
         if os.path.basename(os.getcwd()) != "Backend":
@@ -114,8 +114,8 @@ elif url.endswith("/.well-known/apple-app-site-association"):
     if not os.path.exists(deployed):
         sys.exit(6)
     team = re.search(r'"APPLE_TEAM_ID": "([A-Z0-9]+)"', open(deployed).read()).group(1)
-    body = {"applinks": {"details": [{"appIDs": [team + ".com.immerse.FilmJournal"], "components": [{"/": "/j/*"}]}]},
-            "appclips": {"apps": [team + ".com.immerse.FilmJournal.Clip"]}}
+    body = {"applinks": {"details": [{"appIDs": [team + ".app.immersiacamera.FilmJournal"], "components": [{"/": "/j/*"}]}]},
+            "appclips": {"apps": [team + ".app.immersiacamera.FilmJournal.Clip"]}}
     with open(args[args.index("-o") + 1], "w") as out:
         json.dump(body, out)
     sys.stdout.write("200 application/json")
@@ -132,13 +132,14 @@ REPOSITORY_FILES = [
     ".gitignore",
     "Backend/.gitignore",
     "Backend/worker/wrangler.example.jsonc",
-    "App/Immerse/project.yml",
-    "App/Immerse/Config/ImmerseV2.entitlements",
-    "App/Immerse/Config/ImmerseClip.entitlements",
-    "App/Immerse/Config/ImmerseV2WithClip.entitlements",
-    "Packages/ImmerseServer/Sources/ImmerseServer/ServerConfiguration.swift",
+    "App/Immersia/project.yml",
+    "App/Immersia/Config/ImmersiaV2.entitlements",
+    "App/Immersia/Config/ImmersiaClip.entitlements",
+    "App/Immersia/Config/ImmersiaV2WithClip.entitlements",
+    "Packages/ImmersiaServer/Sources/ImmersiaServer/ServerConfiguration.swift",
     "Scripts/setup-v2-services.sh",
     "Scripts/CheckServerConfiguration.swift",
+    "Scripts/migrate-setup-state.sh",
 ]
 
 
@@ -148,7 +149,7 @@ class SetupV2ServicesTests(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.root)
-        self.tree = os.path.join(self.root, "Immerse")
+        self.tree = os.path.join(self.root, "Immersia")
         for relative in REPOSITORY_FILES:
             target = os.path.join(self.tree, relative)
             os.makedirs(os.path.dirname(target), exist_ok=True)
@@ -173,7 +174,7 @@ class SetupV2ServicesTests(unittest.TestCase):
         self.p8 = os.path.join(keys, "AuthKey_ABCDE12345.p8")
         with open(self.p8, "w") as file:
             file.write(P8_TEXT)
-        self.progress = os.path.join(self.home, ".local", "state", "immerse", "setup-v2-services.state")
+        self.progress = os.path.join(self.home, ".local", "state", "immersia", "setup-v2-services.state")
         self.outputs = []  # every run's terminal output, searched for secrets
 
     def install(self, path, text):
@@ -183,7 +184,7 @@ class SetupV2ServicesTests(unittest.TestCase):
 
     def run_wizard(self, answers, *arguments):
         environment = {name: value for name, value in os.environ.items()
-                       if not name.startswith(("IMMERSE_", "CONVEX_", "CLOUDFLARE_", "XDG_"))}
+                       if not name.startswith(("IMMERSIA_", "CONVEX_", "CLOUDFLARE_", "XDG_"))}
         environment.update(PATH=self.tools + os.pathsep + os.environ["PATH"], HOME=self.home, STUB_STATE=self.state)
         result = subprocess.run(["bash", os.path.join(self.tree, "Scripts", "setup-v2-services.sh"), *arguments],
                                 input="".join(line + "\n" for line in answers), env=environment,
@@ -208,7 +209,7 @@ class SetupV2ServicesTests(unittest.TestCase):
         "ABCDE12345",                         # APNs Key ID
         "",                                   # Team ID: the project's default
         None,                                 # the .p8 path, filled in by first_answers
-        "group.org.example.immerse",          # the App Group
+        "group.org.example.immersia",          # the App Group
         "y",                                  # App Clip identifiers registered
         "", "",                               # Convex addresses: the defaults
         "y",                                  # the Clerk application
@@ -232,7 +233,7 @@ class SetupV2ServicesTests(unittest.TestCase):
         return [dropped if answer is None else answer for answer in self.BEFORE_CLERK_KEYS]
 
     def assert_no_secret_anywhere(self):
-        written = [self.progress, os.path.join(self.tree, "App", "Immerse", "Config", "Server.local.xcconfig"),
+        written = [self.progress, os.path.join(self.tree, "App", "Immersia", "Config", "Server.local.xcconfig"),
                    os.path.join(self.tree, "Backend", "worker", "wrangler.jsonc")]
         texts = list(self.outputs)
         for top, _, files in os.walk(self.tree):
@@ -286,24 +287,24 @@ class SetupV2ServicesTests(unittest.TestCase):
         self.assertEqual(env["R2_ACCESS_KEY_ID"], R2_ACCESS_KEY)
         self.assertEqual(env["R2_SECRET_ACCESS_KEY"], R2_SECRET)
         self.assertEqual(env["R2_ENDPOINT"], "https://" + ACCOUNT_ID + ".r2.cloudflarestorage.com")
-        self.assertEqual((env["R2_BUCKET"], env["R2_REGION"]), ("immerse-pictures", "auto"))
+        self.assertEqual((env["R2_BUCKET"], env["R2_REGION"]), ("immersia-pictures", "auto"))
         self.assertEqual(env["APNS_PRIVATE_KEY"], P8_TEXT.rstrip("\n"))
         self.assertEqual((env["APNS_KEY_ID"], env["APNS_TEAM_ID"], env["APNS_TOPIC"]),
-                         ("ABCDE12345", TEAM_ID, "com.immerse.FilmJournal"))
+                         ("ABCDE12345", TEAM_ID, "app.immersiacamera.FilmJournal"))
         self.assertGreaterEqual(len(env["JOIN_CODE_SECRET"]), 64)
         self.assertEqual(self.stub("worker-secrets")["WEB_GATEWAY_SECRET"], env["WEB_GATEWAY_SECRET"])
         self.assertNotIn("SUPPORT_REPORT_WEBHOOK_URL", env)
-        self.assertTrue(self.stub("buckets")["immerse-pictures"])
+        self.assertTrue(self.stub("buckets")["immersia-pictures"])
 
-        with open(os.path.join(self.tree, "App", "Immerse", "Config", "Server.local.xcconfig")) as file:
+        with open(os.path.join(self.tree, "App", "Immersia", "Config", "Server.local.xcconfig")) as file:
             xcconfig = file.read()
-        for line in ("IMMERSE_CONVEX_URL = https:/$()/" + DEPLOYMENT + ".convex.cloud",
-                     "IMMERSE_CLERK_PUBLISHABLE_KEY = " + PUBLISHABLE_KEY,
-                     "IMMERSE_JOIN_HOST = join.example.org", "IMMERSE_SUPPORT_ADDRESS = help@example.org",
-                     "IMMERSE_V2_ENTITLEMENTS = Config/ImmerseV2.entitlements",
-                     "IMMERSE_APP_GROUP = group.org.example.immerse",
-                     "IMMERSE_CLIP_ENTITLEMENTS = Config/ImmerseClip.entitlements",
-                     "IMMERSE_V2_WITH_CLIP_ENTITLEMENTS = Config/ImmerseV2WithClip.entitlements"):
+        for line in ("IMMERSIA_CONVEX_URL = https:/$()/" + DEPLOYMENT + ".convex.cloud",
+                     "IMMERSIA_CLERK_PUBLISHABLE_KEY = " + PUBLISHABLE_KEY,
+                     "IMMERSIA_JOIN_HOST = join.example.org", "IMMERSIA_SUPPORT_ADDRESS = help@example.org",
+                     "IMMERSIA_V2_ENTITLEMENTS = Config/ImmersiaV2.entitlements",
+                     "IMMERSIA_APP_GROUP = group.org.example.immersia",
+                     "IMMERSIA_CLIP_ENTITLEMENTS = Config/ImmersiaClip.entitlements",
+                     "IMMERSIA_V2_WITH_CLIP_ENTITLEMENTS = Config/ImmersiaV2WithClip.entitlements"):
             self.assertIn(line + "\n", xcconfig)
         with open(os.path.join(self.state, "deployed-wrangler.jsonc")) as file:
             worker = file.read()
@@ -325,6 +326,40 @@ class SetupV2ServicesTests(unittest.TestCase):
                           or "secret put" in call or call.startswith("npx convex dev")], [])
         self.assertEqual(self.stub("convex-env")["JOIN_CODE_SECRET"], env["JOIN_CODE_SECRET"])
         self.assert_no_secret_anywhere()
+
+    def earlier_progress(self):
+        earlier = os.path.join(self.home, ".local", "state", "immerse", "setup-v2-services.state")
+        os.makedirs(os.path.dirname(earlier))
+        with open(earlier, "w") as file:
+            file.write("DONE_apple-capabilities=1\nAPNS_KEY_ID=ABCDE12345\nAPNS_TEAM_ID=" + TEAM_ID + "\nDONE_apns-key=1\n"
+                       "IMMERSE_APP_GROUP=group.com.immerse.FilmJournal\nDONE_app-clip=1\n"
+                       "IMMERSE_CONVEX_URL=https://quiet-otter-123.convex.cloud\nDONE_convex=1\nDONE_clerk-app=1\n"
+                       "R2_ACCOUNT_ID=" + ACCOUNT_ID + "\nDONE_preflight=1\nDONE_cloudflare-r2=1\nDONE_r2-token=1\n"
+                       "IMMERSE_JOIN_HOST=join.example.com\n")
+        return earlier
+
+    def test_progress_under_the_earlier_name_moves_and_only_the_changed_stages_run_again(self):
+        earlier = self.earlier_progress()
+        # The banner's answer comes after the rename's; the run then stops at the first stage that runs again.
+        result = self.run_wizard(["y", ""])
+        self.assertFalse(os.path.exists(earlier), result.stdout + result.stderr)
+        self.assertTrue(os.path.exists(earlier + ".moved"))
+        with open(self.progress) as file:
+            lines = file.read().splitlines()
+        for kept in ("APNS_KEY_ID=ABCDE12345", "DONE_apns-key=1", "DONE_convex=1", "DONE_clerk-app=1", "DONE_preflight=1",
+                     "IMMERSIA_CONVEX_URL=https://quiet-otter-123.convex.cloud", "R2_ACCOUNT_ID=" + ACCOUNT_ID):
+            self.assertIn(kept, lines)
+        for dropped in ("DONE_apple-capabilities", "DONE_app-clip", "DONE_cloudflare-r2", "DONE_r2-token",
+                        "IMMERSIA_APP_GROUP", "IMMERSIA_JOIN_HOST", "IMMERSE_"):
+            self.assertFalse([line for line in lines if line.startswith(dropped)], dropped)
+        self.assertEqual(stat.S_IMODE(os.stat(self.progress).st_mode), 0o600)
+        self.assertIn("app.immersiacamera.FilmJournal", result.stdout)
+
+    def test_progress_under_the_earlier_name_stays_until_the_renames_are_confirmed(self):
+        earlier = self.earlier_progress()
+        self.run_wizard(["n"])
+        self.assertTrue(os.path.exists(earlier))
+        self.assertFalse(os.path.exists(self.progress))
 
     def test_the_support_relay_is_set_on_a_later_run_and_a_redone_stage_never_changes_the_join_code_secret(self):
         finished = self.run_wizard(self.first_answers() + self.FROM_CLERK_KEYS)
@@ -372,7 +407,7 @@ class SetupV2ServicesTests(unittest.TestCase):
         self.assertIn("[Enter for https://brave-heron-456.convex.site]", redone.stdout)
         with open(self.progress) as file:
             progress = file.read().splitlines()
-        self.assertIn("IMMERSE_CONVEX_URL=https://brave-heron-456.convex.cloud", progress)
+        self.assertIn("IMMERSIA_CONVEX_URL=https://brave-heron-456.convex.cloud", progress)
         self.assertIn("CONVEX_SITE_URL=https://brave-heron-456.convex.site", progress)
 
     def test_the_check_names_what_is_missing_and_keeps_the_stages(self):

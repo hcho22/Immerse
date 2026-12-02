@@ -9,7 +9,7 @@ The probe writes one generic-password Keychain item with:
 
 - `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`
 - `kSecAttrSynchronizable = false`
-- service `com.immerse.trial-keychain-probe`
+- service `app.immersiacamera.trial-keychain-probe`
 - account `trial-record`
 
 The app can read the marker, write a fresh marker, mark it consumed, and delete only this probe marker.

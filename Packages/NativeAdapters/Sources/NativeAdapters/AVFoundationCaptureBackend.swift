@@ -57,7 +57,7 @@ public final class CapturePreviewSource: @unchecked Sendable {
 }
 
 public actor AVFoundationCaptureBackend {
-    private nonisolated let queue = DispatchSerialQueue(label: "com.immerse.capture-session")
+    private nonisolated let queue = DispatchSerialQueue(label: "app.immersiacamera.capture-session")
     public nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
 
     public nonisolated let events: AsyncStream<CaptureSaveEvent>

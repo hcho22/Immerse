@@ -5,7 +5,7 @@ import { createWorker, type Env } from "../../worker/src/index";
 import type { Backend } from "./convex";
 
 export const CONVEX_SITE = "https://deployment.convex.site";
-export const JOIN_HOST = "https://join.immerse.test";
+export const JOIN_HOST = "https://join.immersia.test";
 
 export const AGENTS = {
   iphone26: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
@@ -35,10 +35,10 @@ export function joinPageWorker(t: Backend, overrides: Partial<Env> = {}) {
     CONVEX_SITE_URL: CONVEX_SITE,
     WEB_GATEWAY_SECRET: process.env.WEB_GATEWAY_SECRET,
     APPLE_TEAM_ID: "TEAM123456",
-    APP_BUNDLE_ID: "com.immerse.FilmJournal",
-    APP_CLIP_BUNDLE_ID: "com.immerse.FilmJournal.Clip",
+    APP_BUNDLE_ID: "app.immersiacamera.FilmJournal",
+    APP_CLIP_BUNDLE_ID: "app.immersiacamera.FilmJournal.Clip",
     APP_STORE_ID: "1234567890",
-    SUPPORT_ADDRESS: "support@immerse.test",
+    SUPPORT_ADDRESS: "support@immersia.test",
     ...overrides,
   };
   return {

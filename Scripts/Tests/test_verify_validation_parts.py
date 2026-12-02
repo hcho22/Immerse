@@ -26,10 +26,10 @@ class VerifyValidationPartsTests(unittest.TestCase):
             for project in glob.glob(os.path.join(probe, "*.xcodeproj")):
                 os.makedirs(os.path.join(self.tree, os.path.relpath(project, ROOT)))
         self.write("Backend/package.json", "{}")
-        self.copy("App/Immerse/project.yml")
+        self.copy("App/Immersia/project.yml")
         self.copy("Probes/PopulatedJournalHarness/project.yml")
-        sources = glob.glob(os.path.join(ROOT, "App/Immerse/UITests/*.swift")) \
-            + glob.glob(os.path.join(ROOT, "App/Immerse/ClipUITests/*.swift"))
+        sources = glob.glob(os.path.join(ROOT, "App/Immersia/UITests/*.swift")) \
+            + glob.glob(os.path.join(ROOT, "App/Immersia/ClipUITests/*.swift"))
         for source in sources:
             with open(source) as file:
                 classes = re.findall(r"^.*class \w+ *: *(?:XCTestCase|ScreenTestCase).*$", file.read(), re.M)
@@ -86,9 +86,9 @@ class VerifyValidationPartsTests(unittest.TestCase):
         self.assertEqual(self.verify().returncode, 0)
 
     def test_a_new_app_test_target_in_no_part_fails(self):
-        self.edit("App/Immerse/project.yml", "  ImmerseTests:\n",
-                  "  ImmerseSnapshotTests:\n    type: bundle.unit-test\n    platform: iOS\n  ImmerseTests:\n")
-        self.assertRefuses("the app's test target ImmerseSnapshotTests belongs to no part")
+        self.edit("App/Immersia/project.yml", "  ImmersiaTests:\n",
+                  "  ImmersiaSnapshotTests:\n    type: bundle.unit-test\n    platform: iOS\n  ImmersiaTests:\n")
+        self.assertRefuses("the app's test target ImmersiaSnapshotTests belongs to no part")
 
     def test_a_new_harness_test_target_in_no_part_fails(self):
         self.edit("Probes/PopulatedJournalHarness/project.yml", "  PopulatedJournalHarnessTests:\n",
@@ -100,21 +100,21 @@ class VerifyValidationPartsTests(unittest.TestCase):
         self.assertRefuses("Packages/RenderCore belongs to no part")
 
     def test_a_dark_suite_that_no_longer_exists_fails(self):
-        self.edit("App/Immerse/UITests/FilmStockUITests.swift", "FilmStockUITests", "FilmStockScreenTests")
-        self.assertRefuses("validation selects the suite FilmStockUITests, which App/Immerse/UITests does not define")
+        self.edit("App/Immersia/UITests/FilmStockUITests.swift", "FilmStockUITests", "FilmStockScreenTests")
+        self.assertRefuses("validation selects the suite FilmStockUITests, which App/Immersia/UITests does not define")
 
     def test_a_renamed_text_size_suite_fails(self):
-        self.edit("App/Immerse/UITests/ContentSizeTests.swift", "ContentSizeTests", "TextSizeTests")
+        self.edit("App/Immersia/UITests/ContentSizeTests.swift", "ContentSizeTests", "TextSizeTests")
         self.assertRefuses("validation selects the suite ContentSizeTests")
 
     def test_a_new_screen_suite_lands_in_ui_flows(self):
-        self.write("App/Immerse/UITests/ArchiveFlowTests.swift", "final class ArchiveFlowTests: XCTestCase {\n")
+        self.write("App/Immersia/UITests/ArchiveFlowTests.swift", "final class ArchiveFlowTests: XCTestCase {\n")
         result = self.verify()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertRegex(result.stdout, r"ui-flows runs.* ArchiveFlowTests")
 
     def test_a_new_screen_test_case_suite_lands_in_ui_flows_without_its_base_class(self):
-        self.write("App/Immerse/UITests/ArchiveFlowTests.swift", "final class ArchiveFlowTests: ScreenTestCase {\n")
+        self.write("App/Immersia/UITests/ArchiveFlowTests.swift", "final class ArchiveFlowTests: ScreenTestCase {\n")
         result = self.verify()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertRegex(result.stdout, r"ui-flows runs.* ArchiveFlowTests")
@@ -125,14 +125,14 @@ class VerifyValidationPartsTests(unittest.TestCase):
         result = self.verify()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertRegex(result.stdout, r"mini-app runs the App Clip's size check and MiniAppUITests")
-        for source in glob.glob(os.path.join(self.tree, "App/Immerse/ClipUITests/*.swift")):
+        for source in glob.glob(os.path.join(self.tree, "App/Immersia/ClipUITests/*.swift")):
             os.remove(source)
-        self.assertRefuses("App/Immerse/ClipUITests holds no suite")
+        self.assertRefuses("App/Immersia/ClipUITests holds no suite")
 
     def test_the_mini_apps_test_target_must_be_the_one_the_project_defines(self):
-        self.edit("Scripts/validation-parts.sh", 'mini_app_screen_test_target="ImmerseClipUITests"',
-                  'mini_app_screen_test_target="ImmerseMiniAppUITests"')
-        self.assertRefuses("the app's test target ImmerseClipUITests belongs to no part")
+        self.edit("Scripts/validation-parts.sh", 'mini_app_screen_test_target="ImmersiaClipUITests"',
+                  'mini_app_screen_test_target="ImmersiaMiniAppUITests"')
+        self.assertRefuses("the app's test target ImmersiaClipUITests belongs to no part")
 
     def test_the_backend_must_be_where_validation_runs_it(self):
         os.remove(os.path.join(self.tree, "Backend", "package.json"))

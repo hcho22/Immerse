@@ -8,8 +8,8 @@ HARNESS = ["sh", "Scripts/screen-tests.sh", "FAKE-UDID", "Populated", "test", ""
            "-project", "Probes/PopulatedJournalHarness/PopulatedJournalHarness.xcodeproj",
            "-scheme", "PopulatedJournalHarness", "-derivedDataPath", "DerivedData/PopulatedJournalHarness"]
 FLOWS = ["sh", "Scripts/screen-tests.sh", "FAKE-UDID", "Validation", "test",
-         "-only-testing:ImmerseUITests -skip-testing:ImmerseUITests/ContentSizeTests",
-         "-project", "App/Immerse/Immerse.xcodeproj", "-scheme", "Immerse",
+         "-only-testing:ImmersiaUITests -skip-testing:ImmersiaUITests/ContentSizeTests",
+         "-project", "App/Immersia/Immersia.xcodeproj", "-scheme", "Immersia",
          "-derivedDataPath", "DerivedData/ValidationSimulator"]
 FILM_CARD = "-only-testing:PopulatedJournalHarnessTests/PopulatedWorkflowTests/testSixBySixBlackAndWhiteLookScreens"
 STALL_AND_TOUCH = stall_fixture("darkroom-stall-and-instant-dropped-touch")
@@ -35,11 +35,11 @@ class ScreenTestsTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         calls = self.sandbox.calls("xcodebuild-calls")
         self.assertEqual(len(calls), 1)
-        self.assertRegex(calls[0], r"^-quiet -project App/Immerse/Immerse.xcodeproj -scheme Immerse "
+        self.assertRegex(calls[0], r"^-quiet -project App/Immersia/Immersia.xcodeproj -scheme Immersia "
                                    r"-derivedDataPath DerivedData/ValidationSimulator "
                                    r"-destination platform=iOS Simulator,id=FAKE-UDID "
                                    r"-resultBundlePath DerivedData/Validation-\d{8}T\d{6}Z.xcresult "
-                                   r"-only-testing:ImmerseUITests -skip-testing:ImmerseUITests/ContentSizeTests "
+                                   r"-only-testing:ImmersiaUITests -skip-testing:ImmersiaUITests/ContentSizeTests "
                                    r"-test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 "
                                    r"CODE_SIGNING_ALLOWED=NO test$")
         self.assertEqual(self.sandbox.calls("tool-calls"), [], "a passing run reads no log")
@@ -107,9 +107,9 @@ class ScreenTestsTests(unittest.TestCase):
         result = self.sandbox.run(FLOWS, tap, xcodebuild_exits="65 0")
         self.assertEqual(result.returncode, 0, result.stderr)
         rerun = self.sandbox.calls("xcodebuild-calls")[1]
-        self.assertIn("-only-testing:ImmerseUITests/ContentSizeTests/testLandscapeSettingsTopTextAtLarge ", rerun)
+        self.assertIn("-only-testing:ImmersiaUITests/ContentSizeTests/testLandscapeSettingsTopTextAtLarge ", rerun)
         self.assertNotIn("-skip-testing", rerun)
-        self.assertNotIn("-only-testing:ImmerseUITests ", rerun)
+        self.assertNotIn("-only-testing:ImmersiaUITests ", rerun)
 
     def test_a_rerun_that_fails_fails_the_run(self):
         result = self.sandbox.run(HARNESS, fixture("harness-film-card-tap"), xcodebuild_exits="65 65")
@@ -153,7 +153,7 @@ class ScreenTestsTests(unittest.TestCase):
 
     def test_the_dark_audits_rerun_without_building_too(self):
         dark = ["sh", "Scripts/screen-tests.sh", "FAKE-UDID", "ValidationDark", "test-without-building",
-                "-only-testing:ImmerseUITests/JournalFlowTests"] + FLOWS[6:]
+                "-only-testing:ImmersiaUITests/JournalFlowTests"] + FLOWS[6:]
         result = self.sandbox.run(dark, fixture("harness-film-card-tap"), xcodebuild_exits="65 0")
         self.assertEqual(result.returncode, 0, result.stderr)
         first, rerun = self.sandbox.calls("xcodebuild-calls")

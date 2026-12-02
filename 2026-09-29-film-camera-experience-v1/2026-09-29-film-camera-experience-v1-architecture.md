@@ -35,13 +35,13 @@ Group and Account material stays deferred to v2 in PRD sections 8 and 8.13 and t
 
 The approved shape is a single on-phone iPhone app.
 It uses iOS services on the phone and three Apple services outside the phone.
-No service operated for Immerse exists: no backend, database, bucket, render worker, push service or join page.
+No service operated for Immersia exists: no backend, database, bucket, render worker, push service or join page.
 The app makes no network call of its own in v1; StoreKit and iOS do their own traffic.
 Source: PRD 1.2 notes, sections 3 and 12; ADR 0012; FR-08; FR-20; pack section 1.
 
 ```text
  iPhone (iOS 26, iPhone only)
-   The Immerse app:  Film Journal UI | Camera pipeline | FilmDomain | RenderCore | Local store (SQLite + files) | Entitlements | Photos Export
+   The Immersia app:  Film Journal UI | Camera pipeline | FilmDomain | RenderCore | Local store (SQLite + files) | Entitlements | Photos Export
    iOS services:     Keychain (Trial record + device id, this-device-only) | StoreKit 2 | Photos library (add-only) | Device backup agent | Permissions
         |                                   |                                   |
         | [1] system permissions            | [2] signed transactions           | [3] OS-managed, encrypted
@@ -49,7 +49,7 @@ Source: PRD 1.2 notes, sections 3 and 12; ADR 0012; FR-08; FR-20; pack section 1
    (inside the phone)                App Store + Apple ID              iCloud or computer backup
    App Store Connect / TestFlight / crash and performance reports (Apple's own; no SDK in the app)
 
-   No Immerse server, database, bucket, Accounts or sign-in.
+   No Immersia server, database, bucket, Accounts or sign-in.
    Deferred to v2: backend API and database, Accounts, Sign in with Apple, Account deletion, media bucket, render worker, push, join page.
 ```
 
@@ -162,7 +162,7 @@ Source: pack section 6.
 
 | Interface | Called by | Owns | Must never | Source |
 | --- | --- | --- | --- | --- |
-| StoreKit 2 | Entitlements, when a new paid Film starts and in Settings | Product configuration; purchase and restore; verified current entitlements; expiry check for new paid Films only; the Manage Subscription entry. Refund and revocation handling stays open under DEC-02. | Require an app Account or sign-in. Gate capture, Development, Darkroom or export on an existing Film. Accept an unverified transaction. Send purchase data to any Immerse service. Be consulted to start the Trial Film: Trial start never needs connectivity and never performs a StoreKit or Apple ID subscription-status check (DEC-15). | FR-20; BIL-01 to BIL-03, BIL-05 to BIL-07; DEC-15; ADR 0006 (partly) |
+| StoreKit 2 | Entitlements, when a new paid Film starts and in Settings | Product configuration; purchase and restore; verified current entitlements; expiry check for new paid Films only; the Manage Subscription entry. Refund and revocation handling stays open under DEC-02. | Require an app Account or sign-in. Gate capture, Development, Darkroom or export on an existing Film. Accept an unverified transaction. Send purchase data to any Immersia service. Be consulted to start the Trial Film: Trial start never needs connectivity and never performs a StoreKit or Apple ID subscription-status check (DEC-15). | FR-20; BIL-01 to BIL-03, BIL-05 to BIL-07; DEC-15; ADR 0006 (partly) |
 | Keychain Services | Entitlements, at Trial start, first save and launch | One Trial item and a random device id (default D2): accessible after first unlock, this-device-only, not synchronizable (default D1). Written around the first saved capture, with launch-time recovery while the app stays installed (default D3); the delete-and-reinstall window after termination is an open item (section 8.1). Trial start happens fully on the phone, with no connectivity and no StoreKit or Apple ID subscription-status check (DEC-15). | Use iCloud Keychain sync. Store media, titles or identity. Be treated as a security boundary against a jailbroken phone. Be replaced by a server, Account or cross-device identifier without a new decision. | FR-21; TRI-02, TRI-04, TRI-11; DEC-15; ADR 0012 |
 | Photos library (PhotoKit, add-only) | Photos Export, after reveal and only on the user's choice | Add-only authorization; writes of developed photos, full Developed Movies and, if chosen, originals; honest success and failure reporting. | Read or import from the library. Write anything before reveal. Write automatically. Report success when permission was denied or the write failed. Promise to recall an exported copy. | FR-08; STO-03 to STO-06; CAP-02 |
 | iOS device backup | iOS, configured by the app through file attributes | Film data in app storage is included; caches and temp files are excluded; the Trial item stays out of a restore to another phone; the privacy copy and Delete Film confirmation say what a backup can restore. | Build app-managed backup or cross-device sync. Exclude Film data. Promise protection without a backup. Keep a removal log that survives a restore. | FR-08; STO-02, STO-11; DEC-17 |

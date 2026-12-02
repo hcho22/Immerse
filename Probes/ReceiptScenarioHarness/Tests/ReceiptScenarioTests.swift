@@ -154,8 +154,8 @@ final class ReceiptScenarioTests: XCTestCase {
     func testAdapterRejectsForeignNamespaceWithoutNativeDispatch() throws {
         let scenario = try make()
         let calls = try RecordedReceiptCalls(configuration: scenario.configuration, evidence: scenario.evidence)
-        XCTAssertEqual(calls.read(service: "com.immerse.device-trial.v1").status, errSecParam)
-        XCTAssertEqual(calls.add(service: "com.immerse.trial-keychain-probe", data: Data()).description, errSecParam.description)
+        XCTAssertEqual(calls.read(service: "app.immersiacamera.device-trial.v1").status, errSecParam)
+        XCTAssertEqual(calls.add(service: "app.immersiacamera.trial-keychain-probe", data: Data()).description, errSecParam.description)
         XCTAssertEqual(calls.update(service: "wrong", data: Data()), errSecParam)
     }
 

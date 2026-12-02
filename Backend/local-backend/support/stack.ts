@@ -59,7 +59,7 @@ export async function convexBackendBinary(): Promise<string> {
   const triple = platformTriple();
   const expected = CONVEX_BACKEND_SHA256[triple];
   if (!expected) throw new Error(`No pinned Convex local backend for ${triple}`);
-  const cache = join(process.env.XDG_CACHE_HOME || join(homedir(), ".cache"), "immerse", "convex-backend", CONVEX_BACKEND_RELEASE, triple);
+  const cache = join(process.env.XDG_CACHE_HOME || join(homedir(), ".cache"), "immersia", "convex-backend", CONVEX_BACKEND_RELEASE, triple);
   const archive = join(cache, "backend.zip");
   const binary = join(cache, "convex-local-backend");
   const digest = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
@@ -127,8 +127,8 @@ export async function startConvexBackend(): Promise<LocalBackend & { process: Ch
   const binary = await convexBackendBinary();
   const port = await freePort();
   const sitePort = await freePort();
-  const state = mkdtempSync(join(tmpdir(), "immerse-convex-"));
-  const instanceName = "immerse-local";
+  const state = mkdtempSync(join(tmpdir(), "immersia-convex-"));
+  const instanceName = "immersia-local";
   const instanceSecret = randomBytes(32).toString("hex");
   const adminKey = execFileSync(binary, ["keygen", "admin-key", "--instance-name", instanceName, "--instance-secret", instanceSecret]).toString().trim();
   const child = spawn(

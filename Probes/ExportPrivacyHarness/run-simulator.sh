@@ -43,7 +43,7 @@ xcrun simctl ui "$SIM" content_size > "$OUT/category-before.txt"
 xcrun simctl ui "$SIM" appearance light
 xcrun simctl ui "$SIM" content_size large
 if [ "$mode" = development-exit ]; then
-  before=$(xcrun simctl get_app_container "$SIM" com.immerse.validation.ExportPrivacyHarness036 data 2> "$OUT/container-before-error.txt") || before=""
+  before=$(xcrun simctl get_app_container "$SIM" app.immersiacamera.validation.ExportPrivacyHarness036 data 2> "$OUT/container-before-error.txt") || before=""
   ruby -rjson -e 'puts JSON.generate(Dir.glob(File.join(ARGV[0],"Documents/ExportScenarios/*")).map{|p|File.basename(p)})' "$before" > "$OUT/histories-before.json"
 fi
 find Probes/ExportPrivacyHarness -type f ! -path '*/xcuserdata/*' -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 > "$OUT/source.sha256"
@@ -71,7 +71,7 @@ if [ -d "$RESULT" ]; then
     xcrun xcresulttool export attachments --path "$RESULT" --output-path "$OUT/attachments" > "$OUT/attachments-export.log"
   fi
 fi
-container=$(xcrun simctl get_app_container "$SIM" com.immerse.validation.ExportPrivacyHarness036 data)
+container=$(xcrun simctl get_app_container "$SIM" app.immersiacamera.validation.ExportPrivacyHarness036 data)
 if [ "$mode" != receipt-scope ] && [ "$mode" != development-exit ] && [ -d "$container/Documents/ExportScenarios" ]; then
   cp -R "$container/Documents/ExportScenarios" "$OUT/scenarios"
 fi

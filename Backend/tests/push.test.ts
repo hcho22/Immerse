@@ -28,7 +28,7 @@ describe("push from Convex to Apple's service", () => {
     expect(request!.httpVersion).toBe("2.0");
     expect(request!.method).toBe("POST");
     expect(request!.path).toBe(`/3/device/${tokenA}`);
-    expect(request!.headers["apns-topic"]).toBe("com.immerse.FilmJournal");
+    expect(request!.headers["apns-topic"]).toBe("app.immersiacamera.FilmJournal");
     expect(request!.headers["apns-push-type"]).toBe("alert");
     expect(request!.headers["apns-priority"]).toBe("10");
     expect(JSON.parse(request!.body)).toEqual({

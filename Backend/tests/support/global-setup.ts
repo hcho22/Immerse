@@ -36,7 +36,7 @@ export async function setup(project: TestProject) {
   const consolePort = await freePort();
   const accessKeyId = `test${randomBytes(8).toString("hex")}`;
   const secretAccessKey = randomBytes(24).toString("hex");
-  dataDirectory = mkdtempSync(join(tmpdir(), "immerse-r2-"));
+  dataDirectory = mkdtempSync(join(tmpdir(), "immersia-r2-"));
   minio = spawn(
     binary,
     ["server", dataDirectory, "--address", `127.0.0.1:${port}`, "--console-address", `127.0.0.1:${consolePort}`, "--quiet"],
@@ -60,7 +60,7 @@ export async function setup(project: TestProject) {
     throw new Error("The R2 stand-in did not become ready in 20 seconds");
   })();
   await Promise.race([ready, failedToStart]);
-  const bucket = "immerse-pictures";
+  const bucket = "immersia-pictures";
   const region = "us-east-1";
   const client = new AwsClient({ accessKeyId, secretAccessKey, service: "s3", region });
   const created = await client.fetch(`${endpoint}/${bucket}`, { method: "PUT" });

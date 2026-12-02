@@ -49,9 +49,9 @@ xcrun simctl ui "$SIM" appearance > "$OUT/appearance-before.txt"
 xcrun simctl ui "$SIM" content_size > "$OUT/category-before.txt"
 xcrun simctl ui "$SIM" appearance light
 xcrun simctl ui "$SIM" content_size large
-container=$(xcrun simctl get_app_container "$SIM" com.immerse.PopulatedJournalHarness data 2> "$OUT/container-before-error.txt") || container=""
+container=$(xcrun simctl get_app_container "$SIM" app.immersiacamera.PopulatedJournalHarness data 2> "$OUT/container-before-error.txt") || container=""
 ruby -rjson -e 'puts JSON.generate(Dir.glob(File.join(ARGV[0],"Documents/WorkflowHistories/*")).map{|p|File.basename(p)})' "$container" > "$OUT/histories-before.json"
-find Probes/PopulatedJournalHarness App/Immerse/Sources -type f ! -path '*/xcuserdata/*' -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 > "$OUT/source.sha256"
+find Probes/PopulatedJournalHarness App/Immersia/Sources -type f ! -path '*/xcuserdata/*' -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 > "$OUT/source.sha256"
 git rev-parse HEAD > "$OUT/base-revision.txt"
 xcodebuild -version > "$OUT/xcode.txt"
 printf 'mode=%s\nselection=%s\n' "$mode" "$selection" > "$OUT/selection.txt"
@@ -68,7 +68,7 @@ if [ -d "$RESULT" ]; then
   xcrun xcresulttool get test-results tests --path "$RESULT" --format json > "$OUT/tests.json"
   xcrun xcresulttool export attachments --path "$RESULT" --output-path "$OUT/attachments" > "$OUT/attachments-export.log"
 fi
-container=$(xcrun simctl get_app_container "$SIM" com.immerse.PopulatedJournalHarness data)
+container=$(xcrun simctl get_app_container "$SIM" app.immersiacamera.PopulatedJournalHarness data)
 ruby -rjson -rfileutils -e '
  before=JSON.parse(File.read(ARGV[1])); out=ARGV[2]; FileUtils.mkdir_p(out)
  paths=Dir.glob(File.join(ARGV[0],"Documents/WorkflowHistories/*")).reject{|p|before.include?(File.basename(p))}
