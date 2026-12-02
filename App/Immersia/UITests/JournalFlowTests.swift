@@ -120,7 +120,10 @@ final class JournalFlowTests: ScreenTestCase {
         try audit(app, name: "16mm-title-accessibility-largest", for: scrolledAuditTypes)
         retainScreenshot(name: "16mm-title-accessibility-largest")
         let load = app.buttons["load-film"]
-        scrollUp(app, until: load)
+        // Until the whole command shows, not a sliver of it: a list that stopped short of the end had already passed the
+        // gap the short drags below look for, and each one took it further away
+        // (Evidence/NativeApp/largest-text-command-scroll-088.md).
+        scrollUpUntilWhole(app, load)
         // At the end of the screen the text above Load Film can sit half under the navigation bar, where the contrast
         // check measures it against the bar. The screen moves back down in short drags, each shorter than the gap
         // between two rows, until the first text showing below the bar starts at or below the bar's bottom edge.
