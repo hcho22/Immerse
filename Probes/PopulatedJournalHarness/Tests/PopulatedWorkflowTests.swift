@@ -423,8 +423,8 @@ final class PopulatedWorkflowTests: HarnessTestCase {
         revealed.buttons["Done"].tap()
         let asked = app.staticTexts["Originals of 10 photos"]
         XCTAssertTrue(asked.waitForExistence(timeout: 10), "Closing the pack's last print brings one question for all ten")
-        let keep = app.buttons["Save to Photos, then remove from Immerse"]
-        let remove = app.buttons["Remove from Immerse without saving"]
+        let keep = app.buttons["Save to Photos, then remove from Immersia"]
+        let remove = app.buttons["Remove from Immersia without saving"]
         XCTAssertTrue(keep.exists)
         XCTAssertTrue(remove.exists)
         let confirm = app.buttons["confirm-original-choice"]
@@ -439,7 +439,7 @@ final class PopulatedWorkflowTests: HarnessTestCase {
         tapWhole(app, app.buttons["Originals"])
         XCTAssertTrue(app.navigationBars["Originals"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Original captures"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Remove from Immerse without saving"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Remove from Immersia without saving"].waitForExistence(timeout: 5))
         snapshot(app, "Instant-originals-remain-available-on-film-screen")
         app.buttons["Cancel"].tap()
     }
@@ -453,7 +453,7 @@ final class PopulatedWorkflowTests: HarnessTestCase {
         let revealed = printRevealedAtTheCamera(10, app: app)
         revealed.buttons["Done"].tap()
         XCTAssertTrue(app.staticTexts["Originals of 10 photos"].waitForExistence(timeout: 10))
-        app.buttons["Remove from Immerse without saving"].tap()
+        app.buttons["Remove from Immersia without saving"].tap()
         let confirm = app.buttons["confirm-original-choice"]
         let chosen = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == true"), object: confirm)
         XCTAssertEqual(XCTWaiter().wait(for: [chosen], timeout: 5), .completed)
@@ -465,7 +465,7 @@ final class PopulatedWorkflowTests: HarnessTestCase {
         XCTAssertFalse(app.navigationBars["Originals"].waitForExistence(timeout: 2), "Nothing is asked again")
         tapWhole(app, app.buttons["Originals"])
         XCTAssertTrue(app.navigationBars["Originals"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["Remove from Immerse without saving"].waitForExistence(timeout: 2),
+        XCTAssertFalse(app.buttons["Remove from Immersia without saving"].waitForExistence(timeout: 2),
                        "Every original of the pack was decided by the one answer")
         app.buttons["Cancel"].firstMatch.tap()
     }
@@ -515,7 +515,7 @@ final class PopulatedWorkflowTests: HarnessTestCase {
         XCTAssertFalse(app.navigationBars["Originals"].waitForExistence(timeout: 2))
         app.buttons["Originals"].tap()
         XCTAssertTrue(app.navigationBars["Originals"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Remove from Immerse without saving"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Remove from Immersia without saving"].waitForExistence(timeout: 5))
         app.buttons["Cancel"].tap()
     }
 
@@ -543,7 +543,7 @@ final class PopulatedWorkflowTests: HarnessTestCase {
         XCTAssertFalse(app.navigationBars["Originals"].waitForExistence(timeout: 2), "The Film screen does not ask before the pack is full")
         tapWhole(app, app.buttons["Originals"])
         XCTAssertTrue(app.navigationBars["Originals"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Remove from Immerse without saving"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Remove from Immersia without saving"].waitForExistence(timeout: 5))
         app.buttons["Cancel"].tap()
     }
 

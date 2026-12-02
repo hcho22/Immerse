@@ -1,7 +1,7 @@
 import ImmerseServer
 import SwiftUI
 
-/// Immerse's mini-app (v2 PRD V2-FR-19): the App Clip a Group Film's link or QR code opens on an iPhone with nothing
+/// Immersia's mini-app (v2 PRD V2-FR-19): the App Clip a Group Film's link or QR code opens on an iPhone with nothing
 /// installed. It holds what a guest needs and no more: the Join Confirmation, the shooting screen of the event's Camera,
 /// Development of their pictures, the upload queue, and the album after the reveal with the invitation to install the
 /// full app. It is the full app's own Group Film code (`GroupFilms`, `JoinConfirmationView`, `GroupFilmEventView`,

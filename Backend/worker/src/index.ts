@@ -185,7 +185,7 @@ async function pictureBytes(env: Env, fetcher: Fetch, code: string, pictureId: s
 }
 
 const NOT_SHARED = "This event's pictures are not shared on the web.";
-const UNREACHABLE = "Immerse could not be reached just now. Try again in a moment.";
+const UNREACHABLE = "Immersia could not be reached just now. Try again in a moment.";
 
 async function handle(request: Request, env: Env, fetcher: Fetch): Promise<Response> {
   const url = new URL(request.url);
@@ -218,7 +218,7 @@ async function handle(request: Request, env: Env, fetcher: Fetch): Promise<Respo
       "x-content-type-options": "nosniff",
     });
     if (url.searchParams.get("download") === "1") {
-      headers.set("content-disposition", `attachment; filename="immerse-${parts[3]!.slice(0, 8)}.${extension(picture.contentType)}"`);
+      headers.set("content-disposition", `attachment; filename="immersia-${parts[3]!.slice(0, 8)}.${extension(picture.contentType)}"`);
     }
     return new Response(request.method === "HEAD" ? null : picture.body, { headers });
   }
@@ -282,7 +282,7 @@ async function handle(request: Request, env: Env, fetcher: Fetch): Promise<Respo
         return picture.body;
       },
     }));
-    const name = all.length === 1 ? "immerse-album.zip" : `immerse-album-part-${wanted}.zip`;
+    const name = all.length === 1 ? "immersia-album.zip" : `immersia-album-part-${wanted}.zip`;
     return new Response(request.method === "HEAD" ? null : zipStream(entries), {
       headers: {
         "content-type": "application/zip",

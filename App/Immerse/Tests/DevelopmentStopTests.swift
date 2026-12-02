@@ -47,7 +47,7 @@ final class DevelopmentStopTests: XCTestCase {
         try await waitUntil { model.alert != nil }
         XCTAssertTrue(leaving.left, "The app left the screen while the clip developed")
         let alert = try XCTUnwrap(model.alert)
-        XCTAssertEqual(alert.message, "Development stopped because Immerse left the screen. Saved captures are unchanged. Tap Resume Development and keep Immerse open until it finishes.")
+        XCTAssertEqual(alert.message, "Development stopped because Immersia left the screen. Saved captures are unchanged. Tap Resume Development and keep Immersia open until it finishes.")
         XCTAssertFalse(alert.message.contains("storage"), alert.message)
         let stopped = try XCTUnwrap(model.film(film.id))
         XCTAssertEqual(stopped.developmentState, .developing)
@@ -70,7 +70,7 @@ final class DevelopmentStopTests: XCTestCase {
         XCTAssertEqual(screen.holds, [true, false, true, false])
     }
 
-    /// The other order an iPhone can take: iOS takes the clip's encoder as Immerse leaves the screen, and the writer's
+    /// The other order an iPhone can take: iOS takes the clip's encoder as Immersia leaves the screen, and the writer's
     /// failure reaches Development before the stop does. The scene's move to the background is recorded as it is
     /// reported, so the failure still reads as the stop, and the Film stays resumable with nothing lost.
     func testAWriterFailureThatReachesDevelopmentBeforeTheStopReadsAsTheStop() async throws {
@@ -102,7 +102,7 @@ final class DevelopmentStopTests: XCTestCase {
         let stop = try XCTUnwrap(ended, "A stopped Development reported success")
         XCTAssertTrue(stop is DevelopmentSuspended, "Reported as the stop, not as the writer's failure: \(stop)")
         XCTAssertEqual(FailureCopy.message(for: DevelopmentFailure(underlying: stop, retry: "Resume Development")),
-                       "Development stopped because Immerse left the screen. Saved captures are unchanged. Tap Resume Development and keep Immerse open until it finishes.")
+                       "Development stopped because Immersia left the screen. Saved captures are unchanged. Tap Resume Development and keep Immersia open until it finishes.")
         model.refresh()
         let stopped = try XCTUnwrap(model.film(film.id))
         XCTAssertEqual(stopped.developmentState, .developing)
@@ -123,7 +123,7 @@ final class DevelopmentStopTests: XCTestCase {
     }
 
     /// An Instant print develops as it is saved, at the camera, which shows its failure in place of the Resume Development
-    /// the Film's screen offers: a print stopped as Immerse leaves the screen says to open the Film and tap it there.
+    /// the Film's screen offers: a print stopped as Immersia leaves the screen says to open the Film and tap it there.
     func testAnInstantPrintStoppedAtTheCameraSaysToOpenTheFilmAndResume() async throws {
         let leaving = LeavesTheScreen()
         let model = try JournalModel(root: root, trialStore: KeychainDeviceTrialStore(calls: HeldReceiptCalls()),
@@ -140,7 +140,7 @@ final class DevelopmentStopTests: XCTestCase {
         model.developSavedPrint(film.id) { notice.text = $0 }
         try await waitUntil { notice.text != nil }
         XCTAssertTrue(leaving.left, "The app left the screen while the print developed")
-        XCTAssertEqual(notice.text, "Development stopped because Immerse left the screen. Saved captures are unchanged. Open the Film and tap Resume Development and keep Immerse open until it finishes.")
+        XCTAssertEqual(notice.text, "Development stopped because Immersia left the screen. Saved captures are unchanged. Open the Film and tap Resume Development and keep Immersia open until it finishes.")
         XCTAssertNil(model.alert, "The camera shows it, not the Journal")
         XCTAssertTrue(try XCTUnwrap(model.film(film.id)).offersResumeDevelopment)
 
@@ -165,14 +165,14 @@ final class DevelopmentStopTests: XCTestCase {
         let writer = NativeRenderError.writerFailed(underlying: NSError(domain: AVFoundationErrorDomain, code: -11800))
         failing.arm(writer)
         let sound = try await failure { try await model.selectMovieSound(film.id, choice: .silent, assetID: nil) }
-        XCTAssertEqual(FailureCopy.message(for: sound), "Immerse could not finish writing this Film's developed photos or clips, so Development stopped. Saved captures are unchanged. Tap Apply sound choice to try again.")
+        XCTAssertEqual(FailureCopy.message(for: sound), "Immersia could not finish writing this Film's developed photos or clips, so Development stopped. Saved captures are unchanged. Tap Apply sound choice to try again.")
         failing.arm(PersistenceError.soundtrackUnavailable)
         let soundtrack = try await failure { try await model.selectMovieSound(film.id, choice: .recordedSound, assetID: nil) }
         XCTAssertEqual(FailureCopy.message(for: soundtrack), "The Soundtrack chosen for this Movie could not be read, so the Movie was not made. Saved captures are unchanged. Choose the Movie's sound again, or tap Apply sound choice.")
 
         failing.arm(writer)
         let discard = try await failure { try await model.remove(film.id, sequence: 1) }
-        XCTAssertEqual(FailureCopy.message(for: discard), "Immerse could not finish writing this Film's developed photos or clips, so Development stopped. Saved captures are unchanged. Tap Rebuild Movie to try again.")
+        XCTAssertEqual(FailureCopy.message(for: discard), "Immersia could not finish writing this Film's developed photos or clips, so Development stopped. Saved captures are unchanged. Tap Rebuild Movie to try again.")
         let unbuilt = try XCTUnwrap(model.film(film.id))
         XCTAssertEqual(unbuilt.captures.map(\.isDiscarded), [true, false])
         XCTAssertTrue(unbuilt.canPlaybackDevelopedMovie, "The Film's screen offers Rebuild Movie in the Movie's place")
@@ -186,7 +186,7 @@ final class DevelopmentStopTests: XCTestCase {
     }
 
     /// Once a Movie Film reads Developed and plays its Movie, its originals chosen to be removed go after it. A stop then,
-    /// as Immerse leaves the screen and iOS takes the decoder reading the Developed Clip, shows nothing, as before the stop
+    /// as Immersia leaves the screen and iOS takes the decoder reading the Developed Clip, shows nothing, as before the stop
     /// was reported: nothing the person needs was lost, and the originals stay.
     func testAStopWhileTheOriginalsAreRemovedAfterTheFilmIsDevelopedShowsNothing() async throws {
         let failing = FailsNextDevelopment()
@@ -321,18 +321,18 @@ final class DevelopmentStopTests: XCTestCase {
             .init(domain: AVFoundationErrorDomain, code: -11821, description: "Cannot Decode")
         ]))
         let causes: [(Error, String)] = [
-            (DevelopmentSuspended(), "Development stopped because Immerse left the screen."),
+            (DevelopmentSuspended(), "Development stopped because Immersia left the screen."),
             (NativeRenderError.tableReaderUnavailable, "This iPhone could not prepare the colors of the Color Film Stock, so Development stopped."),
-            (NativeRenderError.unrenderableTreatment, "This Film began developing in a newer version of Immerse, so this version cannot finish it."),
-            (PersistenceError.treatmentConflict, "This Film began developing in a newer version of Immerse, so this version cannot finish it."),
-            (NativeRenderError.invalidMovie(underlying: interrupted), "Immerse could not read one of this Film's photos or clips, so Development stopped."),
-            (NativeRenderError.unreadableSource, "Immerse could not read one of this Film's photos or clips, so Development stopped."),
-            (unread, "Immerse could not read one of this Film's photos or clips, so Development stopped."),
-            (PersistenceError.invalidMedia, "Immerse could not read one of this Film's photos or clips, so Development stopped."),
-            (PersistenceError.clipChecksumMismatch(1), "Immerse could not read one of this Film's photos or clips, so Development stopped."),
-            (NativeRenderError.writerFailed(underlying: interrupted), "Immerse could not finish writing this Film's developed photos or clips, so Development stopped."),
-            (NativeRenderError.writerTimedOut, "Immerse could not finish writing this Film's developed photos or clips, so Development stopped."),
-            (NativeRenderError.renderFailed, "Immerse could not finish writing this Film's developed photos or clips, so Development stopped."),
+            (NativeRenderError.unrenderableTreatment, "This Film began developing in a newer version of Immersia, so this version cannot finish it."),
+            (PersistenceError.treatmentConflict, "This Film began developing in a newer version of Immersia, so this version cannot finish it."),
+            (NativeRenderError.invalidMovie(underlying: interrupted), "Immersia could not read one of this Film's photos or clips, so Development stopped."),
+            (NativeRenderError.unreadableSource, "Immersia could not read one of this Film's photos or clips, so Development stopped."),
+            (unread, "Immersia could not read one of this Film's photos or clips, so Development stopped."),
+            (PersistenceError.invalidMedia, "Immersia could not read one of this Film's photos or clips, so Development stopped."),
+            (PersistenceError.clipChecksumMismatch(1), "Immersia could not read one of this Film's photos or clips, so Development stopped."),
+            (NativeRenderError.writerFailed(underlying: interrupted), "Immersia could not finish writing this Film's developed photos or clips, so Development stopped."),
+            (NativeRenderError.writerTimedOut, "Immersia could not finish writing this Film's developed photos or clips, so Development stopped."),
+            (NativeRenderError.renderFailed, "Immersia could not finish writing this Film's developed photos or clips, so Development stopped."),
             (PersistenceError.soundtrackUnavailable, "The Soundtrack chosen for this Movie could not be read, so the Movie was not made."),
             (PersistenceError.soundtrackChanged, "The Movie's sound changed while the Movie was being made."),
             (PersistenceError.filmNotFound, "This Film is no longer in your Journal, so it was not developed."),
@@ -561,7 +561,7 @@ final class DevelopmentStopTests: XCTestCase {
     }
 }
 
-/// Stands in for iOS taking the clip's encoder as Immerse leaves the screen, before the stop reaches the Development:
+/// Stands in for iOS taking the clip's encoder as Immersia leaves the screen, before the stop reaches the Development:
 /// once the clip has developed it waits for the test to take the encoder, then fails the clip's writer at once with the
 /// error iOS gives ("Operation Interrupted"), noting whether the stop had reached it by then. Later Developments go on.
 private final class EncoderTakenFirst: Sendable {

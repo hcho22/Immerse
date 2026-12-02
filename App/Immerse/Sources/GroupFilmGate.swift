@@ -140,7 +140,7 @@ struct AgeConfirmationView: View {
                     .accessibilityLabel("Birth year")
                     .accessibilityIdentifier("birth-year")
             }
-            Text("Your birth month and year stay on this iPhone. Immerse keeps only that you confirmed you are 13 or over.")
+            Text("Your birth month and year stay on this iPhone. Immersia keeps only that you confirmed you are 13 or over.")
                 .orbitFont(.footnote).foregroundStyle(Orbit.label).fixedSize(horizontal: false, vertical: true)
             Button("Continue") {
                 yearFocused = false

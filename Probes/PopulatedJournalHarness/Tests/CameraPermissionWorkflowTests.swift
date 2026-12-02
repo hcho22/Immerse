@@ -24,7 +24,7 @@ import XCTest
         }
         defer { removeUIInterruptionMonitor(monitor) }
         app.buttons["Open Camera"].tap()
-        let guidance = app.staticTexts["Camera access is off. Allow Camera for Immerse in iPhone Settings. Saved captures are unchanged."]
+        let guidance = app.staticTexts["Camera access is off. Allow Camera for Immersia in iPhone Settings. Saved captures are unchanged."]
         // The monitor runs only on an interaction made while the request is showing, which can appear late.
         for _ in 0..<20 where !guidance.exists {
             app.navigationBars.firstMatch.tap()

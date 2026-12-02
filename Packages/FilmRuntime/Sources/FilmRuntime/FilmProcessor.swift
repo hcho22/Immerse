@@ -18,7 +18,7 @@ public struct DevelopmentSuspended: Error, Equatable {
 }
 
 /// A Development that made and showed its result, but did not remove the originals the person chose to remove after it:
-/// their verification or removal failed. The developed Film is whole, and its originals stay in Immerse.
+/// their verification or removal failed. The developed Film is whole, and its originals stay in Immersia.
 public struct OriginalsNotRemoved: Error {
     public let underlying: Error
 

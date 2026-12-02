@@ -63,7 +63,7 @@ struct JoinConfirmationView: View {
     @ViewBuilder private func content(_ preview: JoinPreview) -> some View {
         if let event = preview.event {
             Text(event.title).orbitFont(.title).accessibilityAddTraits(.isHeader).accessibilityIdentifier("join-title")
-            Text(event.hostLeft ? "The Host has left Immerse" : "Hosted by \(event.hostName ?? "the Host")")
+            Text(event.hostLeft ? "The Host has left Immersia" : "Hosted by \(event.hostName ?? "the Host")")
                 .orbitFont(.body).foregroundStyle(Orbit.body)
             VStack(alignment: .leading, spacing: 8) {
                 detail("camera", "\(GroupFilmsCopy.camera(event.camera)), \(event.exposuresPerRoll) exposures")

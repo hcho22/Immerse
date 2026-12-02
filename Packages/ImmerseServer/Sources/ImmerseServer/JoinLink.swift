@@ -2,7 +2,7 @@ import Foundation
 
 /// The Join Code's link (v2 PRD V2-FR-15): `https://<join host>/j/<code>`, the one link and QR code an event keeps for its
 /// whole life unless the Host replaces the code. The join host is configuration (`ServerConfiguration.joinHost`); on an
-/// iPhone with Immerse installed it opens the full app through its associated domain (Backend/SETUP.md).
+/// iPhone with Immersia installed it opens the full app through its associated domain (Backend/SETUP.md).
 public enum JoinLink {
     /// A code is 22 base64url characters: 128 bits.
     static func isCode(_ text: String) -> Bool {

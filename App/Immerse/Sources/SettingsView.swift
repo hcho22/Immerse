@@ -11,6 +11,11 @@ struct SettingsView: View {
     @Environment(\.groupFilms) private var groupFilms
     @Environment(\.rollShop) private var rollShop
 
+    private static var versionLine: String {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        return ["Immersia", version].compactMap(\.self).joined(separator: " ")
+    }
+
     var body: some View {
         NavigationStack {
             GeometryReader { screen in
@@ -59,7 +64,7 @@ struct SettingsView: View {
                         Text("Exports are optional. Photos receives only the revealed media you choose. A developed export is a flattened result, not a restorable Film or edit history.")
                     }
                     if let error = model.catalogError { OrbitNote(.error, error) }
-                    Text("Immerse 1.0").orbitFont(.footnote).foregroundStyle(Orbit.smallest)
+                    Text(Self.versionLine).orbitFont(.footnote).foregroundStyle(Orbit.smallest)
                         .frame(maxWidth: .infinity).padding(.top, 20)
                 }
                 .padding(.horizontal, Orbit.gutter).padding(.bottom, 24)
@@ -212,7 +217,7 @@ private struct GroupFilmsSettingsSection: View {
             VStack(alignment: .leading, spacing: 12) {
                 OrbitSectionLabel("Group Films").padding(.leading, 4).padding(.top, 8)
                 if let address = groupFilms.supportAddress {
-                    Text("Reports and questions about Group Films go to \(address). Immerse's support answers within 48 hours.")
+                    Text("Reports and questions about Group Films go to \(address). Immersia's support answers within 48 hours.")
                         .orbitFont(.body).foregroundStyle(Orbit.body).fixedSize(horizontal: false, vertical: true)
                         .orbitRow()
                         .accessibilityIdentifier("support-address")

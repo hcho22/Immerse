@@ -46,7 +46,7 @@ extension ImmerseAppDelegate: UNUserNotificationCenterDelegate {
         await MainActor.run { GroupFilmAlertRouter.shared.open(eventID: eventID) }
     }
 
-    /// While Immerse is open the alert still shows, so the person knows the album is ready.
+    /// While Immersia is open the alert still shows, so the person knows the album is ready.
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
                                             willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
         [.banner, .sound]

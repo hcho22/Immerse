@@ -28,7 +28,7 @@ extension FilmRepository {
         return film
     }
 
-    /// Deletes a capture's original once Immerse's server has confirmed its developed picture whole (V2-FR-36). The
+    /// Deletes a capture's original once Immersia's server has confirmed its developed picture whole (V2-FR-36). The
     /// capture keeps its place and, on the Instant, its developed print, which its shooter keeps seeing until the reveal
     /// (V2-FR-32). Repeating it does nothing.
     public func removeEventOriginal(filmID: UUID, sequenceNumber: Int) throws {

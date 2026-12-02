@@ -235,7 +235,7 @@ final class RollShopTests: XCTestCase {
         XCTAssertFalse(shop.subscriberOffered)
         XCTAssertNil(shop.notice)
 
-        // Another Account, with the same display name, signs in while Immerse's server cannot be reached for Rolls.
+        // Another Account, with the same display name, signs in while Immersia's server cannot be reached for Rolls.
         signIn.hasSession = true
         server.offline = true
         await hosting.refresh()

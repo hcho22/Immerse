@@ -149,9 +149,9 @@ describe("the message for everyone who cannot join (V2-FR-18)", () => {
     const unreachable = joinPageWorker(t, { CONVEX_SITE_URL: undefined });
     const response = await unreachable.get(`/j/${joinCode}`);
     expect(response.status).toBe(503);
-    expect(await words(response)).toContain("Immerse could not be reached just now. Try again in a moment.");
+    expect(await words(response)).toContain("Immersia could not be reached just now. Try again in a moment.");
     const wrongSecret = joinPageWorker(t, { WEB_GATEWAY_SECRET: "not-the-secret-not-the-secret-not-the-secret" });
-    expect(await words(await wrongSecret.get(`/j/${joinCode}`))).toContain("Immerse could not be reached just now.");
+    expect(await words(await wrongSecret.get(`/j/${joinCode}`))).toContain("Immersia could not be reached just now.");
     expect((await page.request(`/j/${joinCode}`, { method: "POST" })).status).toBe(405);
     let asked = 0;
     const limited = joinPageWorker(t, { JOIN_LIMITER: { limit: async ({ key }) => ({ success: key !== "203.0.113.9" || (asked += 1) <= 2 }) } });
@@ -181,9 +181,9 @@ describe("the route for everyone who can join (V2-FR-19, V2-FR-21)", () => {
     expect(text).toContain("6×6 · 12 exposures a Roll · Color");
     expect(text).toMatch(/Shooting ends .* The album reveals /);
     expect(text).toContain("Every picture stays sealed until the reveal.");
-    expect(text).toContain("Tap Open on the Immerse card to join with nothing to install");
+    expect(text).toContain("Tap Open on the Immersia card to join with nothing to install");
     expect(text).toContain("an Apple Account that cannot use App Clips, such as a child's account or one with Ask to Buy");
-    expect(text).toContain("Install Immerse, then open this link again.");
+    expect(text).toContain("Install Immersia, then open this link again.");
     expect(html).toContain(`href="https://apps.apple.com/app/id1234567890"`);
     expect(text).not.toContain("Shooting needs");
   });
@@ -305,7 +305,7 @@ describe("the view-only web album (V2-FR-47)", () => {
     expect(view.headers.get("cache-control")).toBe("private, no-store");
     expect(new Uint8Array(await view.arrayBuffer())).toEqual(first.view.bytes);
     const full = await page.get(`/j/${joinCode}/p/${ids[2]}/full?download=1`);
-    expect(full.headers.get("content-disposition")).toMatch(/^attachment; filename="immerse-[^"]+\.jpg"$/);
+    expect(full.headers.get("content-disposition")).toMatch(/^attachment; filename="immersia-[^"]+\.jpg"$/);
     expect(new Uint8Array(await full.arrayBuffer())).toEqual(third.file.bytes);
   });
 
@@ -328,7 +328,7 @@ describe("the view-only web album (V2-FR-47)", () => {
     expect(html).toContain(`href="/j/${joinCode}/album.zip"`);
     const response = await page.get(`/j/${joinCode}/album.zip`);
     expect(response.headers.get("content-type")).toBe("application/zip");
-    expect(response.headers.get("content-disposition")).toBe(`attachment; filename="immerse-album.zip"`);
+    expect(response.headers.get("content-disposition")).toBe(`attachment; filename="immersia-album.zip"`);
     const bytes = new Uint8Array(await response.arrayBuffer());
     expect(Number(response.headers.get("content-length"))).toBe(bytes.length);
     const entries = unzip(bytes);

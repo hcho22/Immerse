@@ -198,7 +198,7 @@ struct GroupAlbumSection: View {
     @discardableResult
     private func share(_ picture: AlbumPicture) async -> Bool {
         guard let data = await download(picture) else { return false }
-        let name = String(format: "Immerse %03d.%@", picture.number, picture.contentType == "image/heic" ? "heic" : "jpg")
+        let name = String(format: "Immersia %03d.%@", picture.number, picture.contentType == "image/heic" ? "heic" : "jpg")
         let folder = FileManager.default.temporaryDirectory.appending(path: "Shared", directoryHint: .isDirectory)
         let file = folder.appending(path: name)
         do {
@@ -206,7 +206,7 @@ struct GroupAlbumSection: View {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try data.write(to: file, options: .atomic)
         } catch {
-            groupFilms?.notice = "Immerse could not get the picture ready. Free space and try again."
+            groupFilms?.notice = "Immersia could not get the picture ready. Free space and try again."
             return false
         }
         ShareSheet.present([file])
@@ -241,7 +241,7 @@ struct GroupAlbumSection: View {
         guard let groupFilms else { return false }
         let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
         guard status == .authorized || status == .limited else {
-            groupFilms.notice = "Saving needs permission to add to Photos. Allow it for Immerse in iPhone Settings."
+            groupFilms.notice = "Saving needs permission to add to Photos. Allow it for Immersia in iPhone Settings."
             return false
         }
         for picture in pictures {
@@ -385,7 +385,7 @@ struct AlbumPictureView: View {
     }
 }
 
-/// Reporting a picture to the Host and Immerse's support (V2-FR-54): the reason only; the Host never learns who reported.
+/// Reporting a picture to the Host and Immersia's support (V2-FR-54): the reason only; the Host never learns who reported.
 private struct ReportSheet: View {
     @Environment(\.groupFilms) private var groupFilms
     @Environment(\.dismiss) private var dismiss
@@ -411,7 +411,7 @@ private struct ReportSheet: View {
 
     private var reportFooter: String {
         let address = groupFilms?.supportAddress.map { " You can also write to \($0)." } ?? ""
-        return "The report goes to the Host and to Immerse's support, who answer within 48 hours. The Host does not learn who reported it, and nothing is removed until the Host or support removes it.\(address)"
+        return "The report goes to the Host and to Immersia's support, who answer within 48 hours. The Host does not learn who reported it, and nothing is removed until the Host or support removes it.\(address)"
     }
 }
 

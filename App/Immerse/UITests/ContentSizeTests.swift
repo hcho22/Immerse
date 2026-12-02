@@ -206,7 +206,7 @@ final class ContentSizeTests: ScreenTestCase {
         Target(name: "Backup", type: .staticText, labelPrefix: "Films, sealed captures"),
         Target(name: "Photos row", type: .button, identifier: "settings-Saving to Photos"),
         Target(name: "Photos exports", type: .staticText, labelPrefix: "Exports are optional."),
-        Target(name: "Version", type: .staticText, label: "Immerse 1.0"),
+        Target(name: "Version", type: .staticText, label: "Immersia 1.0"),
     ]
 
     private static let sizes = ["XS", "S", "M", "L", "XL", "XXL", "XXXL",
@@ -505,7 +505,7 @@ final class ContentSizeTests: ScreenTestCase {
         Thread.sleep(forTimeInterval: 1)
         if fromEnd {
             // Flicks that coast reach the end quickly; `swipeUp()` did not scroll this list in landscape.
-            let version = app.staticTexts["Immerse 1.0"]
+            let version = app.staticTexts["Immersia 1.0"]
             func toTheEnd() {
                 for _ in 0..<20 {
                     if version.exists && version.frame.maxY <= app.frame.maxY - 34 { break }

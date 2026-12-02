@@ -100,7 +100,7 @@ struct GroupFilmEventView: View {
     private func header(_ place: LocalPlace) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(place.summary.title).orbitFont(.title).accessibilityAddTraits(.isHeader).accessibilityIdentifier("group-event-title")
-            Text(place.summary.hostLeft ? "The Host has left Immerse" : "Hosted by \(place.summary.hostName ?? "the Host")")
+            Text(place.summary.hostLeft ? "The Host has left Immersia" : "Hosted by \(place.summary.hostName ?? "the Host")")
                 .orbitFont(.body).foregroundStyle(Orbit.body)
                 .accessibilityIdentifier("group-event-host")
             Text([GroupFilmsCopy.camera(place.summary.camera), "\(place.summary.exposuresPerRoll) exposures a Roll",

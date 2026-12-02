@@ -275,14 +275,14 @@ extension View {
 }
 
 enum PrivacyCopy {
-    static let settingsV1 = "No Accounts, sign-in, analytics or Immerse server. Your Films stay under your control. The microphone records only sound with Super 8 and 16mm movie clips; clips stay in their Film on this iPhone."
+    static let settingsV1 = "No Accounts, sign-in, analytics or Immersia server. Your Films stay under your control. The microphone records only sound with Super 8 and 16mm movie clips; clips stay in their Film on this iPhone."
     /// The same paragraph where the app has a server (V2-FR-74): personal Films stay on the iPhone, and only Group Film
-    /// pictures and the details a Group Film needs reach Immerse's server.
-    static let settingsWithServer = "Your personal Films stay on this iPhone and never reach Immerse's server. Only Group Film pictures, Guest Names and the Account of a Host go to it. No analytics, advertising or tracking. The microphone records only sound with Super 8 and 16mm movie clips; clips stay in their Film on this iPhone."
-    static let deleteFilm = "Remove this Film and its captures from Immerse? Photos exports remain. Used Trial eligibility is not restored. Restoring an older iOS backup can bring the whole Film back."
+    /// pictures and the details a Group Film needs reach Immersia's server.
+    static let settingsWithServer = "Your personal Films stay on this iPhone and never reach Immersia's server. Only Group Film pictures, Guest Names and the Account of a Host go to it. No analytics, advertising or tracking. The microphone records only sound with Super 8 and 16mm movie clips; clips stay in their Film on this iPhone."
+    static let deleteFilm = "Remove this Film and its captures from Immersia? Photos exports remain. Used Trial eligibility is not restored. Restoring an older iOS backup can bring the whole Film back."
     static let discard = "Remove this capture and its app-controlled copies? No exposures or time are refunded. Photos exports remain, and an older iOS backup can bring discarded media back."
-    static let sources = "This choice cannot be changed. Originals are removed from Immerse only after a usable developed result is verified, and, if selected, after saving to Photos succeeds. Older iOS backups can restore removed originals."
-    static let backup = "Films, sealed captures and reversible edits are included in iOS device backups. Immerse provides no sync or app-managed backup. Without an iOS backup, losing this iPhone loses its Films. Restoring an older backup can bring back discarded media and deleted Films."
+    static let sources = "This choice cannot be changed. Originals are removed from Immersia only after a usable developed result is verified, and, if selected, after saving to Photos succeeds. Older iOS backups can restore removed originals."
+    static let backup = "Films, sealed captures and reversible edits are included in iOS device backups. Immersia provides no sync or app-managed backup. Without an iOS backup, losing this iPhone loses its Films. Restoring an older backup can bring back discarded media and deleted Films."
 }
 
 /// A Development, or a developed Movie's rebuild, that stopped before it finished, with what stopped it, so its message
@@ -310,7 +310,7 @@ enum FailureCopy {
         switch error {
         case is CancellationError: return nil
         case JournalError.cameraDenied:
-            return "Camera access is off. Allow Camera for Immerse in iPhone Settings. Saved captures are unchanged."
+            return "Camera access is off. Allow Camera for Immersia in iPhone Settings. Saved captures are unchanged."
         case JournalError.subscriptionUnavailable:
             return "Subscriptions are not available in this build. Your existing Films remain usable."
         case JournalError.subscriptionRequired:
@@ -326,15 +326,15 @@ enum FailureCopy {
         case PersistenceError.capacityChangedSinceConfirmation:
             return "A capture finished saving while confirmation was open. The Film is still open. Check the updated remaining capacity and confirm again."
         case FilmExportError.permissionDenied:
-            return "Photos access is off, so nothing was saved and this Film is unchanged. Allow Immerse to add to Photos in iPhone Settings, then save again."
+            return "Photos access is off, so nothing was saved and this Film is unchanged. Allow Immersia to add to Photos in iPhone Settings, then save again."
         case FilmExportError.needsPermission:
             return "Photos access was not granted, so nothing was saved and this Film is unchanged. Save again to answer the Photos request."
         case FilmExportError.writeFailed:
             return "Photos could not finish saving, so this Film is unchanged. Anything already saved stays in Photos. Check available storage, then save again."
         case let error as TrialKeychainError:
-            return "Immerse could not read or update this iPhone's secure Trial record (Keychain \(error.status)). Trial eligibility has not been reset, and any capture waiting to save stays private. Try again while your iPhone is unlocked."
+            return "Immersia could not read or update this iPhone's secure Trial record (Keychain \(error.status)). Trial eligibility has not been reset, and any capture waiting to save stays private. Try again while your iPhone is unlocked."
         case NativeRenderError.invalidRecipe:
-            return "A print's Darkroom settings are outside what this version of Immerse can print, so nothing was changed or saved to Photos. The developed photo is unchanged. In that print's Darkroom, choose Reset to Original to print it again."
+            return "A print's Darkroom settings are outside what this version of Immersia can print, so nothing was changed or saved to Photos. The developed photo is unchanged. In that print's Darkroom, choose Reset to Original to print it again."
         case NativeRenderError.instantMasterWithoutCard:
             return "This print is not in the card format every Instant print uses, so it cannot be shown or edited. Nothing was changed."
         case FilmExportError.missingReceipt:
@@ -363,20 +363,20 @@ enum FailureCopy {
         let again = "\(firstTap) to try again."
         switch error {
         case is DevelopmentSuspended:
-            return "Development stopped because Immerse left the screen. \(unchanged) \(firstTap) and keep Immerse open until it finishes."
+            return "Development stopped because Immersia left the screen. \(unchanged) \(firstTap) and keep Immersia open until it finishes."
         case _ where OutOfSpace.reported(by: error):
             return "This iPhone is out of space, so Development stopped. \(unchanged) Free space in iPhone Settings, then \(tap)."
         case NativeRenderError.tableReaderUnavailable:
             return "This iPhone could not prepare the colors of the Color Film Stock, so Development stopped. \(unchanged) \(again)"
         case NativeRenderError.unrenderableTreatment, PersistenceError.treatmentConflict:
-            return "This Film began developing in a newer version of Immerse, so this version cannot finish it. \(unchanged) Update Immerse, then \(tap)."
+            return "This Film began developing in a newer version of Immersia, so this version cannot finish it. \(unchanged) Update Immersia, then \(tap)."
         case NativeRenderError.unreadableSource, NativeRenderError.invalidMovie, PersistenceError.invalidMedia,
              PersistenceError.unreadableMedia, PersistenceError.mediaChangedDuringVerification, PersistenceError.captureNotFound,
              PersistenceError.missingVerifiedMaster, PersistenceError.masterChecksumMismatch,
              PersistenceError.missingDevelopedClip, PersistenceError.clipChecksumMismatch:
-            return "Immerse could not read one of this Film's photos or clips, so Development stopped. \(unchanged) \(again)"
+            return "Immersia could not read one of this Film's photos or clips, so Development stopped. \(unchanged) \(again)"
         case NativeRenderError.writerFailed, NativeRenderError.writerTimedOut, NativeRenderError.renderFailed:
-            return "Immerse could not finish writing this Film's developed photos or clips, so Development stopped. \(unchanged) \(again)"
+            return "Immersia could not finish writing this Film's developed photos or clips, so Development stopped. \(unchanged) \(again)"
         case PersistenceError.soundtrackUnavailable:
             return "The Soundtrack chosen for this Movie could not be read, so the Movie was not made. \(unchanged) Choose the Movie's sound again, or \(tap)."
         case PersistenceError.soundtrackChanged:

@@ -3,7 +3,7 @@ import Foundation
 public enum FilmAccess: Codable, Equatable, Sendable {
     case subscription
     case trial(originDevice: UUID)
-    /// A Roll taken in a Group Film (v2 PRD V2-FR-25): its right to shoot comes from the event on Immerse's server, never
+    /// A Roll taken in a Group Film (v2 PRD V2-FR-25): its right to shoot comes from the event on Immersia's server, never
     /// from the subscription or the Trial (V2-FR-07). Its Film lives in a store of its own, apart from personal Films.
     case groupRoll(eventID: String)
 

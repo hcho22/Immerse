@@ -21,9 +21,9 @@ enum JournalError: Error {
     case cameraDenied, subscriptionUnavailable, subscriptionRequired, trialInProgress(UUID), operationInProgress
 }
 
-/// Keeps the iPhone's screen on while a Development runs, so its auto-lock cannot stop it: Development stops when Immerse
+/// Keeps the iPhone's screen on while a Development runs, so its auto-lock cannot stop it: Development stops when Immersia
 /// leaves the screen (`FilmProcessor.suspendProcessing`), and a Movie's Development can outlast the auto-lock. The
-/// screen may sleep again once the last Development running ends, however it ends. Nothing else in Immerse holds the
+/// screen may sleep again once the last Development running ends, however it ends. Nothing else in Immersia holds the
 /// screen on.
 @MainActor
 final class DevelopmentScreenAwake {
@@ -115,7 +115,7 @@ final class JournalModel {
         Task {
             await billing.refresh()
             do { trialState = try await trial.state(); trialError = nil }
-            catch { trialState = nil; trialError = FailureCopy.systemDetail(for: error) ?? "Reopen Immerse to check again." }
+            catch { trialState = nil; trialError = FailureCopy.systemDetail(for: error) ?? "Reopen Immersia to check again." }
             reloadFilms()
         }
     }

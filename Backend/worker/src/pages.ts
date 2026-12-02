@@ -43,7 +43,7 @@ export type Page = { status: "unknown" } | { status: "unavailable" } | { status:
 
 // What the page knows of the app: set where the Worker is deployed, never in the repository.
 export type AppLinks = {
-  // The App Store id of Immerse, once it has one; the App Clip's bundle identifier.
+  // The App Store id of Immersia, once it has one; the App Clip's bundle identifier.
   appStoreId?: string;
   appClipBundleId?: string;
   supportAddress?: string;
@@ -129,7 +129,7 @@ function document(options: {
 }): string {
   const support = options.links.supportAddress;
   const footer = support
-    ? `<footer><p class="small">Immerse's support: <a href="mailto:${escapeHtml(support)}">${escapeHtml(support)}</a></p></footer>`
+    ? `<footer><p class="small">Immersia's support: <a href="mailto:${escapeHtml(support)}">${escapeHtml(support)}</a></p></footer>`
     : "";
   return `<!doctype html>
 <html lang="en">
@@ -142,12 +142,12 @@ function document(options: {
 <title>${escapeHtml(options.title)}</title>
 <meta property="og:title" content="${escapeHtml(options.title)}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Immerse">
+<meta property="og:site_name" content="Immersia">
 ${options.head ?? ""}<style nonce="${options.nonce}">${STYLE}</style>
 </head>
 <body>
 <main>
-<p class="brand">Immerse</p>
+<p class="brand">Immersia</p>
 ${options.body}
 ${footer}
 </main>
@@ -171,7 +171,7 @@ function appStoreLink(links: AppLinks, words: string): string {
 }
 
 function described(event: EventDescription): string {
-  const host = event.hostLeft ? "The Host has left Immerse" : `Hosted by ${escapeHtml(event.hostName ?? "the Host")}`;
+  const host = event.hostLeft ? "The Host has left Immersia" : `Hosted by ${escapeHtml(event.hostName ?? "the Host")}`;
   const details = [CAMERAS[event.camera], `${event.exposuresPerRoll} exposures a Roll`];
   if (event.filmStock) details.push(STOCKS[event.filmStock]);
   return `<h1>${escapeHtml(event.title)}</h1>
@@ -201,16 +201,16 @@ function joinRoute(links: AppLinks, device: Device): string {
   if (device === "iphoneTooOld" || !isIPhone(device)) return "";
   return `<div class="note">
 <p class="lead">Join on this iPhone</p>
-<p>Tap <strong>Open</strong> on the Immerse card to join with nothing to install: give a name, take a Roll and start shooting.</p>
-<p class="small">No card? It does not show in a private tab, inside another app's browser, or for an Apple Account that cannot use App Clips, such as a child's account or one with Ask to Buy. Install Immerse, then open this link again.</p>
-${appStoreLink(links, "Get Immerse")}
+<p>Tap <strong>Open</strong> on the Immersia card to join with nothing to install: give a name, take a Roll and start shooting.</p>
+<p class="small">No card? It does not show in a private tab, inside another app's browser, or for an Apple Account that cannot use App Clips, such as a child's account or one with Ask to Buy. Install Immersia, then open this link again.</p>
+${appStoreLink(links, "Get Immersia")}
 </div>`;
 }
 
 // For someone who already joined: the same link opens the album in the app or the mini-app (V2-FR-15, V2-FR-71).
 function memberRoute(links: AppLinks, device: Device, words: string): string {
   if (device === "iphoneTooOld" || !isIPhone(device)) return "";
-  return `<p class="small">${words}</p>${appStoreLink(links, "Get Immerse")}`;
+  return `<p class="small">${words}</p>${appStoreLink(links, "Get Immersia")}`;
 }
 
 function albumNotice(event: EventDescription): string {
@@ -284,12 +284,12 @@ export function joinPage(options: {
       break;
     case "paused":
       parts.push(`<div class="note"><p class="lead">Joining is paused for now.</p></div>`);
-      parts.push(memberRoute(links, device, "Already joined? Open this link in Immerse on your iPhone to keep shooting."));
+      parts.push(memberRoute(links, device, "Already joined? Open this link in Immersia on your iPhone to keep shooting."));
       parts.push(deviceNote(device, false));
       break;
     case "full":
       parts.push(`<div class="note"><p class="lead">Every Roll has been taken.</p><p>The Host can add more.</p></div>`);
-      parts.push(memberRoute(links, device, "Already joined? Open this link in Immerse on your iPhone to keep shooting."));
+      parts.push(memberRoute(links, device, "Already joined? Open this link in Immersia on your iPhone to keep shooting."));
       parts.push(deviceNote(device, false));
       break;
     case "open":
@@ -300,19 +300,19 @@ export function joinPage(options: {
       break;
     case "ended":
       parts.push(`<div class="note"><p class="lead">Shooting has ended.</p><p>The album reveals ${time(event.revealsAt)}.</p></div>`);
-      parts.push(memberRoute(links, device, "If you joined, open this link in Immerse on your iPhone after the reveal to see the album."));
+      parts.push(memberRoute(links, device, "If you joined, open this link in Immersia on your iPhone after the reveal to see the album."));
       parts.push(deviceNote(device, false));
       break;
     case "revealed":
       if (page.album === null) {
         parts.push(`<div class="note"><p class="lead">This event's pictures are not shared on the web.</p></div>`);
-        parts.push(memberRoute(links, device, "If you joined, open this link in Immerse on your iPhone to see the album."));
+        parts.push(memberRoute(links, device, "If you joined, open this link in Immersia on your iPhone to see the album."));
         parts.push(deviceNote(device, true));
       } else {
         parts.push(albumNotice(event));
         parts.push(album(options.code, page.album, options.parts));
         parts.push(deviceNote(device, true));
-        parts.push(`<p class="small">This page is for looking and saving. To report a picture, write to Immerse's support.</p>`);
+        parts.push(`<p class="small">This page is for looking and saving. To report a picture, write to Immersia's support.</p>`);
       }
       break;
   }
@@ -343,6 +343,6 @@ export function picturePage(options: {
   return document({ title: event.title, body, links, nonce });
 }
 
-export function messagePage(message: string, links: AppLinks, nonce: string, title = "Immerse"): string {
+export function messagePage(message: string, links: AppLinks, nonce: string, title = "Immersia"): string {
   return document({ title, body: `<div class="note"><p class="lead">${escapeHtml(message)}</p></div>`, links, nonce });
 }

@@ -345,18 +345,18 @@ final class RollShop {
 /// What the Rolls screen says (V2-FR-60 to V2-FR-65, section 7), in one place.
 enum RollShopCopy {
     static func added(_ rolls: Int) -> String { "\(rolls) \(rolls == 1 ? "Roll" : "Rolls") added to your balance." }
-    static let otherAccount = "This purchase was made while another Immerse Account was signed in, so its Rolls are in that Account's balance."
+    static let otherAccount = "This purchase was made while another Immersia Account was signed in, so its Rolls are in that Account's balance."
     static let refunded = "Apple refunded this purchase, so its Rolls are not in your balance."
     static let pending = "Waiting for approval. The Rolls are added to your balance once the purchase is approved."
     static let didNotFinish = "The purchase did not finish. Your balance is unchanged; try again."
-    static let safeWithApple = "Your purchase is safe with Apple. Its Rolls are added to your balance once Immerse's server confirms it, which needs a connection."
+    static let safeWithApple = "Your purchase is safe with Apple. Its Rolls are added to your balance once Immersia's server confirms it, which needs a connection."
     static let signInToAdd = "Your purchase is safe with Apple. Sign in to add its Rolls to your balance."
     static func notConfirmed(support: String?) -> String {
-        "Immerse's server could not confirm this purchase with Apple. It stays safe with Apple; contact support\(support.map { " at \($0)" } ?? "") and Immerse will look into it."
+        "Immersia's server could not confirm this purchase with Apple. It stays safe with Apple; contact support\(support.map { " at \($0)" } ?? "") and Immersia will look into it."
     }
     static func subscriberCredited(_ rolls: Int) -> String { "Your subscription brought \(rolls) free Rolls." }
     static func linkedElsewhere(support: String?) -> String {
-        "This subscription's free Rolls went to another Immerse Account. Support\(support.map { " at \($0)" } ?? "") can move them."
+        "This subscription's free Rolls went to another Immersia Account. Support\(support.map { " at \($0)" } ?? "") can move them."
     }
     static let notOnSale = "Rolls are not on sale yet."
     static let couldNotLoad = "Rolls on sale could not load. Check the connection and try again."

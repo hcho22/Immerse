@@ -22,7 +22,7 @@ export const SECOND_NOTICE_MS_BEFORE = 7 * DAY_MS;
 export const GUEST_IDENTITY_MONTHS_AFTER_LAST_ALBUM = 12;
 // A report is kept 90 days after it is resolved, or until the event's end if sooner (section 8, proposed).
 export const REPORT_KEPT_AFTER_RESOLUTION_MS = 90 * DAY_MS;
-// The time within which support answers a report (OQ-12, answered 2026-11-23: Immerse's operator answers support
+// The time within which support answers a report (OQ-12, answered 2026-11-23: Immersia's operator answers support
 // within 48 hours). The server lists reports older than this as overdue, for success measure M-7.
 export const SUPPORT_RESPONSE_MS = 48 * HOUR_MS;
 

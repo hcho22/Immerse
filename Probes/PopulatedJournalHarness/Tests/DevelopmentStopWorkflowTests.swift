@@ -38,7 +38,7 @@ import XCTest
         let alert = app.alerts["Could not finish"]
         XCTAssertTrue(alert.waitForExistence(timeout: 30), "The stop is reported: \(app.debugDescription)")
         let message = alert.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: " ")
-        XCTAssertTrue(message.contains("Development stopped because Immerse left the screen."), message)
+        XCTAssertTrue(message.contains("Development stopped because Immersia left the screen."), message)
         XCTAssertFalse(message.contains("storage"), message)
         keep(app, "stopped-alert")
         alert.buttons.firstMatch.tap()

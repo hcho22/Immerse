@@ -1,4 +1,4 @@
-// What Immerse's operator uses to answer reports (v2 PRD V2-FR-54, OQ-12): the open reports, with those past the 48
+// What Immersia's operator uses to answer reports (v2 PRD V2-FR-54, OQ-12): the open reports, with those past the 48
 // hours the operator answers within, removing a reported picture from any event, a deleted Host's included (V2-FR-06),
 // and closing a report with the picture kept. These are internal functions: they run only from the Convex dashboard or
 // `npx convex run` with the deployment's key, never from the app or a browser.
