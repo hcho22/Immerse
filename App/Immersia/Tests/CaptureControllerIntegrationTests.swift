@@ -7,7 +7,7 @@ import SwiftUI
 import Synchronization
 import UIKit
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 /// Drives the actual `CaptureController` and `AVFoundationCaptureBackend` attached to real
 /// repository, Trial owner and processor state. The simulator has no camera, so `open`
@@ -330,13 +330,13 @@ final class CaptureControllerIntegrationTests: XCTestCase {
         XCTAssertTrue(capture.presented)
         XCTAssertTrue(capture.shootingSessionActive)
         XCTAssertTrue(UIDevice.current.isGeneratingDeviceOrientationNotifications)
-        XCTAssertEqual(ImmerseAppDelegate.supportedOrientations, .portrait)
+        XCTAssertEqual(ImmersiaAppDelegate.supportedOrientations, .portrait)
         capture.endShootingSession()
         XCTAssertFalse(capture.presented)
         XCTAssertFalse(capture.shootingSessionActive)
         XCTAssertFalse(UIDevice.current.isGeneratingDeviceOrientationNotifications,
                        "The session's one end ends the notifications its starts asked for")
-        XCTAssertEqual(ImmerseAppDelegate.supportedOrientations, .allButUpsideDown, "The hold ends with the session")
+        XCTAssertEqual(ImmersiaAppDelegate.supportedOrientations, .allButUpsideDown, "The hold ends with the session")
     }
 
     /// S1: iOS makes the app inactive while it asks for the microphone, which pauses the camera. The question is asked

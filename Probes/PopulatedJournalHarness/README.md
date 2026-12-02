@@ -122,7 +122,7 @@ The test reads the status in the actual Settings view and stops before any expor
 
 ```sh
 xcrun simctl bootstatus "$SIM" -b
-xcrun simctl privacy "$SIM" revoke photos-add com.immerse.PopulatedJournalHarness
+xcrun simctl privacy "$SIM" revoke photos-add app.immersiacamera.PopulatedJournalHarness
 xcodebuild -quiet -project Probes/PopulatedJournalHarness/PopulatedJournalHarness.xcodeproj -scheme PopulatedJournalHarness -destination "platform=iOS Simulator,id=$SIM" -derivedDataPath DerivedData/PopulatedJournalHarness -resultBundlePath DerivedData/Populated-photos-denied.xcresult -only-testing:PopulatedJournalHarnessTests/PhotosPermissionWorkflowTests -parallel-testing-enabled NO -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 CODE_SIGNING_ALLOWED=NO test
 ```
 

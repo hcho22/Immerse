@@ -350,7 +350,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ReceiptScenarioHarness035.UITests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ReceiptScenarioHarness035.UITests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = ReceiptScenarioHarness;
@@ -370,7 +370,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ReceiptScenarioHarness035;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ReceiptScenarioHarness035;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -386,7 +386,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ReceiptScenarioHarness035.SecurityTests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ReceiptScenarioHarness035.SecurityTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ReceiptScenarioHarness.app/ReceiptScenarioHarness";
@@ -403,7 +403,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ReceiptScenarioHarness035.SecurityTests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ReceiptScenarioHarness035.SecurityTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ReceiptScenarioHarness.app/ReceiptScenarioHarness";
@@ -420,7 +420,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ReceiptScenarioHarness035.Tests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ReceiptScenarioHarness035.Tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ReceiptScenarioHarness.app/ReceiptScenarioHarness";
@@ -493,7 +493,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ReceiptScenarioHarness035.UITests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ReceiptScenarioHarness035.UITests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = ReceiptScenarioHarness;
@@ -573,7 +573,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ReceiptScenarioHarness035.Tests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ReceiptScenarioHarness035.Tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ReceiptScenarioHarness.app/ReceiptScenarioHarness";
@@ -593,7 +593,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ReceiptScenarioHarness035;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ReceiptScenarioHarness035;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};

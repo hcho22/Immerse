@@ -3,7 +3,7 @@ import Foundation
 /// Where Immersia's server is, and the Clerk instance Hosts sign in with (v2 PRD section 9).
 ///
 /// Both come from the app's Info.plist, which takes them from an untracked build configuration file
-/// (`App/Immerse/Config/Server.local.xcconfig`; `Backend/SETUP.md`). A build without them, such as every build made from
+/// (`App/Immersia/Config/Server.local.xcconfig`; `Backend/SETUP.md`). A build without them, such as every build made from
 /// the repository alone and every v1 build, has no configuration: it shows nothing of Group Films and never signs anyone
 /// in or reaches a server.
 public struct ServerConfiguration: Equatable, Sendable {
@@ -17,11 +17,11 @@ public struct ServerConfiguration: Equatable, Sendable {
     /// The support address reports go to (V2-FR-54, OQ-12), shown in the app. Configuration, never committed.
     public let supportAddress: String?
 
-    public static let convexURLKey = "ImmerseConvexURL"
-    public static let clerkPublishableKeyKey = "ImmerseClerkPublishableKey"
-    public static let joinHostKey = "ImmerseJoinHost"
-    public static let supportAddressKey = "ImmerseSupportAddress"
-    public static let appGroupKey = "ImmerseAppGroup"
+    public static let convexURLKey = "ImmersiaConvexURL"
+    public static let clerkPublishableKeyKey = "ImmersiaClerkPublishableKey"
+    public static let joinHostKey = "ImmersiaJoinHost"
+    public static let supportAddressKey = "ImmersiaSupportAddress"
+    public static let appGroupKey = "ImmersiaAppGroup"
 
     public init(convexURL: URL, clerkPublishableKey: String, joinHost: String? = nil, supportAddress: String? = nil) {
         self.convexURL = convexURL

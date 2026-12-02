@@ -1,4 +1,4 @@
-import ImmerseServer
+import ImmersiaServer
 import SwiftUI
 
 /// The Rolls sheet (v2 PRD V2-FR-60 to V2-FR-65): the balance, the packs on sale with the App Store's price, a purchase

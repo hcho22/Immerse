@@ -5,7 +5,7 @@ import SwiftUI
 
 @main
 struct WorkflowHarnessApp: App {
-    @UIApplicationDelegateAdaptor(ImmerseAppDelegate.self) private var appDelegate
+    @UIApplicationDelegateAdaptor(ImmersiaAppDelegate.self) private var appDelegate
     @State private var scenario: WorkflowScenario?
     @State private var failure: String?
     @Environment(\.scenePhase) private var scenePhase
@@ -18,8 +18,8 @@ struct WorkflowHarnessApp: App {
                 }
                 else if let failure { Text(failure).accessibilityIdentifier("fixture-failed") }
                 else { ProgressView("Preparing private fixtures").task { await prepare() } }
-            }.orbitRoot() // Matches ImmerseApp's root look.
-            // As ImmerseApp does: Development stops when the harness leaves the screen.
+            }.orbitRoot() // Matches ImmersiaApp's root look.
+            // As ImmersiaApp does: Development stops when the harness leaves the screen.
             .onChange(of: scenePhase) { _, phase in scenario?.model.sceneChanged(to: phase) }
         }
     }

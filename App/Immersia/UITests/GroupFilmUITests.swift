@@ -15,9 +15,9 @@ final class GroupFilmUITests: ScreenTestCase {
             return true
         }
         let app = XCUIApplication()
-        app.launchArguments += ["-ImmerseDebugHosting", hosting, "-ImmerseDebugGroupFilm", scenario,
+        app.launchArguments += ["-ImmersiaDebugHosting", hosting, "-ImmersiaDebugGroupFilm", scenario,
                                 "-KeyboardAutocorrection", "NO"]
-        if let link { app.launchArguments += ["-ImmerseDebugJoinLink", link] }
+        if let link { app.launchArguments += ["-ImmersiaDebugJoinLink", link] }
         return app
     }
 
@@ -42,7 +42,7 @@ final class GroupFilmUITests: ScreenTestCase {
         confirm.tap()
         XCTAssertTrue(app.staticTexts["group-event-title"].exists(within: 10), "Load Film opens the event's page")
         XCTAssertTrue(app.images["group-qr"].exists(within: 5), "The QR code shows at once")
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'https://join.immerse.test/j/'")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'https://join.immersia.test/j/'")).firstMatch.exists)
         XCTAssertTrue(app.staticTexts["group-roll-counts"].exists(within: 5))
         keep(app, "GroupFilm-host-page")
     }
@@ -91,7 +91,7 @@ final class GroupFilmUITests: ScreenTestCase {
     }
 
     func testAGuestJoinsByTheLinkWithANameAndOneTapAndIsNeverAskedToSignIn() {
-        let app = app(hosting: "signedOut", link: "https://join.immerse.test/j/OpenEventCodeForTests0")
+        let app = app(hosting: "signedOut", link: "https://join.immersia.test/j/OpenEventCodeForTests0")
         app.launch()
         XCTAssertTrue(app.staticTexts["join-title"].exists(within: 15), "The link opens the Join Confirmation")
         XCTAssertTrue(app.staticTexts["Hosted by Maya"].exists)

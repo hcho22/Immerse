@@ -62,8 +62,8 @@ final class SubscriptionController {
     }
 
     static func bundleConfiguration() -> SubscriptionConfiguration? {
-        guard let month = Bundle.main.object(forInfoDictionaryKey: "ImmerseMonthlyProductID") as? String,
-              let year = Bundle.main.object(forInfoDictionaryKey: "ImmerseYearlyProductID") as? String else { return nil }
+        guard let month = Bundle.main.object(forInfoDictionaryKey: "ImmersiaMonthlyProductID") as? String,
+              let year = Bundle.main.object(forInfoDictionaryKey: "ImmersiaYearlyProductID") as? String else { return nil }
         return try? SubscriptionConfiguration(monthlyProductID: month, yearlyProductID: year)
     }
 }

@@ -6,24 +6,24 @@ import PackageDescription
 // behind a small interface, Accounts, push tokens, the picture upload path and the age 13-or-over rule. It has no
 // dependency: personal Films never import it, and nothing in it runs unless the server is configured.
 let package = Package(
-    name: "ImmerseServer",
+    name: "ImmersiaServer",
     platforms: [
         .iOS(.v26),
         .macOS(.v15)
     ],
     products: [
         .library(
-            name: "ImmerseServer",
-            targets: ["ImmerseServer"]
+            name: "ImmersiaServer",
+            targets: ["ImmersiaServer"]
         )
     ],
     targets: [
         .target(
-            name: "ImmerseServer"
+            name: "ImmersiaServer"
         ),
         .testTarget(
-            name: "ImmerseServerTests",
-            dependencies: ["ImmerseServer"]
+            name: "ImmersiaServerTests",
+            dependencies: ["ImmersiaServer"]
         )
     ],
     swiftLanguageModes: [.v6]

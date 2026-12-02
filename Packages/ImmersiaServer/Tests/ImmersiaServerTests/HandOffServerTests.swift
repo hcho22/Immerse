@@ -1,5 +1,5 @@
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import XCTest
 
 /// The hand-off from the mini-app to the full app against Convex's local backend and the R2 stand-in (v2 PRD V2-FR-19,
@@ -35,8 +35,8 @@ final class HandOffServerTests: XCTestCase {
 
     func testAMiniAppGuestsQueueGoesOnFromTheFullAppAndTheServerHoldsEachPictureOnce() async throws {
         let environment = ProcessInfo.processInfo.environment
-        guard let url = environment["IMMERSE_LOCAL_CONVEX_URL"].flatMap(URL.init(string:)),
-              let code = environment["IMMERSE_LOCAL_HANDOFF_CODE"]
+        guard let url = environment["IMMERSIA_LOCAL_CONVEX_URL"].flatMap(URL.init(string:)),
+              let code = environment["IMMERSIA_LOCAL_HANDOFF_CODE"]
         else { throw XCTSkip("Run by Backend/local-backend/stage3.test.ts, which starts the local stand-ins") }
         let folder = FileManager.default.temporaryDirectory.appending(path: "hand-off-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: folder) }

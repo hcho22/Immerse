@@ -1,4 +1,4 @@
-TITLE "Immerse 6x6 color - scan"
+TITLE "Immersia 6x6 color - scan"
 # Input: sRGB-encoded photo (preview use only). Output: sRGB / Rec.709 display.
 LUT_3D_SIZE 33
 DOMAIN_MIN 0 0 0

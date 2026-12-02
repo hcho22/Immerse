@@ -19,7 +19,7 @@ enum KeychainProbeError: Error, LocalizedError {
 }
 
 struct KeychainProbeStore {
-    private let service = "com.immerse.trial-keychain-probe"
+    private let service = "app.immersiacamera.trial-keychain-probe"
     private let account = "trial-record"
 
     func read() throws -> KeychainProbeRecord? {

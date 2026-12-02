@@ -18,7 +18,7 @@ final class MovieCapacityUITests: ScreenTestCase {
 
     private func check(size: String?) throws {
         let app = XCUIApplication()
-        app.launchArguments += ["-ImmerseDebugTestingUnlock", "YES"]
+        app.launchArguments += ["-ImmersiaDebugTestingUnlock", "YES"]
         // With autocorrection off the title field receives only the typed keys; otherwise the tap that focuses it
         // makes UIKit accept an autocorrection of the suggestion's last word
         // (Evidence/NativeApp/title-autocorrection-058.md).

@@ -184,7 +184,7 @@ finish() {
 # Replace the example below. Set TOTAL_STAGES to match the stages you write.
 # ──────────────────────────────────────────────────────────────────────────
 
-# Immerse: the real services for v2 Stages 1 to 3 (Backend/SETUP.md, steps 1 to 7).
+# Immersia: the real services for v2 Stages 1 to 3 (Backend/SETUP.md, steps 1 to 7).
 #
 #   bash Scripts/setup-v2-services.sh          # run it, or resume where it stopped
 #   bash Scripts/setup-v2-services.sh --list   # each stage and whether it is done
@@ -197,22 +197,22 @@ finish() {
 # Secrets are read with hidden prompts or from the APNs key's own .p8 file, and written only to the Convex deployment's
 # environment and the Worker's secrets: never to the terminal, a log, the repository or the progress file. The progress
 # file holds stage marks and public values only, outside the repository
-# (${XDG_STATE_HOME:-~/.local/state}/immerse/setup-v2-services.state). The app's configuration goes to the git-ignored
-# App/Immerse/Config/Server.local.xcconfig. Step 10 (Stage 4's Roll packs) waits for the pricing decision and is not here.
+# (${XDG_STATE_HOME:-~/.local/state}/immersia/setup-v2-services.state). The app's configuration goes to the git-ignored
+# App/Immersia/Config/Server.local.xcconfig. Step 10 (Stage 4's Roll packs) waits for the pricing decision and is not here.
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 BACKEND="$REPO_ROOT/Backend"
 WORKER="$BACKEND/worker"
-CONFIG_DIR="$REPO_ROOT/App/Immerse/Config"
+CONFIG_DIR="$REPO_ROOT/App/Immersia/Config"
 XCCONFIG="$CONFIG_DIR/Server.local.xcconfig"
 WRANGLER_CONFIG="$WORKER/wrangler.jsonc"
-STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/immerse"
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/immersia"
 STATE_FILE="$STATE_DIR/setup-v2-services.state"
 ENV_FILE="$STATE_FILE"
 
-APP_BUNDLE_ID="com.immerse.FilmJournal"
-CLIP_BUNDLE_ID="com.immerse.FilmJournal.Clip"
-R2_BUCKET="immerse-pictures"
+APP_BUNDLE_ID="app.immersiacamera.FilmJournal"
+CLIP_BUNDLE_ID="app.immersiacamera.FilmJournal.Clip"
+R2_BUCKET="immersia-pictures"
 WRANGLER=(npx --yes wrangler@4)
 
 STAGE_IDS=(preflight apple-capabilities apns-key app-clip convex clerk-app clerk-keys clerk-webhook cloudflare-r2
@@ -240,7 +240,7 @@ ok()  { printf '  %s✓%s %s\n' "$GREEN" "$RESET" "$1"; }
 cmd() { printf '  %s$ %s%s\n' "$DIM" "$1" "$RESET"; }
 
 usage() {
-  sed -n '/^# Immerse: the real services/,/^# App\/Immerse/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '/^# Immersia: the real services/,/^# App\/Immersia/p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 # ── Progress ──────────────────────────────────────────────────────────────
@@ -352,7 +352,7 @@ server_check() {
   if [[ -z "$CHECKER" ]]; then
     CHECKER="$WORK_DIR/check-server-configuration"
     xcrun swiftc -swift-version 6 -parse-as-library -o "$CHECKER" \
-      "$REPO_ROOT/Packages/ImmerseServer/Sources/ImmerseServer/ServerConfiguration.swift" \
+      "$REPO_ROOT/Packages/ImmersiaServer/Sources/ImmersiaServer/ServerConfiguration.swift" \
       "$REPO_ROOT/Scripts/CheckServerConfiguration.swift" >/dev/null \
       || die "Could not compile the app's ServerConfiguration check (needs Xcode's command line tools)."
   fi
@@ -423,8 +423,8 @@ wrangler() {
 
 load_state() {
   local key
-  for key in APNS_KEY_ID APNS_TEAM_ID APNS_P8_PATH IMMERSE_APP_GROUP IMMERSE_CONVEX_URL CONVEX_SITE_URL \
-    IMMERSE_CLERK_PUBLISHABLE_KEY CLERK_JWT_ISSUER_DOMAIN R2_ACCOUNT_ID IMMERSE_JOIN_HOST IMMERSE_SUPPORT_ADDRESS \
+  for key in APNS_KEY_ID APNS_TEAM_ID APNS_P8_PATH IMMERSIA_APP_GROUP IMMERSIA_CONVEX_URL CONVEX_SITE_URL \
+    IMMERSIA_CLERK_PUBLISHABLE_KEY CLERK_JWT_ISSUER_DOMAIN R2_ACCOUNT_ID IMMERSIA_JOIN_HOST IMMERSIA_SUPPORT_ADDRESS \
     ALBUM_PART_PICTURES; do
     printf -v "$key" '%s' "$(_existing "$key" || true)"
   done
@@ -436,7 +436,7 @@ need() {
 }
 
 team_id_from_project() {
-  grep -m1 -E '^[[:space:]]*DEVELOPMENT_TEAM:' "$REPO_ROOT/App/Immerse/project.yml" 2>/dev/null \
+  grep -m1 -E '^[[:space:]]*DEVELOPMENT_TEAM:' "$REPO_ROOT/App/Immersia/project.yml" 2>/dev/null \
     | sed -E 's/.*DEVELOPMENT_TEAM:[[:space:]]*//; s/[[:space:]]*$//' || true
 }
 
@@ -492,7 +492,8 @@ stage_apple_capabilities() {
   say "The App ID $APP_BUNDLE_ID gets four capabilities (SETUP.md step 1.1)."
   note "A build without the server configuration signs with none of them, so v1 builds are unaffected."
   open_url "https://developer.apple.com/account/resources/identifiers/list"
-  step "Identifiers → click $APP_BUNDLE_ID."
+  step "Identifiers → click $APP_BUNDLE_ID. If it is not listed, register it first: + → App IDs → App, Description Immersia,"
+  step "Explicit Bundle ID $APP_BUNDLE_ID."
   step "Under Capabilities, tick: Sign In with Apple (Enable as a primary App ID), Push Notifications,"
   step "Declared Age Range and Associated Domains. Leave everything already ticked as it is."
   step "Click Save, then Confirm."
@@ -502,7 +503,7 @@ stage_apple_capabilities() {
 stage_apns_key() {
   say "One key for Apple's push service (SETUP.md step 1.2). Apple lets you download its .p8 file once."
   open_url "https://developer.apple.com/account/resources/authkeys/add"
-  step "Key Name: Immerse push. Tick Apple Push Notifications service (APNs), then Configure:"
+  step "Key Name: Immersia push. Tick Apple Push Notifications service (APNs), then Configure:"
   step "Environment: Sandbox & Production, Key Restriction: Team Scoped (All Topics). Save, Continue, Register."
   step "Download the .p8 file and keep it out of the repository and every shared folder."
   step "Copy the Key ID shown on the same page (10 characters)."
@@ -527,18 +528,18 @@ stage_apns_key() {
 
 stage_app_clip() {
   say "The mini-app is an App Clip of the full app and needs identifiers of its own (SETUP.md step 1a)."
-  say "First choose the App Group both apps keep Group Films in, such as group.<your reverse domain>.immerse."
-  ask_until IMMERSE_APP_GROUP "The App Group:" is_app_group "An App Group starts with group. followed by letters, digits, dots or hyphens."
-  write_env IMMERSE_APP_GROUP "$IMMERSE_APP_GROUP"
+  say "First choose the App Group both apps keep Group Films in, such as group.<your reverse domain>.immersia."
+  ask_until IMMERSIA_APP_GROUP "The App Group:" is_app_group "An App Group starts with group. followed by letters, digits, dots or hyphens."
+  write_env IMMERSIA_APP_GROUP "$IMMERSIA_APP_GROUP"
   say ""
   open_url "https://developer.apple.com/account/resources/identifiers/applicationGroup/add/"
-  step "1. Register the App Group: Description Immerse, Identifier $IMMERSE_APP_GROUP. Continue, Register."
+  step "1. Register the App Group: Description Immersia, Identifier $IMMERSIA_APP_GROUP. Continue, Register."
   open_url "https://developer.apple.com/account/resources/identifiers/add/bundleId"
   step "2. Register an App ID of type App Clip: Parent App ID $APP_BUNDLE_ID,"
   step "   Bundle ID suffix Clip (so $CLIP_BUNDLE_ID). Tick Associated Domains and App Groups"
   step "   (On Demand Install Capable is on by itself). Continue, Register."
-  step "3. Open $CLIP_BUNDLE_ID → App Groups → Configure → tick $IMMERSE_APP_GROUP → Continue, Save."
-  step "4. Open $APP_BUNDLE_ID → tick App Groups → Configure → tick $IMMERSE_APP_GROUP → Continue, Save."
+  step "3. Open $CLIP_BUNDLE_ID → App Groups → Configure → tick $IMMERSIA_APP_GROUP → Continue, Save."
+  step "4. Open $APP_BUNDLE_ID → tick App Groups → Configure → tick $IMMERSIA_APP_GROUP → Continue, Save."
   done_or_stop "Are the App Group, the App Clip's App ID and both App Groups settings saved?"
 }
 
@@ -558,14 +559,14 @@ stage_convex() {
     :
   else
     say ""
-    say "Creating the project immerse, then its development deployment."
-    cmd "npx convex project create immerse"
-    if ! convex project create immerse; then
-      warn "Convex did not create the project; if it says one named immerse exists, that one is used."
-      done_or_stop "Continue with the existing project immerse?"
+    say "Creating the project immersia, then its development deployment."
+    cmd "npx convex project create immersia"
+    if ! convex project create immersia; then
+      warn "Convex did not create the project; if it says one named immersia exists, that one is used."
+      done_or_stop "Continue with the existing project immersia?"
     fi
     say ""
-    say "Convex now asks a few questions: choose the project immerse, accept the suggested deployment name,"
+    say "Convex now asks a few questions: choose the project immersia, accept the suggested deployment name,"
     say "and pick the region nearest you."
     cmd "npx convex deployment create --type dev --default --select"
     convex deployment create --type dev --default --select \
@@ -579,11 +580,11 @@ stage_convex() {
   [[ -n "$site" ]] || site="${url%.convex.cloud}.convex.site"
   say ""
   say "The dashboard shows both addresses under the deployment's Settings → URL & Deploy Key."
-  ask_default IMMERSE_CONVEX_URL "The deployment's address:" "$url" is_https_url "It is https://<name>.convex.cloud." live
+  ask_default IMMERSIA_CONVEX_URL "The deployment's address:" "$url" is_https_url "It is https://<name>.convex.cloud." live
   ask_default CONVEX_SITE_URL "Its HTTP actions address:" "$site" is_https_url "It is https://<name>.convex.site." live
-  IMMERSE_CONVEX_URL=${IMMERSE_CONVEX_URL%/}
+  IMMERSIA_CONVEX_URL=${IMMERSIA_CONVEX_URL%/}
   CONVEX_SITE_URL=${CONVEX_SITE_URL%/}
-  write_env IMMERSE_CONVEX_URL "$IMMERSE_CONVEX_URL"
+  write_env IMMERSIA_CONVEX_URL "$IMMERSIA_CONVEX_URL"
   write_env CONVEX_SITE_URL "$CONVEX_SITE_URL"
 }
 
@@ -591,7 +592,7 @@ stage_clerk_app() {
   need APNS_TEAM_ID apns-key
   say "Clerk signs Hosts in (SETUP.md steps 3.1 to 3.6). Guests never sign in."
   open_url "https://dashboard.clerk.com/apps/new"
-  step "1. Create an application named Immerse on the free Hobby plan (the captain's choice, OC-8)."
+  step "1. Create an application named Immersia on the free Hobby plan (the captain's choice, OC-8)."
   step "2. Configure → User & authentication: turn on Email with Email verification code; turn passwords off."
   step "   Under SSO connections add Apple and Google, and nothing else. Keep automatic account linking on."
   step "3. Configure → Native applications: enable the Native API, add the iOS app with"
@@ -607,17 +608,17 @@ stage_clerk_app() {
 }
 
 stage_clerk_keys() {
-  need IMMERSE_CONVEX_URL convex
+  need IMMERSIA_CONVEX_URL convex
   say "Link Clerk to Convex and copy the keys (SETUP.md steps 3.7 and 3.8)."
   open_url "https://dashboard.clerk.com/apps/setup/convex"
   step "1. Activate the Convex integration (it puts the convex audience on session tokens)."
   step "2. Configure → API keys: copy the Publishable key (pk_test_...)."
-  ask_until IMMERSE_CLERK_PUBLISHABLE_KEY "The publishable key:" is_publishable_key \
+  ask_until IMMERSIA_CLERK_PUBLISHABLE_KEY "The publishable key:" is_publishable_key \
     "The app's own rule refuses that key: it must be a pk_test_ or pk_live_ key Clerk's iOS SDK can decode."
-  write_env IMMERSE_CLERK_PUBLISHABLE_KEY "$IMMERSE_CLERK_PUBLISHABLE_KEY"
+  write_env IMMERSIA_CLERK_PUBLISHABLE_KEY "$IMMERSIA_CLERK_PUBLISHABLE_KEY"
   say ""
   step "3. The Frontend API URL is on the same page (and in the Convex integration); it is the issuer."
-  ask_default CLERK_JWT_ISSUER_DOMAIN "The Frontend API URL:" "$(issuer_from_key "$IMMERSE_CLERK_PUBLISHABLE_KEY")" \
+  ask_default CLERK_JWT_ISSUER_DOMAIN "The Frontend API URL:" "$(issuer_from_key "$IMMERSIA_CLERK_PUBLISHABLE_KEY")" \
     is_https_url "It is https://<instance>.clerk.accounts.dev or your own Clerk domain." live
   CLERK_JWT_ISSUER_DOMAIN=${CLERK_JWT_ISSUER_DOMAIN%/}
   write_env CLERK_JWT_ISSUER_DOMAIN "$CLERK_JWT_ISSUER_DOMAIN"
@@ -679,10 +680,10 @@ stage_cloudflare_r2() {
 
 stage_r2_token() {
   need R2_ACCOUNT_ID cloudflare-r2
-  need IMMERSE_CONVEX_URL convex
+  need IMMERSIA_CONVEX_URL convex
   say "Convex signs upload and read addresses with an R2 API token (SETUP.md step 4.4)."
   open_url "https://dash.cloudflare.com/$R2_ACCOUNT_ID/r2/api-tokens"
-  step "1. Create API token (an Account API token is fine): name Immerse Convex,"
+  step "1. Create API token (an Account API token is fine): name Immersia Convex,"
   step "   Permissions Object Read & Write, Specify bucket(s): $R2_BUCKET only. TTL: Forever. Create."
   step "2. Copy the Access Key ID and the Secret Access Key (shown once)."
   local R2_ACCESS_KEY_ID="" R2_SECRET_ACCESS_KEY=""
@@ -704,18 +705,18 @@ stage_join_host() {
   say "account: Websites → Add a domain, then point your registrar's nameservers at the two Cloudflare shows."
   say "Cloudflare makes the DNS record and the certificate itself when the Worker deploys; add none by hand."
   open_url "https://dash.cloudflare.com/$R2_ACCOUNT_ID/home/domains"
-  ask_until IMMERSE_JOIN_HOST "The join host (a bare host name):" is_host "A bare host name in lowercase, such as join.example.org."
-  write_env IMMERSE_JOIN_HOST "$IMMERSE_JOIN_HOST"
-  done_or_stop "Is $IMMERSE_JOIN_HOST's domain listed as Active on this Cloudflare account?"
+  ask_until IMMERSIA_JOIN_HOST "The join host (a bare host name):" is_host "A bare host name in lowercase, such as join.example.org."
+  write_env IMMERSIA_JOIN_HOST "$IMMERSIA_JOIN_HOST"
+  done_or_stop "Is $IMMERSIA_JOIN_HOST's domain listed as Active on this Cloudflare account?"
   say ""
   say "The support address reports reach and every join page shows (OQ-12). It never enters the repository."
-  ask_until IMMERSE_SUPPORT_ADDRESS "The support address:" is_email "That is not an email address."
-  write_env IMMERSE_SUPPORT_ADDRESS "$IMMERSE_SUPPORT_ADDRESS"
+  ask_until IMMERSIA_SUPPORT_ADDRESS "The support address:" is_email "That is not an email address."
+  write_env IMMERSIA_SUPPORT_ADDRESS "$IMMERSIA_SUPPORT_ADDRESS"
 }
 
 write_wrangler_config() {
-  node - "$WORKER/wrangler.example.jsonc" "$1" "$IMMERSE_JOIN_HOST" "$CONVEX_SITE_URL" "$APNS_TEAM_ID" \
-    "$IMMERSE_SUPPORT_ADDRESS" "$ALBUM_PART_PICTURES" <<'NODE'
+  node - "$WORKER/wrangler.example.jsonc" "$1" "$IMMERSIA_JOIN_HOST" "$CONVEX_SITE_URL" "$APNS_TEAM_ID" \
+    "$IMMERSIA_SUPPORT_ADDRESS" "$ALBUM_PART_PICTURES" <<'NODE'
 const fs = require("fs");
 const [example, target, host, site, team, support, part] = process.argv.slice(2);
 let text = fs.readFileSync(example, "utf8");
@@ -736,7 +737,7 @@ NODE
 }
 
 stage_join_worker() {
-  need IMMERSE_JOIN_HOST join-host
+  need IMMERSIA_JOIN_HOST join-host
   need CONVEX_SITE_URL convex
   need APNS_TEAM_ID apns-key
   say "One Worker serves the join page, the web album and Apple's association file (SETUP.md step 4a)."
@@ -762,7 +763,7 @@ stage_join_worker() {
   note "APP_STORE_ID stays empty until the app has one (SETUP.md step 9); then set it there and deploy again."
   say ""
   cmd "npx wrangler deploy"
-  wrangler deploy || die "The Worker did not deploy. If Cloudflare names the custom domain, check that $IMMERSE_JOIN_HOST's zone is Active on this account, then run again."
+  wrangler deploy || die "The Worker did not deploy. If Cloudflare names the custom domain, check that $IMMERSIA_JOIN_HOST's zone is Active on this account, then run again."
 
   # A fresh secret on both sides at once; replacing it is harmless, since nothing else keeps it.
   local WEB_GATEWAY_SECRET
@@ -833,25 +834,25 @@ stage_push() {
 xcconfig_text() {
   printf '// Written by Scripts/setup-v2-services.sh from Backend/SETUP.md, step 7. Git ignores this file; never commit it.\n'
   printf '// xcconfig treats "//" as the start of a comment, so a URL'"'"'s "//" is written "/$()/".\n'
-  printf 'IMMERSE_CONVEX_URL = %s:/$()/%s\n' "${IMMERSE_CONVEX_URL%%://*}" "${IMMERSE_CONVEX_URL#*://}"
-  printf 'IMMERSE_CLERK_PUBLISHABLE_KEY = %s\n' "$IMMERSE_CLERK_PUBLISHABLE_KEY"
-  printf 'IMMERSE_JOIN_HOST = %s\n' "$IMMERSE_JOIN_HOST"
-  printf 'IMMERSE_SUPPORT_ADDRESS = %s\n' "$IMMERSE_SUPPORT_ADDRESS"
-  printf 'IMMERSE_V2_ENTITLEMENTS = Config/ImmerseV2.entitlements\n'
-  printf '// The mini-app (v2 Stage 3): build the ImmerseWithClip scheme for the app with the App Clip inside it.\n'
-  printf 'IMMERSE_APP_GROUP = %s\n' "$IMMERSE_APP_GROUP"
-  printf 'IMMERSE_CLIP_ENTITLEMENTS = Config/ImmerseClip.entitlements\n'
-  printf 'IMMERSE_V2_WITH_CLIP_ENTITLEMENTS = Config/ImmerseV2WithClip.entitlements\n'
+  printf 'IMMERSIA_CONVEX_URL = %s:/$()/%s\n' "${IMMERSIA_CONVEX_URL%%://*}" "${IMMERSIA_CONVEX_URL#*://}"
+  printf 'IMMERSIA_CLERK_PUBLISHABLE_KEY = %s\n' "$IMMERSIA_CLERK_PUBLISHABLE_KEY"
+  printf 'IMMERSIA_JOIN_HOST = %s\n' "$IMMERSIA_JOIN_HOST"
+  printf 'IMMERSIA_SUPPORT_ADDRESS = %s\n' "$IMMERSIA_SUPPORT_ADDRESS"
+  printf 'IMMERSIA_V2_ENTITLEMENTS = Config/ImmersiaV2.entitlements\n'
+  printf '// The mini-app (v2 Stage 3): build the ImmersiaWithClip scheme for the app with the App Clip inside it.\n'
+  printf 'IMMERSIA_APP_GROUP = %s\n' "$IMMERSIA_APP_GROUP"
+  printf 'IMMERSIA_CLIP_ENTITLEMENTS = Config/ImmersiaClip.entitlements\n'
+  printf 'IMMERSIA_V2_WITH_CLIP_ENTITLEMENTS = Config/ImmersiaV2WithClip.entitlements\n'
 }
 
 stage_xcconfig() {
-  need IMMERSE_CONVEX_URL convex
-  need IMMERSE_CLERK_PUBLISHABLE_KEY clerk-keys
-  need IMMERSE_JOIN_HOST join-host
-  need IMMERSE_SUPPORT_ADDRESS join-host
-  need IMMERSE_APP_GROUP app-clip
+  need IMMERSIA_CONVEX_URL convex
+  need IMMERSIA_CLERK_PUBLISHABLE_KEY clerk-keys
+  need IMMERSIA_JOIN_HOST join-host
+  need IMMERSIA_SUPPORT_ADDRESS join-host
+  need IMMERSIA_APP_GROUP app-clip
   say "The Mac that builds for your iPhone reads the server's configuration from"
-  say "App/Immerse/Config/Server.local.xcconfig (SETUP.md step 7). It holds no secret."
+  say "App/Immersia/Config/Server.local.xcconfig (SETUP.md step 7). It holds no secret."
   local draft="$WORK_DIR/Server.local.xcconfig"
   xcconfig_text > "$draft"
   if [[ -f "$XCCONFIG" ]] && ! cmp -s "$draft" "$XCCONFIG"; then
@@ -860,7 +861,7 @@ stage_xcconfig() {
     cp "$XCCONFIG" "$XCCONFIG.bak"
   fi
   cp "$draft" "$XCCONFIG"
-  ok "wrote App/Immerse/Config/Server.local.xcconfig (git ignores it)"
+  ok "wrote App/Immersia/Config/Server.local.xcconfig (git ignores it)"
 }
 
 # xcconfig_value KEY: the value a build gets for KEY from Server.local.xcconfig, with "$()" expanded to nothing.
@@ -876,12 +877,12 @@ stage_verify() {
 
   say "1. The Convex deployment answers, with the functions pushed."
   require_cloud_deployment
-  if [[ -n "$IMMERSE_CONVEX_URL" ]]; then
+  if [[ -n "$IMMERSIA_CONVEX_URL" ]]; then
     local reply
     reply=$(printf '%s' '{"path":"accounts:me","args":{},"format":"json"}' \
-      | curl -sS --max-time 20 -X POST -H 'content-type: application/json' --data-binary @- "$IMMERSE_CONVEX_URL/api/query" 2>/dev/null || true)
+      | curl -sS --max-time 20 -X POST -H 'content-type: application/json' --data-binary @- "$IMMERSIA_CONVEX_URL/api/query" 2>/dev/null || true)
     if python3 -I -c 'import json,sys; r=json.loads(sys.argv[1]); sys.exit(0 if r.get("status")=="success" and r.get("value",{}).get("state")=="signedOut" else 1)' "$reply" 2>/dev/null; then
-      ok "$IMMERSE_CONVEX_URL answers accounts:me (signed out, as expected)"
+      ok "$IMMERSIA_CONVEX_URL answers accounts:me (signed out, as expected)"
     else
       failures+=("The deployment did not answer accounts:me; run --redo push (or --redo convex).")
     fi
@@ -909,11 +910,11 @@ stage_verify() {
   say "2. The app's configuration file has every key the build needs, and the app's own rule accepts it."
   if [[ -f "$XCCONFIG" ]]; then
     local missing_keys=()
-    for key in IMMERSE_CONVEX_URL IMMERSE_CLERK_PUBLISHABLE_KEY IMMERSE_JOIN_HOST IMMERSE_SUPPORT_ADDRESS \
-      IMMERSE_V2_ENTITLEMENTS IMMERSE_APP_GROUP IMMERSE_CLIP_ENTITLEMENTS IMMERSE_V2_WITH_CLIP_ENTITLEMENTS; do
+    for key in IMMERSIA_CONVEX_URL IMMERSIA_CLERK_PUBLISHABLE_KEY IMMERSIA_JOIN_HOST IMMERSIA_SUPPORT_ADDRESS \
+      IMMERSIA_V2_ENTITLEMENTS IMMERSIA_APP_GROUP IMMERSIA_CLIP_ENTITLEMENTS IMMERSIA_V2_WITH_CLIP_ENTITLEMENTS; do
       value=$(xcconfig_value "$key")
       if [[ -z "$value" ]]; then missing_keys+=("$key")
-      elif [[ "$key" == *_ENTITLEMENTS && ! -f "$REPO_ROOT/App/Immerse/$value" ]]; then missing_keys+=("$key (no file $value)")
+      elif [[ "$key" == *_ENTITLEMENTS && ! -f "$REPO_ROOT/App/Immersia/$value" ]]; then missing_keys+=("$key (no file $value)")
       fi
     done
     if (( ${#missing_keys[@]} == 0 )); then
@@ -922,34 +923,34 @@ stage_verify() {
       failures+=("Server.local.xcconfig lacks ${missing_keys[*]}; run --redo xcconfig.")
     fi
     local report
-    if report=$(server_check --convex-url "$(xcconfig_value IMMERSE_CONVEX_URL)" \
-        --clerk-key "$(xcconfig_value IMMERSE_CLERK_PUBLISHABLE_KEY)" --join-host "$(xcconfig_value IMMERSE_JOIN_HOST)" \
-        --support-address "$(xcconfig_value IMMERSE_SUPPORT_ADDRESS)" --app-group "$(xcconfig_value IMMERSE_APP_GROUP)"); then
+    if report=$(server_check --convex-url "$(xcconfig_value IMMERSIA_CONVEX_URL)" \
+        --clerk-key "$(xcconfig_value IMMERSIA_CLERK_PUBLISHABLE_KEY)" --join-host "$(xcconfig_value IMMERSIA_JOIN_HOST)" \
+        --support-address "$(xcconfig_value IMMERSIA_SUPPORT_ADDRESS)" --app-group "$(xcconfig_value IMMERSIA_APP_GROUP)"); then
       ok "ServerConfiguration accepts it: the publishable key decodes under Clerk's rule, and the app and the App Clip are configured"
     else
       printf '%s\n' "$report" | sed 's/^/    /'
       failures+=("The app's own rule (ServerConfiguration) refuses the configuration above.")
     fi
   else
-    failures+=("There is no App/Immerse/Config/Server.local.xcconfig; run --redo xcconfig.")
+    failures+=("There is no App/Immersia/Config/Server.local.xcconfig; run --redo xcconfig.")
   fi
 
   say ""
   say "3. The join page serves Apple's association file."
-  if [[ -n "$IMMERSE_JOIN_HOST" && -n "$APNS_TEAM_ID" ]]; then
+  if [[ -n "$IMMERSIA_JOIN_HOST" && -n "$APNS_TEAM_ID" ]]; then
     local meta aasa="$WORK_DIR/aasa.json"
     meta=$(curl -sS --max-time 20 --max-redirs 0 -A 'AASA-Bot/1.0.0' -o "$aasa" -w '%{http_code} %{content_type}' \
-      "https://$IMMERSE_JOIN_HOST/.well-known/apple-app-site-association" 2>/dev/null || true)
+      "https://$IMMERSIA_JOIN_HOST/.well-known/apple-app-site-association" 2>/dev/null || true)
     if [[ "$meta" == "200 application/json"* ]] && python3 -I -c '
 import json, sys
 file = json.load(open(sys.argv[1]))
 team = sys.argv[2]
 apps = [i for d in file["applinks"]["details"] for i in d["appIDs"]]
 clips = file.get("appclips", {}).get("apps", [])
-sys.exit(0 if team + ".com.immerse.FilmJournal" in apps and team + ".com.immerse.FilmJournal.Clip" in clips else 1)' "$aasa" "$APNS_TEAM_ID" 2>/dev/null; then
-      ok "https://$IMMERSE_JOIN_HOST/.well-known/apple-app-site-association names the app and the App Clip, with no redirect"
+sys.exit(0 if team + ".app.immersiacamera.FilmJournal" in apps and team + ".app.immersiacamera.FilmJournal.Clip" in clips else 1)' "$aasa" "$APNS_TEAM_ID" 2>/dev/null; then
+      ok "https://$IMMERSIA_JOIN_HOST/.well-known/apple-app-site-association names the app and the App Clip, with no redirect"
     else
-      failures+=("https://$IMMERSE_JOIN_HOST/.well-known/apple-app-site-association did not serve the app's file directly (got: ${meta:-no answer}). A new custom domain can take a few minutes; then --redo join-worker.")
+      failures+=("https://$IMMERSIA_JOIN_HOST/.well-known/apple-app-site-association did not serve the app's file directly (got: ${meta:-no answer}). A new custom domain can take a few minutes; then --redo join-worker.")
     fi
   else
     failures+=("No join host is known; run --redo join-host.")
@@ -966,14 +967,14 @@ sys.exit(0 if team + ".com.immerse.FilmJournal" in apps and team + ".com.immerse
 closing() {
   finish
   say "${BOLD}Rebuild the app on your iPhone:${RESET}"
-  step "Open App/Immerse/Immerse.xcodeproj in Xcode, choose Product → Clean Build Folder,"
-  step "then the Immerse scheme (or ImmerseWithClip for the app with the App Clip), your iPhone, and Product → Run."
+  step "Open App/Immersia/Immersia.xcodeproj in Xcode, choose Product → Clean Build Folder,"
+  step "then the Immersia scheme (or ImmersiaWithClip for the app with the App Clip), your iPhone, and Product → Run."
   step "On the iPhone, tap Start a Film: Host a Group Film is offered there. Settings shows the Account once you sign in,"
   step "and a Debug build's Settings → Debug testing shows Server checks."
   say ""
   say "${BOLD}Later steps, not run here:${RESET}"
   step "Step 8, the proof fixtures: after the Host signs up, when section V of Evidence/NativeApp/manual-validation.md says."
-  step "Step 9, the App Clip experience: in App Store Connect, after an ImmerseWithClip build is uploaded."
+  step "Step 9, the App Clip experience: in App Store Connect, after an ImmersiaWithClip build is uploaded."
   step "Step 3.10: the privacy policy's and the App Store age rating's 13-or-over rule, before App Review."
   warn "Step 10 (Stage 4: the Roll packs, the In-App Purchase key and the server notifications) is blocked on the"
   warn "pricing decision (OC-5, with the v1 subscription's price, DEC-02). Until then the server sells no Rolls."
@@ -1018,8 +1019,11 @@ if [[ -n "${CONVEX_DEPLOY_KEY:-}" ]]; then
   unset CONVEX_DEPLOY_KEY
 fi
 
+# shellcheck source=Scripts/migrate-setup-state.sh
+source "$REPO_ROOT/Scripts/migrate-setup-state.sh"
+migrate_setup_state
 load_state
-banner "Immerse: set up the real services (v2 Stages 1 to 3)"
+banner "Immersia: set up the real services (v2 Stages 1 to 3)"
 for i in "${!STAGE_IDS[@]}"; do
   run_stage "${STAGE_IDS[$i]}" "${STAGE_TITLES[$i]}"
   load_state

@@ -1,4 +1,4 @@
-import ImmerseServer
+import ImmersiaServer
 import Observation
 import SwiftUI
 
@@ -17,7 +17,7 @@ final class MiniApp {
     /// The link that last opened the mini-app, which also opens the full app once it is installed.
     private(set) var lastLink: URL?
     private let joinHost: String?
-    private static let lastLinkKey = "ImmerseMiniAppLastLink"
+    private static let lastLinkKey = "ImmersiaMiniAppLastLink"
 
     init(groupFilms: GroupFilms?, joinHost: String?, handedOver: Bool = false) {
         self.groupFilms = groupFilms

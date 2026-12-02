@@ -5,12 +5,12 @@ import NativeAdapters
 import StoreKit
 import StoreKitTest
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 @MainActor
 final class StoreKitSubscriptionTests: XCTestCase {
-    private let month = "test.immerse.monthly"
-    private let year = "test.immerse.yearly"
+    private let month = "test.immersia.monthly"
+    private let year = "test.immersia.yearly"
 
     private func session() async throws -> SKTestSession {
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "LocalSubscriptions", withExtension: "storekit"))
@@ -21,7 +21,7 @@ final class StoreKitSubscriptionTests: XCTestCase {
         let products = try await Product.products(for: [month, year])
         guard Set(products.map(\.id)) == Set([month, year]),
               products.allSatisfy({ $0.displayName.hasPrefix("Test ") }) else {
-            throw NSError(domain: "ImmerseStoreKitTestIsolation", code: 1,
+            throw NSError(domain: "ImmersiaStoreKitTestIsolation", code: 1,
                 userInfo: [NSLocalizedDescriptionKey: "Local StoreKit fixture is not active. No purchase, restore or entitlement API may run."])
         }
         return session

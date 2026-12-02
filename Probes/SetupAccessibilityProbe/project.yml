@@ -9,10 +9,10 @@ targets:
     platform: iOS
     sources:
       - Sources
-      - ../../App/Immerse/Sources/Assets.xcassets
+      - ../../App/Immersia/Sources/Assets.xcassets
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.immerse.SetupAccessibilityProbe
+        PRODUCT_BUNDLE_IDENTIFIER: app.immersiacamera.SetupAccessibilityProbe
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
@@ -27,7 +27,7 @@ targets:
       - target: SetupAccessibilityProbe
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.immerse.SetupAccessibilityProbe.Tests
+        PRODUCT_BUNDLE_IDENTIFIER: app.immersiacamera.SetupAccessibilityProbe.Tests
         GENERATE_INFOPLIST_FILE: YES
 schemes:
   SetupAccessibilityProbe:

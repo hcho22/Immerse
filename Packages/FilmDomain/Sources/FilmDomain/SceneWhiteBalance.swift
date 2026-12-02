@@ -5,7 +5,7 @@ import Foundation
 /// Cinema's color Film Stock is balanced for daylight, so warm indoor light develops orange (PRD 2.1 section 6.2).
 public struct SceneWhiteBalance: Equatable, Sendable {
     /// The clip's QuickTime metadata key.
-    public static let metadataKey = "app.immerse.scene-white-balance"
+    public static let metadataKey = "app.immersiacamera.scene-white-balance"
 
     /// The light's correlated color temperature, in kelvin.
     public let temperature: Double

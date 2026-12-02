@@ -1,6 +1,6 @@
 import AuthenticationServices
 import DeclaredAgeRange
-import ImmerseServer
+import ImmersiaServer
 import SwiftUI
 import Synchronization
 
@@ -68,7 +68,7 @@ struct GroupFilmGate<SignedIn: View>: View {
 /// A decline is kept for a day, so going back does not simply offer the question again (the FTC's advice on age
 /// screens). Nothing about the person is kept with it.
 enum AgeDecline {
-    private static let key = "ImmerseAgeDeclinedAt"
+    private static let key = "ImmersiaAgeDeclinedAt"
 
     static func record(defaults: UserDefaults, now: Date = .now) { defaults.set(now, forKey: key) }
 

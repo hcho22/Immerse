@@ -1,7 +1,7 @@
 import XCTest
 
 /// The Debug-only switch for previewing each saved capture, as the captain meets it in Settings: on in a Debug build,
-/// holding across launches, and off for one launch with `-ImmerseDebugDevelopedPreview NO`, the argument a screen test
+/// holding across launches, and off for one launch with `-ImmersiaDebugDevelopedPreview NO`, the argument a screen test
 /// passes where a preview would change its screen. The simulator has no camera, so a preview itself is shown by the
 /// hosted `DevelopedPreviewsTests`, and the shooting screen's notice that the switch is on by `CaptureSidewaysUITests`.
 /// Ends with the switch on, the Debug default.
@@ -20,7 +20,7 @@ final class DevelopedPreviewUITests: ScreenTestCase {
         app.terminate()
 
         let turnedOff = XCUIApplication()
-        turnedOff.launchArguments += ["-ImmerseDebugDevelopedPreview", "NO"]
+        turnedOff.launchArguments += ["-ImmersiaDebugDevelopedPreview", "NO"]
         XCTAssertEqual(switchValue(turnedOff), "0", "The launch argument turns previews off")
         turnedOff.terminate()
         XCTAssertEqual(switchValue(app), "1", "and leaves the persisted switch on")

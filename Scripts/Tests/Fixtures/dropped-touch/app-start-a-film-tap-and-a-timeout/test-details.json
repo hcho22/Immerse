@@ -1,7 +1,7 @@
 {
  "JournalFlowTests/testExtraSmallLoadScreensAudit()": {
   "testIdentifier": "JournalFlowTests/testExtraSmallLoadScreensAudit()",
-  "testIdentifierURL": "test://com.apple.xcode/Immerse/ImmerseUITests/JournalFlowTests/testExtraSmallLoadScreensAudit",
+  "testIdentifierURL": "test://com.apple.xcode/Immersia/ImmersiaUITests/JournalFlowTests/testExtraSmallLoadScreensAudit",
   "testName": "testExtraSmallLoadScreensAudit()",
   "testResult": "Failed",
   "startTime": 1791382819.129,
@@ -9,7 +9,7 @@
  },
  "TestingUnlockUITests/testUnlockIndicatorFollowsThePersistedSettingsSwitch()": {
   "testIdentifier": "TestingUnlockUITests/testUnlockIndicatorFollowsThePersistedSettingsSwitch()",
-  "testIdentifierURL": "test://com.apple.xcode/Immerse/ImmerseUITests/TestingUnlockUITests/testUnlockIndicatorFollowsThePersistedSettingsSwitch",
+  "testIdentifierURL": "test://com.apple.xcode/Immersia/ImmersiaUITests/TestingUnlockUITests/testUnlockIndicatorFollowsThePersistedSettingsSwitch",
   "testName": "testUnlockIndicatorFollowsThePersistedSettingsSwitch()",
   "testResult": "Failed",
   "startTime": 1791383334.689,

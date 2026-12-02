@@ -2,10 +2,10 @@
 // git), fill it in from Backend/SETUP.md, step 4a, and deploy with `npx wrangler deploy` from this folder. Every value
 // here is a placeholder: no domain, identifier or address of the operator's belongs in the repository.
 {
-  "name": "immerse-join",
+  "name": "immersia-join",
   "main": "src/index.ts",
   "compatibility_date": "2026-07-01",
-  // The join host, the domain a Group Film's link names (IMMERSE_JOIN_HOST in the app's configuration).
+  // The join host, the domain a Group Film's link names (IMMERSIA_JOIN_HOST in the app's configuration).
   "routes": [{ "pattern": "join.example.com", "custom_domain": true }],
   "workers_dev": false,
   "vars": {
@@ -14,8 +14,8 @@
     "CONVEX_SITE_URL": "https://your-deployment.convex.site",
     // Apple's identifiers, for /.well-known/apple-app-site-association and the App Clip card.
     "APPLE_TEAM_ID": "REPLACE_ME",
-    "APP_BUNDLE_ID": "com.immerse.FilmJournal",
-    "APP_CLIP_BUNDLE_ID": "com.immerse.FilmJournal.Clip",
+    "APP_BUNDLE_ID": "app.immersiacamera.FilmJournal",
+    "APP_CLIP_BUNDLE_ID": "app.immersiacamera.FilmJournal.Clip",
     // The app's App Store id, digits only; empty until the app has one, and the page then names no store.
     "APP_STORE_ID": "",
     // The support address shown on every page (V2-FR-54).

@@ -3,7 +3,7 @@ import RenderCore
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 /// Print Zoom's picture and Adjust's crop box (Evidence/NativeApp/print-zoom-and-crop-box-080.md): the print's sharper
 /// picture where a zoom or a crop needs it, kept for the same print and through a turn of the iPhone, and the box's

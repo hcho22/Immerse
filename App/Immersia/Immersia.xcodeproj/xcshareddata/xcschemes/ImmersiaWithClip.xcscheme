@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "8B8CADC3C32B719C5607F8DF"
-               BuildableName = "ImmerseWithClip.app"
-               BlueprintName = "ImmerseWithClip"
-               ReferencedContainer = "container:Immerse.xcodeproj">
+               BlueprintIdentifier = "116816C2AABFDD4187ABF24B"
+               BuildableName = "ImmersiaWithClip.app"
+               BlueprintName = "ImmersiaWithClip"
+               ReferencedContainer = "container:Immersia.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -32,10 +32,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8B8CADC3C32B719C5607F8DF"
-            BuildableName = "ImmerseWithClip.app"
-            BlueprintName = "ImmerseWithClip"
-            ReferencedContainer = "container:Immerse.xcodeproj">
+            BlueprintIdentifier = "116816C2AABFDD4187ABF24B"
+            BuildableName = "ImmersiaWithClip.app"
+            BlueprintName = "ImmersiaWithClip"
+            ReferencedContainer = "container:Immersia.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -55,10 +55,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8B8CADC3C32B719C5607F8DF"
-            BuildableName = "ImmerseWithClip.app"
-            BlueprintName = "ImmerseWithClip"
-            ReferencedContainer = "container:Immerse.xcodeproj">
+            BlueprintIdentifier = "116816C2AABFDD4187ABF24B"
+            BuildableName = "ImmersiaWithClip.app"
+            BlueprintName = "ImmersiaWithClip"
+            ReferencedContainer = "container:Immersia.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,10 +72,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "8B8CADC3C32B719C5607F8DF"
-            BuildableName = "ImmerseWithClip.app"
-            BlueprintName = "ImmerseWithClip"
-            ReferencedContainer = "container:Immerse.xcodeproj">
+            BlueprintIdentifier = "116816C2AABFDD4187ABF24B"
+            BuildableName = "ImmersiaWithClip.app"
+            BlueprintName = "ImmersiaWithClip"
+            ReferencedContainer = "container:Immersia.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

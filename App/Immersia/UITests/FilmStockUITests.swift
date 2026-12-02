@@ -49,7 +49,7 @@ final class FilmStockUITests: ScreenTestCase {
 
     private func loadBlackAndWhite(id: String, name: String, capacity: String) throws {
         let app = XCUIApplication()
-        app.launchArguments += ["-ImmerseDebugTestingUnlock", "YES"]
+        app.launchArguments += ["-ImmersiaDebugTestingUnlock", "YES"]
         // An earlier test can leave Camera declined, so Load Film asks afresh and a person allows it.
         app.resetAuthorizationStatus(for: .camera)
         var allowed = false

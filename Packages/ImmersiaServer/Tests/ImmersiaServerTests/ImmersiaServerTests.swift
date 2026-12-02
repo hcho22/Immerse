@@ -1,30 +1,30 @@
 import CryptoKit
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import XCTest
 
 final class ServerConfigurationTests: XCTestCase {
-    /// A made-up publishable key in Clerk's shape: `pk_test_` and the base64 of `clerk.immerse.invalid$`.
+    /// A made-up publishable key in Clerk's shape: `pk_test_` and the base64 of `clerk.immersia.invalid$`.
     static let key = "pk_test_Y2xlcmsuaW1tZXJzZS5pbnZhbGlkJA"
 
     private func configuration(key: String) -> ServerConfiguration? {
-        ServerConfiguration(infoDictionary: ["ImmerseConvexURL": "https://a.convex.cloud", "ImmerseClerkPublishableKey": key])
+        ServerConfiguration(infoDictionary: ["ImmersiaConvexURL": "https://a.convex.cloud", "ImmersiaClerkPublishableKey": key])
     }
 
     func testAbsentOrMalformedConfigurationMeansNoServer() {
         XCTAssertNil(ServerConfiguration(infoDictionary: [:]))
-        XCTAssertNil(ServerConfiguration(infoDictionary: ["ImmerseConvexURL": "", "ImmerseClerkPublishableKey": ""]))
-        XCTAssertNil(ServerConfiguration(infoDictionary: ["ImmerseConvexURL": "https://a.convex.cloud", "ImmerseClerkPublishableKey": ""]))
-        XCTAssertNil(ServerConfiguration(infoDictionary: ["ImmerseConvexURL": "https://a.convex.cloud", "ImmerseClerkPublishableKey": "secret"]))
-        XCTAssertNil(ServerConfiguration(infoDictionary: ["ImmerseConvexURL": "http://a.convex.cloud", "ImmerseClerkPublishableKey": Self.key]))
+        XCTAssertNil(ServerConfiguration(infoDictionary: ["ImmersiaConvexURL": "", "ImmersiaClerkPublishableKey": ""]))
+        XCTAssertNil(ServerConfiguration(infoDictionary: ["ImmersiaConvexURL": "https://a.convex.cloud", "ImmersiaClerkPublishableKey": ""]))
+        XCTAssertNil(ServerConfiguration(infoDictionary: ["ImmersiaConvexURL": "https://a.convex.cloud", "ImmersiaClerkPublishableKey": "secret"]))
+        XCTAssertNil(ServerConfiguration(infoDictionary: ["ImmersiaConvexURL": "http://a.convex.cloud", "ImmersiaClerkPublishableKey": Self.key]))
         // An unexpanded build setting, as a build without the local configuration file leaves it.
-        XCTAssertNil(ServerConfiguration(infoDictionary: ["ImmerseConvexURL": "$(IMMERSE_CONVEX_URL)", "ImmerseClerkPublishableKey": "$(IMMERSE_CLERK_PUBLISHABLE_KEY)"]))
+        XCTAssertNil(ServerConfiguration(infoDictionary: ["ImmersiaConvexURL": "$(IMMERSIA_CONVEX_URL)", "ImmersiaClerkPublishableKey": "$(IMMERSIA_CLERK_PUBLISHABLE_KEY)"]))
     }
 
     func testAnHTTPSDeploymentOrALocalBackendIsAccepted() {
         let cloud = configuration(key: Self.key)
         XCTAssertEqual(cloud?.convexURL.absoluteString, "https://a.convex.cloud")
-        XCTAssertNotNil(ServerConfiguration(infoDictionary: ["ImmerseConvexURL": "http://127.0.0.1:3210", "ImmerseClerkPublishableKey": Self.key]))
+        XCTAssertNotNil(ServerConfiguration(infoDictionary: ["ImmersiaConvexURL": "http://127.0.0.1:3210", "ImmersiaClerkPublishableKey": Self.key]))
     }
 
     /// Clerk decodes the key after `pk_test_` or `pk_live_` from base64 to a host with a `.` followed by one `$`, and stops
@@ -42,9 +42,9 @@ final class ServerConfigurationTests: XCTestCase {
             "pk_test_xxx", // not base64 of a host
             "pk_test_REPLACE_ME", // the example configuration file's placeholder
             "pk_test_bG9jYWxob3N0JA", // localhost$: a host with no "."
-            "pk_test_Y2xlcmsuaW1tZXJzZS5pbnZhbGlk", // clerk.immerse.invalid: no "$" after the host
-            "pk_test_Y2xlcmsuaW1tZXJzZS5pbnZhbGlkJCQ", // clerk.immerse.invalid$$: more than one "$"
-            "pk_test_Y2xlcmsuaW1tZXJzZS5pbnZhbGlkL3BhdGgk", // clerk.immerse.invalid/path$: more than a host
+            "pk_test_Y2xlcmsuaW1tZXJzZS5pbnZhbGlk", // clerk.immersia.invalid: no "$" after the host
+            "pk_test_Y2xlcmsuaW1tZXJzZS5pbnZhbGlkJCQ", // clerk.immersia.invalid$$: more than one "$"
+            "pk_test_Y2xlcmsuaW1tZXJzZS5pbnZhbGlkL3BhdGgk", // clerk.immersia.invalid/path$: more than a host
             "pk_test_Y2xlcmsuaW1tZXJzZS5pbnZhbGlkJA!!", // not base64
             "pk_test_", // nothing to decode
             "pk_other_Y2xlcmsuaW1tZXJzZS5pbnZhbGlkJA", // neither a test nor a live key
@@ -147,7 +147,7 @@ final class AccountServerTests: XCTestCase {
 final class PictureUploaderTests: XCTestCase {
     private var file: URL!
     private let bytes = Data((0..<300_000).map { UInt8($0 % 251) })
-    private let storage = "https://account.r2.cloudflarestorage.com/immerse-pictures/pictures/e/k?X-Amz-Expires=300"
+    private let storage = "https://account.r2.cloudflarestorage.com/immersia-pictures/pictures/e/k?X-Amz-Expires=300"
 
     override func setUpWithError() throws {
         file = FileManager.default.temporaryDirectory.appending(path: "picture-\(UUID().uuidString).jpg")

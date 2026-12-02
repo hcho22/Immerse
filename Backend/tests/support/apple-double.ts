@@ -17,12 +17,12 @@ export const LEAF_MARKER = "1.2.840.113635.100.6.11.1";
 export const INTERMEDIATE_MARKER = "1.2.840.113635.100.6.2.1";
 const DAY_MS = 86_400_000;
 
-export const BUNDLE_ID = "com.immerse.FilmJournal";
+export const BUNDLE_ID = "app.immersiacamera.FilmJournal";
 export const APP_APPLE_ID = 6700000000;
-export const PACK_SMALL = "test.immerse.rolls.small";
-export const PACK_LARGE = "test.immerse.rolls.large";
-export const MONTHLY = "test.immerse.monthly";
-export const YEARLY = "test.immerse.yearly";
+export const PACK_SMALL = "test.immersia.rolls.small";
+export const PACK_LARGE = "test.immersia.rolls.large";
+export const MONTHLY = "test.immersia.monthly";
+export const YEARLY = "test.immersia.yearly";
 
 type Chain = { leafKey: CryptoKey; x5c: string[]; rootPem: string };
 

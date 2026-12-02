@@ -1,24 +1,24 @@
 #if DEBUG
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import Synchronization
 import UIKit
 
 /// Debug builds only: Group Films against an in-memory stand-in for the server's event functions, for screen tests, with
-/// no Convex deployment. `-ImmerseDebugGroupFilm open` seeds an open Disposable event whose link screen tests open with
-/// `-ImmerseDebugJoinLink https://join.immerse.test/j/<code>` (the mini-app's with `_XCAppClipURL`); `paused`, `full`,
+/// no Convex deployment. `-ImmersiaDebugGroupFilm open` seeds an open Disposable event whose link screen tests open with
+/// `-ImmersiaDebugJoinLink https://join.immersia.test/j/<code>` (the mini-app's with `_XCAppClipURL`); `paused`, `full`,
 /// `scheduled` and `ended` seed it in that state; `revealed` also gives this iPhone a place in a revealed event with
 /// pictures and a numbered gap; `waiting` gives it a place in the open event with a picture that cannot be sent yet. It follows the server's rules only as far as the screens need; the server's
 /// own tests hold the rules (Backend/tests). `Scripts/verify-release-excludes-testing-unlock.sh` holds it out of Release.
 @MainActor
 enum DebugGroupFilms {
-    static let joinHost = "join.immerse.test"
+    static let joinHost = "join.immersia.test"
     /// The open event's Join Code.
     static let openCode = "OpenEventCodeForTests0"
 
     static func make(hosting: HostingSession) -> GroupFilms? {
         let arguments = ProcessInfo.processInfo.arguments
-        guard let index = arguments.firstIndex(of: "-ImmerseDebugGroupFilm"), index + 1 < arguments.count,
+        guard let index = arguments.firstIndex(of: "-ImmersiaDebugGroupFilm"), index + 1 < arguments.count,
               let server = hosting.functions as? DebugHostingServer,
               let support = try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                                          appropriateFor: nil, create: true) else { return nil }
@@ -32,7 +32,7 @@ enum DebugGroupFilms {
         backend.seedOpenEvent(code: openCode, state: scenario)
         guard let groupFilms = try? GroupFilmsSetup.make(hosting: hosting, folder: GroupFilmsFolder(url: base, isShared: false),
                                                         identities: identities, joinHost: joinHost,
-                                                        supportAddress: "support@immerse.test") else { return nil }
+                                                        supportAddress: "support@immersia.test") else { return nil }
         if scenario == "revealed", let identity = try? identities.identity() {
             let summary = backend.seedRevealedEvent(guest: identity)
             groupFilms.adoptForTesting(LocalPlace(eventID: summary.eventId, summary: summary, isHost: false, asGuest: true,
@@ -51,7 +51,7 @@ enum DebugGroupFilms {
     }
 
     static func launchLink(arguments: [String]) -> URL? {
-        guard let index = arguments.firstIndex(of: "-ImmerseDebugJoinLink"), index + 1 < arguments.count else { return nil }
+        guard let index = arguments.firstIndex(of: "-ImmersiaDebugJoinLink"), index + 1 < arguments.count else { return nil }
         return URL(string: arguments[index + 1])
     }
 }

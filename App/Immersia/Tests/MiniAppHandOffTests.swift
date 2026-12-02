@@ -1,12 +1,12 @@
 import FilmDomain
 import FilmPersistence
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import NativeAdapters
 import Synchronization
 import UIKit
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 /// The hand-off from the mini-app to the full app (v2 PRD V2-FR-19, V2-FR-34, V2-FR-35): a guest joins and shoots in the
 /// mini-app, some pictures are sent and some still wait, and the full app is installed. Here the mini-app is the same
@@ -255,7 +255,7 @@ final class MiniAppHandOffTests: XCTestCase {
 
     func testTheMiniAppGoesStraightToTheCameraOnlyInTheMiniApp() async throws {
         // In the full app, taking a Roll opens the event's page, as in Stage 2; the mini-app's one-tap arrival at the
-        // camera is its own (ImmerseClipUITests).
+        // camera is its own (ImmersiaClipUITests).
         let app = try fullApp()
         let joined = await app.join(code: DebugGroupFilms.openCode, guestName: "Sam")
         XCTAssertTrue(joined)

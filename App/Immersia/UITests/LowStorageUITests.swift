@@ -160,8 +160,8 @@ final class LowStorageUITests: ScreenTestCase {
     /// The app with its free-space reading set, behind the shipping gate unless a test loads a Film with the unlock.
     private func configured(freeSpace: String, size: String? = nil, unlocked: Bool = false) -> XCUIApplication {
         let app = unlocked ? XCUIApplication() : XCUIApplication.shippingGate()
-        if unlocked { app.launchArguments += ["-ImmerseDebugTestingUnlock", "YES"] }
-        app.launchArguments += ["-ImmerseDebugFreeSpace", freeSpace]
+        if unlocked { app.launchArguments += ["-ImmersiaDebugTestingUnlock", "YES"] }
+        app.launchArguments += ["-ImmersiaDebugFreeSpace", freeSpace]
         if let size { app.launchArguments += ["-UIPreferredContentSizeCategoryName", size] }
         return app
     }

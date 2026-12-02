@@ -7,7 +7,7 @@ import NativeAdapters
 import RenderCore
 import SwiftUI
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 /// The Debug-only preview of each saved capture (`DevelopedPreviews`), driven through the actual capture save path: a
 /// staged photo or clip is exactly what the backend leaves in the Film's staging directory, and opening the camera

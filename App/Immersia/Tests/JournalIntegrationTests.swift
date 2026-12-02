@@ -11,7 +11,7 @@ import SwiftUI
 import Synchronization
 import UIKit
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 @MainActor
 final class JournalIntegrationTests: XCTestCase {

@@ -1,18 +1,18 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-# Validation runs whole when IMMERSE_VALIDATE_PART is unset, as on a Mac here. CI runs it as five parts side by
+# Validation runs whole when IMMERSIA_VALIDATE_PART is unset, as on a Mac here. CI runs it as five parts side by
 # side, one per job (.github/workflows/native.yml): packages, harness, ui-text, ui-flows and mini-app.
 # Scripts/validation-parts.sh says what each part holds. A named part needs its simulators; run whole, a phase
 # whose simulator is not given is skipped.
-part=${IMMERSE_VALIDATE_PART:-all}
+part=${IMMERSIA_VALIDATE_PART:-all}
 case "$part" in
     all) ;;
-    packages) : "${IMMERSE_SIMULATOR_UDID:?the packages part needs IMMERSE_SIMULATOR_UDID}" \
-                "${IMMERSE_STOREKIT_SIMULATOR_UDID:?the packages part needs IMMERSE_STOREKIT_SIMULATOR_UDID}" ;;
-    harness) : "${IMMERSE_WORKFLOW_SIMULATOR_UDID:?the harness part needs IMMERSE_WORKFLOW_SIMULATOR_UDID}" ;;
-    ui-text|ui-flows|mini-app) : "${IMMERSE_SIMULATOR_UDID:?the $part part needs IMMERSE_SIMULATOR_UDID}" ;;
-    *) echo "validate-local: unknown IMMERSE_VALIDATE_PART \"$part\" (packages, harness, ui-text, ui-flows or mini-app)" >&2; exit 2 ;;
+    packages) : "${IMMERSIA_SIMULATOR_UDID:?the packages part needs IMMERSIA_SIMULATOR_UDID}" \
+                "${IMMERSIA_STOREKIT_SIMULATOR_UDID:?the packages part needs IMMERSIA_STOREKIT_SIMULATOR_UDID}" ;;
+    harness) : "${IMMERSIA_WORKFLOW_SIMULATOR_UDID:?the harness part needs IMMERSIA_WORKFLOW_SIMULATOR_UDID}" ;;
+    ui-text|ui-flows|mini-app) : "${IMMERSIA_SIMULATOR_UDID:?the $part part needs IMMERSIA_SIMULATOR_UDID}" ;;
+    *) echo "validate-local: unknown IMMERSIA_VALIDATE_PART \"$part\" (packages, harness, ui-text, ui-flows or mini-app)" >&2; exit 2 ;;
 esac
 . Scripts/validation-parts.sh
 runs() { [ "$part" = all ] || [ "$part" = "$1" ]; }
@@ -61,18 +61,19 @@ finish() {
 trap finish EXIT
 xcodebuild -version
 swift --version
-if runs packages && [ -n "${IMMERSE_STOREKIT_SIMULATOR_UDID:-}" ]; then
+if runs packages && [ -n "${IMMERSIA_STOREKIT_SIMULATOR_UDID:-}" ]; then
     # The billing simulator boots first, though its tests run last. Minutes after a new simulator's first boot,
     # trustd installs the trust data it has just downloaded; on CI its pinning database update held every trust
     # check for three minutes, in which StoreKit's local test server could not sign an approved purchase
     # (Evidence/NativeApp/main-ci-flakes-066.md). Booted here, the simulator does that during the Mac tests.
-    sh Scripts/quiet-simulator.sh "$IMMERSE_STOREKIT_SIMULATOR_UDID"
+    sh Scripts/quiet-simulator.sh "$IMMERSIA_STOREKIT_SIMULATOR_UDID"
 fi
 if runs packages; then
     # The scripts' own tests, then the guard that holds every test target to a part.
     python3 -B -m unittest discover -s Scripts/Tests
     sh Scripts/verify-validation-parts.sh
     sh Scripts/verify-requirement-map.sh
+    sh Scripts/verify-product-name.sh
     for package in $mac_packages; do
         swift test --package-path "Packages/$package"
     done
@@ -89,39 +90,39 @@ if runs packages; then
     npm run --prefix "$backend" typecheck
     npm test --prefix "$backend"
     npm run --prefix "$backend" test:local-backend
-    xcodebuild -quiet -project App/Immerse/Immerse.xcodeproj -scheme Immerse \
+    xcodebuild -quiet -project App/Immersia/Immersia.xcodeproj -scheme Immersia \
         -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData/ValidationSimulator \
         CODE_SIGNING_ALLOWED=NO build
-    xcodebuild -quiet -project App/Immerse/Immerse.xcodeproj -scheme Immerse \
+    xcodebuild -quiet -project App/Immersia/Immersia.xcodeproj -scheme Immersia \
         -destination 'generic/platform=iOS' -derivedDataPath DerivedData/ValidationDevice \
         CODE_SIGNING_ALLOWED=NO build
     sh Scripts/verify-release-excludes-testing-unlock.sh
 fi
-if runs harness && [ -n "${IMMERSE_WORKFLOW_SIMULATOR_UDID:-}" ]; then
-    pin_simulator "$IMMERSE_WORKFLOW_SIMULATOR_UDID"
+if runs harness && [ -n "${IMMERSIA_WORKFLOW_SIMULATOR_UDID:-}" ]; then
+    pin_simulator "$IMMERSIA_WORKFLOW_SIMULATOR_UDID"
     # The Photos permission workflow needs a denied add-only status; the harness has no usage key to prompt.
-    xcrun simctl privacy "$IMMERSE_WORKFLOW_SIMULATOR_UDID" revoke photos-add com.immerse.PopulatedJournalHarness
-    sh Scripts/screen-tests.sh "$IMMERSE_WORKFLOW_SIMULATOR_UDID" Populated test "" \
+    xcrun simctl privacy "$IMMERSIA_WORKFLOW_SIMULATOR_UDID" revoke photos-add app.immersiacamera.PopulatedJournalHarness
+    sh Scripts/screen-tests.sh "$IMMERSIA_WORKFLOW_SIMULATOR_UDID" Populated test "" \
         -project "Probes/$harness_probe/$harness_probe.xcodeproj" -scheme "$harness_probe" \
         -derivedDataPath DerivedData/PopulatedJournalHarness
 fi
-if runs packages && [ -n "${IMMERSE_SIMULATOR_UDID:-}" ]; then
-    pin_simulator "$IMMERSE_SIMULATOR_UDID"
+if runs packages && [ -n "${IMMERSIA_SIMULATOR_UDID:-}" ]; then
+    pin_simulator "$IMMERSIA_SIMULATOR_UDID"
     # The render tests once more, inside the simulator. Core Image differs between a Mac and iOS in ways no test on a
     # Mac sees: a filter's default, the widest table it takes (Evidence/NativeApp/prd-2-slice-4-looks.md). The
     # version 2 pictures LegacyLookTests compares with were recorded on a Mac, and version 2 is frozen with one of
     # those defaults in it, so that class runs on the Mac only.
     (cd Packages/RenderCore && xcodebuild -quiet -scheme RenderCore \
-        -destination "platform=iOS Simulator,id=$IMMERSE_SIMULATOR_UDID" \
+        -destination "platform=iOS Simulator,id=$IMMERSIA_SIMULATOR_UDID" \
         -derivedDataPath ../../DerivedData/RenderCoreSimulator \
         -resultBundlePath "../../DerivedData/RenderCore-$(date -u +%Y%m%dT%H%M%SZ).xcresult" \
         -skip-testing:RenderCoreTests/LegacyLookTests \
         -test-timeouts-enabled YES -maximum-test-execution-time-allowance 300 \
         CODE_SIGNING_ALLOWED=NO test)
 fi
-if { runs ui-text || runs ui-flows; } && [ -n "${IMMERSE_SIMULATOR_UDID:-}" ]; then
+if { runs ui-text || runs ui-flows; } && [ -n "${IMMERSIA_SIMULATOR_UDID:-}" ]; then
     # Run whole, the render tests above have pinned this simulator.
-    runs packages || pin_simulator "$IMMERSE_SIMULATOR_UDID"
+    runs packages || pin_simulator "$IMMERSIA_SIMULATOR_UDID"
     # Run whole, the app's screen tests are one run. As parts, ui-text takes the text-size suites, which are most
     # of the minutes, and ui-flows takes every other suite, whatever is added later.
     # shellcheck disable=SC2086 # the suite lists are words
@@ -130,34 +131,34 @@ if { runs ui-text || runs ui-flows; } && [ -n "${IMMERSE_SIMULATOR_UDID:-}" ]; t
         ui-flows) selection="-only-testing:$app_screen_test_target$(suites -skip-testing $text_size_suites)" ;;
         *) selection="-only-testing:$app_screen_test_target" ;;
     esac
-    sh Scripts/screen-tests.sh "$IMMERSE_SIMULATOR_UDID" Validation test "$selection" \
-        -project App/Immerse/Immerse.xcodeproj -scheme Immerse -derivedDataPath DerivedData/ValidationSimulator
+    sh Scripts/screen-tests.sh "$IMMERSIA_SIMULATOR_UDID" Validation test "$selection" \
+        -project App/Immersia/Immersia.xcodeproj -scheme Immersia -derivedDataPath DerivedData/ValidationSimulator
 fi
-if runs ui-flows && [ -n "${IMMERSE_SIMULATOR_UDID:-}" ]; then
+if runs ui-flows && [ -n "${IMMERSIA_SIMULATOR_UDID:-}" ]; then
     # The accessibility audits, including the populated Journal card and Film Stock audits, again in dark
     # appearance, from the same build; a test cannot switch the app's appearance itself (Evidence/NativeApp/qa13-audit-exceptions-052.md).
-    xcrun simctl ui "$IMMERSE_SIMULATOR_UDID" appearance dark
+    xcrun simctl ui "$IMMERSIA_SIMULATOR_UDID" appearance dark
     # shellcheck disable=SC2086 # the suite list is words
-    sh Scripts/screen-tests.sh "$IMMERSE_SIMULATOR_UDID" ValidationDark test-without-building \
+    sh Scripts/screen-tests.sh "$IMMERSIA_SIMULATOR_UDID" ValidationDark test-without-building \
         "$(suites -only-testing $dark_suites)" \
-        -project App/Immerse/Immerse.xcodeproj -scheme Immerse -derivedDataPath DerivedData/ValidationSimulator
-    xcrun simctl ui "$IMMERSE_SIMULATOR_UDID" appearance light
+        -project App/Immersia/Immersia.xcodeproj -scheme Immersia -derivedDataPath DerivedData/ValidationSimulator
+    xcrun simctl ui "$IMMERSIA_SIMULATOR_UDID" appearance light
 fi
 if runs mini-app; then
     # The mini-app (v2 Stage 3): the App Clip inside the app, archived for devices in Release, thinned as the App Store
     # thins it and held under Apple's 15 MB cap for a QR-opened App Clip, with nothing Debug-only in it.
     sh Scripts/verify-app-clip-size.sh
 fi
-if runs mini-app && [ -n "${IMMERSE_SIMULATOR_UDID:-}" ]; then
+if runs mini-app && [ -n "${IMMERSIA_SIMULATOR_UDID:-}" ]; then
     # Run whole, the render tests or the app's screen tests have pinned this simulator.
-    [ "$part" = all ] || pin_simulator "$IMMERSE_SIMULATOR_UDID"
+    [ "$part" = all ] || pin_simulator "$IMMERSIA_SIMULATOR_UDID"
     # The App Clip's own screen tests, which open it by an event's link against the Debug stand-in server.
-    sh Scripts/screen-tests.sh "$IMMERSE_SIMULATOR_UDID" MiniApp test "-only-testing:$mini_app_screen_test_target" \
-        -project App/Immerse/Immerse.xcodeproj -scheme "$mini_app_scheme" -derivedDataPath DerivedData/MiniAppSimulator
+    sh Scripts/screen-tests.sh "$IMMERSIA_SIMULATOR_UDID" MiniApp test "-only-testing:$mini_app_screen_test_target" \
+        -project App/Immersia/Immersia.xcodeproj -scheme "$mini_app_scheme" -derivedDataPath DerivedData/MiniAppSimulator
 fi
-if runs packages && [ -n "${IMMERSE_STOREKIT_SIMULATOR_UDID:-}" ]; then
-    xcodebuild -quiet -project App/Immerse/Immerse.xcodeproj -scheme Immerse \
-        -destination "platform=iOS Simulator,id=$IMMERSE_STOREKIT_SIMULATOR_UDID" \
+if runs packages && [ -n "${IMMERSIA_STOREKIT_SIMULATOR_UDID:-}" ]; then
+    xcodebuild -quiet -project App/Immersia/Immersia.xcodeproj -scheme Immersia \
+        -destination "platform=iOS Simulator,id=$IMMERSIA_STOREKIT_SIMULATOR_UDID" \
         -derivedDataPath DerivedData/ValidationSimulator \
         -resultBundlePath "DerivedData/StoreKit-$(date -u +%Y%m%dT%H%M%SZ).xcresult" \
         -only-testing:"$app_unit_test_target" \

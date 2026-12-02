@@ -1,5 +1,5 @@
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import Observation
 
 /// Signing in with Clerk (V2-FR-01): Sign in with Apple, Google, or an email address and the code Clerk sends to it.
@@ -67,7 +67,7 @@ final class HostingSession {
     let functions: any ServerFunctions
     /// Where this session keeps its small records: the last Account seen, a recent age decline.
     let defaults: UserDefaults
-    private static let displayNameKey = "ImmerseHostDisplayName"
+    private static let displayNameKey = "ImmersiaHostDisplayName"
 
     init(signIn: HostSignIn, functions: any ServerFunctions, defaults: UserDefaults = .standard) {
         self.signIn = signIn
@@ -88,7 +88,7 @@ final class HostingSession {
 
     /// The installation's random id for its push token: never a device identifier (section 8).
     static func installationID(defaults: UserDefaults = .standard) -> String {
-        let key = "ImmerseInstallationID"
+        let key = "ImmersiaInstallationID"
         if let existing = defaults.string(forKey: key) { return existing }
         var bytes = [UInt8](repeating: 0, count: 18)
         for index in bytes.indices { bytes[index] = UInt8.random(in: 0...255) }

@@ -23,7 +23,7 @@ for (const name of fs.readdirSync(scenarioRoot).sort()) {
   const events = fs.readFileSync(path.join(root, 'Evidence/events.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
   const first = events.find(e => e.event === 'session-open');
   const config = manifest.configuration;
-  assert.equal(first.namespace, `com.immerse.validation.receipt035.${name}`);
+  assert.equal(first.namespace, `app.immersiacamera.validation.receipt035.${name}`);
   assert.equal(first.account, 'device-trial');
   assert.equal(first.backend, config.backend);
   const inventories = events.filter(e => e.event === 'inventory').map(e => ({

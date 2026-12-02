@@ -1,4 +1,4 @@
-import ImmerseServer
+import ImmersiaServer
 import SwiftUI
 
 struct GroupFieldLook: ViewModifier {

@@ -1,21 +1,21 @@
 #if DEBUG
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import Synchronization
 
 /// Debug builds only: a stand-in server and sign-in for screen tests, so they can open the hosting screens with no
-/// Clerk instance and no Convex deployment. `-ImmerseDebugHosting signedOut` starts signed out, `signedIn` with an
+/// Clerk instance and no Convex deployment. `-ImmersiaDebugHosting signedOut` starts signed out, `signedIn` with an
 /// Account. Every sign-in method succeeds at once. `Scripts/verify-release-excludes-testing-unlock.sh` holds it out of
 /// Release.
 @MainActor
 enum DebugHosting {
     static func session(arguments: [String]) -> HostingSession? {
-        guard let index = arguments.firstIndex(of: "-ImmerseDebugHosting"), index + 1 < arguments.count else { return nil }
+        guard let index = arguments.firstIndex(of: "-ImmersiaDebugHosting"), index + 1 < arguments.count else { return nil }
         let start = arguments[index + 1]
         let server = DebugHostingServer(accountName: start == "signedIn" ? "Maya" : nil)
         let signIn = DebugHostSignIn(server: server, signedIn: start == "signedIn")
-        let defaults = UserDefaults(suiteName: "ImmerseDebugHosting")!
-        defaults.removePersistentDomain(forName: "ImmerseDebugHosting")
+        let defaults = UserDefaults(suiteName: "ImmersiaDebugHosting")!
+        defaults.removePersistentDomain(forName: "ImmersiaDebugHosting")
         return HostingSession(signIn: signIn, functions: server, defaults: defaults)
     }
 }

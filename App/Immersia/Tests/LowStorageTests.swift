@@ -4,7 +4,7 @@ import FilmPersistence
 import NativeAdapters
 import Synchronization
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 /// The low-storage warning (DEC-12) with the free-space reading set by the test: it shows before each step that
 /// needs space only while the reading is under 2 GB, a reading that fails shows none, and the Journal reads again

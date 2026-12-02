@@ -8,8 +8,8 @@ microphone, Photos, StoreKit or network request is made by the harness.
 
 ## Isolation and Limits
 
-- App identifier: `com.immerse.validation.ReceiptScenarioHarness035`.
-- Native Security service: `com.immerse.validation.receipt035.<scenario name>`;
+- App identifier: `app.immersiacamera.validation.ReceiptScenarioHarness035`.
+- Native Security service: `app.immersiacamera.validation.receipt035.<scenario name>`;
   account `device-trial`, AfterFirstUnlockThisDeviceOnly, synchronizable false,
   through the existing SystemTrialKeychainCalls. The **service/account pair** is
   distinct from production and the earlier marker probe. No broad Keychain query,

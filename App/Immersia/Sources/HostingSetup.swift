@@ -1,10 +1,10 @@
-import ImmerseServer
+import ImmersiaServer
 import UIKit
 
 @MainActor
 enum HostingSetup {
     /// The hosting session, where the app has a server configuration; nil otherwise, which is every build made from the
-    /// repository alone. A Debug build launched with `-ImmerseDebugHosting signedOut` or `signedIn` uses a stand-in
+    /// repository alone. A Debug build launched with `-ImmersiaDebugHosting signedOut` or `signedIn` uses a stand-in
     /// server and sign-in instead, for screen tests.
     static func make() -> HostingSession? {
         #if DEBUG
@@ -19,7 +19,7 @@ enum HostingSetup {
 
 extension HostingSetup {
     /// Buying Rolls, where the app has a hosting session; nil otherwise. A Debug build launched with
-    /// `-ImmerseDebugRollStore <scenario>` stands in for StoreKit (`DebugRollStore`).
+    /// `-ImmersiaDebugRollStore <scenario>` stands in for StoreKit (`DebugRollStore`).
     static func rollShop(hosting: HostingSession?, groupFilms: GroupFilms?) -> RollShop? {
         guard let hosting else { return nil }
         var store: RollStore = StoreKitRollStore()

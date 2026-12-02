@@ -1,6 +1,6 @@
 import EntitlementCore
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import Observation
 import StoreKit
 import SwiftUI

@@ -1,6 +1,6 @@
 # Native Adapters
 
-Reversible native boundaries while DEC-03 and product-flow timing remain open. The iOS-only `AVFoundationCaptureBackend` contains actual capture session and save delegates; the app's `CaptureController` (`App/Immerse/Sources/CaptureController.swift`) owns it. `Evidence/NativeCapture/2026-10-01-backend.md` at the repository root records behavior, commands and limits.
+Reversible native boundaries while DEC-03 and product-flow timing remain open. The iOS-only `AVFoundationCaptureBackend` contains actual capture session and save delegates; the app's `CaptureController` (`App/Immersia/Sources/CaptureController.swift`) owns it. `Evidence/NativeCapture/2026-10-01-backend.md` at the repository root records behavior, commands and limits.
 
 The flow coordinator first handles `CaptureStartupCoordinator.startOutcome` using its configured permission policy. Only an authorized ready plan can start the backend. Pass `TrialCoordinator.receiver(filmID:)` (from `FilmRuntime`), the only production committer, as the backend's `CaptureSaveCommitting` receiver. Keep the backend and receiver alive for all pending operations. Give each Film its own private staging directory from `FilmRepository.captureStagingDirectory(filmID:)`.
 

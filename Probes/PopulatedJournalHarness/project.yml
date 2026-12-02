@@ -21,8 +21,8 @@ packages:
   MediaCatalog:
     path: ../../Packages/MediaCatalog
   # The app's sources import these for v2 hosting; the harness never configures a server, so neither runs here.
-  ImmerseServer:
-    path: ../../Packages/ImmerseServer
+  ImmersiaServer:
+    path: ../../Packages/ImmersiaServer
   Clerk:
     url: https://github.com/clerk/clerk-ios
     exactVersion: 1.7.3
@@ -32,8 +32,8 @@ targets:
     platform: iOS
     sources:
       - Sources
-      - path: ../../App/Immerse/Sources
-        excludes: [ImmerseApp.swift]
+      - path: ../../App/Immersia/Sources
+        excludes: [ImmersiaApp.swift]
     dependencies:
       - package: FilmDomain
       - package: FilmPersistence
@@ -43,12 +43,12 @@ targets:
       - package: NativeAdapters
       - package: EntitlementCore
       - package: MediaCatalog
-      - package: ImmerseServer
+      - package: ImmersiaServer
       - package: Clerk
         product: ClerkKit
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.immerse.PopulatedJournalHarness
+        PRODUCT_BUNDLE_IDENTIFIER: app.immersiacamera.PopulatedJournalHarness
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "Private Workflow Harness"
         # Only so the app can ask, and a test can decline, the actual Camera and Microphone requests; the simulator has no
@@ -69,7 +69,7 @@ targets:
       - package: RenderCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.immerse.PopulatedJournalHarness.Tests
+        PRODUCT_BUNDLE_IDENTIFIER: app.immersiacamera.PopulatedJournalHarness.Tests
         GENERATE_INFOPLIST_FILE: YES
 schemes:
   PopulatedJournalHarness:

@@ -15,10 +15,10 @@ hardware requirements; v1 is not ready for manual sign-off.
 
 ## Candidate Identity For Review
 
-- Source branch: `fm/immerse-v1-implementation`
+- Source branch: `fm/immersia-v1-implementation`
 - Probe source revision under test: `6e5c1742d344e0505b74176f60ac11c19a83e686`
-- Probe bundle identifier: `com.immerse.TrialKeychainProbe`
-- Probe Keychain service: `com.immerse.trial-keychain-probe`
+- Probe bundle identifier: `app.immersiacamera.TrialKeychainProbe`
+- Probe Keychain service: `app.immersiacamera.trial-keychain-probe`
 - Probe scheme: `TrialKeychainProbe`
 - Xcode version recorded before review: `Xcode 26.5`, build `17F42`
 - Captain-reported target device: iPhone 13, iOS 26.6.2
@@ -34,12 +34,12 @@ xcodebuild -project Probes/TrialKeychainProbe/TrialKeychainProbe.xcodeproj -sche
 
 - Generic physical-iOS build result: passed with signing disabled; no install or launch performed.
 - Generic physical-iOS artifact path: `/Users/hcho/Library/Developer/Xcode/DerivedData/TrialKeychainProbe-fbfzhiholludheevzyfcstyvxevx/Build/Products/Debug-iphoneos/TrialKeychainProbe.app`
-- Bundle/build identity for the review packet: bundle identifier `com.immerse.TrialKeychainProbe`, source revision `6e5c1742d344e0505b74176f60ac11c19a83e686`, Xcode `17F42`, iPhoneOS SDK `26.5`, target `arm64-apple-ios26.0`.
+- Bundle/build identity for the review packet: bundle identifier `app.immersiacamera.TrialKeychainProbe`, source revision `6e5c1742d344e0505b74176f60ac11c19a83e686`, Xcode `17F42`, iPhoneOS SDK `26.5`, target `arm64-apple-ios26.0`.
 
 ## Data Touched
 
 - The probe writes only one generic-password Keychain item:
-  - service: `com.immerse.trial-keychain-probe`
+  - service: `app.immersiacamera.trial-keychain-probe`
   - account: `trial-record`
   - accessibility: `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`
   - synchronizable: `false`
@@ -50,7 +50,7 @@ xcodebuild -project Probes/TrialKeychainProbe/TrialKeychainProbe.xcodeproj -sche
 
 The captain approved these steps for this candidate and this phone. Preserve the exact source and signed artifact identity throughout. Stop the affected step and report through Firstmate if an additional device setting or human unlock is required; continue unaffected work.
 
-1. Select the existing approved Apple development team/profile for `com.immerse.TrialKeychainProbe` only. Local signed build passed; see the execution record for artifact hashes.
+1. Select the existing approved Apple development team/profile for `app.immersiacamera.TrialKeychainProbe` only. Local signed build passed; see the execution record for artifact hashes.
 2. Verify the approved iPhone 13 Pro/iOS 26.6.2 target is reachable, then install the signed probe. Reconnection is the current missing prerequisite.
 3. Launch the probe.
 4. Tap `Write fresh this-device-only marker`.

@@ -9,7 +9,7 @@ import { sha256Base64 } from "../../convex/lib/crypto";
 
 export const modules = import.meta.glob("../../convex/**/*.*s");
 
-export const ISSUER = "https://clerk.immerse.test";
+export const ISSUER = "https://clerk.immersia.test";
 
 export function newBackend() {
   return convexTest(schema, modules);

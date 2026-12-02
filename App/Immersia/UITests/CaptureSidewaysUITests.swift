@@ -174,7 +174,7 @@ final class CaptureSidewaysUITests: ScreenTestCase {
         retainScreenshot(name: "Disposable-develop-at-once-off")
 
         app.terminate()
-        let flag = try XCTUnwrap(app.launchArguments.firstIndex(of: "-ImmerseDebugDevelopedPreview"))
+        let flag = try XCTUnwrap(app.launchArguments.firstIndex(of: "-ImmersiaDebugDevelopedPreview"))
         app.launchArguments[flag + 1] = "YES"
         app.launch()
         let row = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", title)).firstMatch
@@ -207,8 +207,8 @@ final class CaptureSidewaysUITests: ScreenTestCase {
     /// so in both the screen is read only after the camera's open ends.
     private func openShootingScreen(_ app: XCUIApplication, id: String, developsAtOnce: Bool = true,
                                    declineMicrophone: Bool = false) throws -> String {
-        app.launchArguments += ["-ImmerseDebugTestingUnlock", "YES",
-                                "-ImmerseDebugDevelopedPreview", developsAtOnce ? "YES" : "NO"]
+        app.launchArguments += ["-ImmersiaDebugTestingUnlock", "YES",
+                                "-ImmersiaDebugDevelopedPreview", developsAtOnce ? "YES" : "NO"]
         app.resetAuthorizationStatus(for: .camera)
         app.resetAuthorizationStatus(for: .microphone)
         var cameraAllowed = false

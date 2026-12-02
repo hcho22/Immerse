@@ -174,7 +174,7 @@ describe("the route for everyone who can join (V2-FR-19, V2-FR-21)", () => {
     const html = await response.clone().text();
     const text = await words(response);
     expect(html).toContain(
-      `<meta name="apple-itunes-app" content="app-id=1234567890, app-clip-bundle-id=com.immerse.FilmJournal.Clip, app-clip-display=card">`,
+      `<meta name="apple-itunes-app" content="app-id=1234567890, app-clip-bundle-id=app.immersiacamera.FilmJournal.Clip, app-clip-display=card">`,
     );
     expect(text).toContain("Ana & Leo");
     expect(text).toContain("Hosted by Maya");
@@ -210,8 +210,8 @@ describe("the route for everyone who can join (V2-FR-19, V2-FR-21)", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toBe("application/json");
     expect(await response.json()).toEqual({
-      applinks: { details: [{ appIDs: ["TEAM123456.com.immerse.FilmJournal"], components: [{ "/": "/j/*" }] }] },
-      appclips: { apps: ["TEAM123456.com.immerse.FilmJournal.Clip"] },
+      applinks: { details: [{ appIDs: ["TEAM123456.app.immersiacamera.FilmJournal"], components: [{ "/": "/j/*" }] }] },
+      appclips: { apps: ["TEAM123456.app.immersiacamera.FilmJournal.Clip"] },
     });
     expect((await joinPageWorker(t, { APPLE_TEAM_ID: "" }).get("/.well-known/apple-app-site-association")).status).toBe(404);
     const noClip = await joinPageWorker(t, { APP_CLIP_BUNDLE_ID: "" }).get("/.well-known/apple-app-site-association");
@@ -298,7 +298,7 @@ describe("the view-only web album (V2-FR-47)", () => {
       // Guest Names are in each picture's details, not on the album.
       expect(text).not.toMatch(/Sam|Jones/);
       if (agent !== AGENTS.iphone26) expect(text).toContain("Shooting needs an iPhone on iOS 26.");
-      expect(text).toContain("support@immerse.test");
+      expect(text).toContain("support@immersia.test");
     }
     const view = await page.get(`/j/${joinCode}/p/${ids[0]}/view`);
     expect(view.headers.get("content-type")).toBe("image/jpeg");

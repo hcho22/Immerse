@@ -47,9 +47,9 @@ class DroppedTouchTests(unittest.TestCase):
     def test_each_dropped_tap_alone_earns_its_rerun(self):
         for name, other, selection in (
             ("app-start-a-film-tap-and-a-timeout", TIMEOUT,
-             "ImmerseUITests/TestingUnlockUITests/testUnlockIndicatorFollowsThePersistedSettingsSwitch"),
+             "ImmersiaUITests/TestingUnlockUITests/testUnlockIndicatorFollowsThePersistedSettingsSwitch"),
             ("app-back-button-tap-and-clipped-text", CLIPPED_TEXT,
-             "ImmerseUITests/ContentSizeTests/testLandscapeSettingsTopTextAtLarge"),
+             "ImmersiaUITests/ContentSizeTests/testLandscapeSettingsTopTextAtLarge"),
         ):
             with self.subTest(name):
                 result = self.check(self.sandbox.fixture_without(fixture(name), other))

@@ -64,14 +64,14 @@ public struct KeychainGuestIdentityStore: GuestIdentityStoring {
     private let service: String
     private let label: String
 
-    public init(service: String = "com.immerse.FilmJournal.guest-identity", label: String = "immerse-app") {
+    public init(service: String = "app.immersiacamera.FilmJournal.guest-identity", label: String = "immersia-app") {
         self.service = service
         self.label = label
     }
 
     /// The mini-app's guest identity.
-    public static let miniApp = KeychainGuestIdentityStore(service: "com.immerse.FilmJournal.Clip.guest-identity",
-                                                           label: "immerse-mini-app")
+    public static let miniApp = KeychainGuestIdentityStore(service: "app.immersiacamera.FilmJournal.Clip.guest-identity",
+                                                           label: "immersia-mini-app")
 
     private var query: [String: Any] {
         [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,

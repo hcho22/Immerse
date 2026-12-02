@@ -5,7 +5,7 @@ import UserNotifications
 
 /// The interface orientations the app lets its window take. Screens turn with the iPhone, as the Info.plist allows,
 /// except the shooting screen and Darkroom, which keep their portrait layouts while the iPhone is held sideways.
-final class ImmerseAppDelegate: NSObject, UIApplicationDelegate {
+final class ImmersiaAppDelegate: NSObject, UIApplicationDelegate {
     @MainActor static var supportedOrientations = UIInterfaceOrientationMask.allButUpsideDown
 
     /// Orbit's navigation bars and other UIKit parts take their look before the first window draws.
@@ -40,7 +40,7 @@ final class ImmerseAppDelegate: NSObject, UIApplicationDelegate {
 
 // The mini-app has no alert: its guests come back through the same link (v2 V2-FR-71).
 #if !APPCLIP
-extension ImmerseAppDelegate: UNUserNotificationCenterDelegate {
+extension ImmersiaAppDelegate: UNUserNotificationCenterDelegate {
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         guard let eventID = response.notification.request.content.userInfo["eventId"] as? String else { return }
         await MainActor.run { GroupFilmAlertRouter.shared.open(eventID: eventID) }
@@ -56,11 +56,11 @@ extension ImmerseAppDelegate: UNUserNotificationCenterDelegate {
 
 @MainActor
 enum InterfaceOrientationLock {
-    static var allowedOrientations: UIInterfaceOrientationMask { ImmerseAppDelegate.supportedOrientations }
+    static var allowedOrientations: UIInterfaceOrientationMask { ImmersiaAppDelegate.supportedOrientations }
 
     /// Limits the app's window to `mask` and turns it to an orientation the mask allows, now.
     static func hold(_ mask: UIInterfaceOrientationMask) {
-        ImmerseAppDelegate.supportedOrientations = mask
+        ImmersiaAppDelegate.supportedOrientations = mask
         apply(mask)
     }
 
@@ -68,13 +68,13 @@ enum InterfaceOrientationLock {
     /// The device's orientation is read by the caller, since it is valid only while the shooting screen asks for its
     /// notifications, which end with it.
     static func release(turningTo mask: UIInterfaceOrientationMask) {
-        ImmerseAppDelegate.supportedOrientations = .allButUpsideDown
+        ImmersiaAppDelegate.supportedOrientations = .allButUpsideDown
         apply(mask)
     }
 
     /// Restores both the orientations the covered screen allowed and its current interface orientation.
     static func restore(allowing allowed: UIInterfaceOrientationMask, turningTo mask: UIInterfaceOrientationMask) {
-        ImmerseAppDelegate.supportedOrientations = allowed
+        ImmersiaAppDelegate.supportedOrientations = allowed
         apply(mask)
     }
 

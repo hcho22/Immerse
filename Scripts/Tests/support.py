@@ -27,7 +27,7 @@ if "xcresulttool" in arguments and "export" in arguments:
     if os.path.exists(os.path.join(fixture, "app-log.txt")):
         with open(os.path.join(fixture, "app-log.txt")) as source:
             text = source.read()
-        with open(os.path.join(folder, "StandardOutputAndStandardError-com.immerse.PopulatedJournalHarness.txt"), "w") as log:
+        with open(os.path.join(folder, "StandardOutputAndStandardError-app.immersiacamera.PopulatedJournalHarness.txt"), "w") as log:
             log.write(text)
         with open(os.path.join(folder, "StandardOutputAndStandardError.txt"), "w") as log:
             log.write("Standard output and standard error from the test runner\n"
@@ -97,7 +97,7 @@ class Sandbox:
 
     def run(self, command, fixture, xcodebuild_exits="0", log_fails=False, export_fails=False, environment=None):
         # Validation runs these tests itself, so its own part and simulators must not reach the copy under test.
-        inherited = {name: value for name, value in os.environ.items() if not name.startswith("IMMERSE_")}
+        inherited = {name: value for name, value in os.environ.items() if not name.startswith("IMMERSIA_")}
         environment = dict(inherited, PATH=self.tools + os.pathsep + os.environ["PATH"], STUB_STATE=self.state,
                            STUB_FIXTURE=fixture, STUB_XCODEBUILD_EXITS=xcodebuild_exits, **(environment or {}))
         if log_fails:

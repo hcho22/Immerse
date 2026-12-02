@@ -27,7 +27,7 @@ import portra400_lut as P  # noqa: E402
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 LOOK = "scan"
-TABLE = "immerse_6x6_color_scan_applelog_33.cube"
+TABLE = "immersia_6x6_color_scan_applelog_33.cube"
 TETRAHEDRAL = colour.algebra.table_interpolation_tetrahedral
 rng = np.random.default_rng(20261012)
 

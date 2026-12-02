@@ -12,16 +12,16 @@
 	<true/>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:$(IMMERSE_JOIN_HOST)</string>
-		<string>appclips:$(IMMERSE_JOIN_HOST)</string>
+		<string>applinks:$(IMMERSIA_JOIN_HOST)</string>
+		<string>appclips:$(IMMERSIA_JOIN_HOST)</string>
 	</array>
 	<key>com.apple.developer.associated-appclip-app-identifiers</key>
 	<array>
-		<string>$(AppIdentifierPrefix)com.immerse.FilmJournal.Clip</string>
+		<string>$(AppIdentifierPrefix)app.immersiacamera.FilmJournal.Clip</string>
 	</array>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>$(IMMERSE_APP_GROUP)</string>
+		<string>$(IMMERSIA_APP_GROUP)</string>
 	</array>
 </dict>
 </plist>

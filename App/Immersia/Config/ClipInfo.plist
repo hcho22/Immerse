@@ -9,13 +9,13 @@
 		<key>NSAppClipRequestLocationConfirmation</key>
 		<false/>
 	</dict>
-	<key>ImmerseConvexURL</key>
-	<string>$(IMMERSE_CONVEX_URL)</string>
-	<key>ImmerseJoinHost</key>
-	<string>$(IMMERSE_JOIN_HOST)</string>
-	<key>ImmerseSupportAddress</key>
-	<string>$(IMMERSE_SUPPORT_ADDRESS)</string>
-	<key>ImmerseAppGroup</key>
-	<string>$(IMMERSE_APP_GROUP)</string>
+	<key>ImmersiaConvexURL</key>
+	<string>$(IMMERSIA_CONVEX_URL)</string>
+	<key>ImmersiaJoinHost</key>
+	<string>$(IMMERSIA_JOIN_HOST)</string>
+	<key>ImmersiaSupportAddress</key>
+	<string>$(IMMERSIA_SUPPORT_ADDRESS)</string>
+	<key>ImmersiaAppGroup</key>
+	<string>$(IMMERSIA_APP_GROUP)</string>
 </dict>
 </plist>

@@ -1,5 +1,5 @@
 {
-  "identifier" : "ImmerseLocalTests",
+  "identifier" : "ImmersiaLocalTests",
   "nonRenewingSubscriptions" : [],
   "products" : [],
   "settings" : {
@@ -27,7 +27,7 @@
           "internalID" : "IMM_TEST_MONTH",
           "introductoryOffer" : null,
           "localizations" : [{ "description" : "Synthetic billing test", "displayName" : "Test Monthly", "locale" : "en_US" }],
-          "productID" : "test.immerse.monthly",
+          "productID" : "test.immersia.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Test Monthly",
           "subscriptionGroupID" : "IMM_TEST_GROUP",
@@ -43,7 +43,7 @@
           "internalID" : "IMM_TEST_YEAR",
           "introductoryOffer" : null,
           "localizations" : [{ "description" : "Synthetic billing test", "displayName" : "Test Yearly", "locale" : "en_US" }],
-          "productID" : "test.immerse.yearly",
+          "productID" : "test.immersia.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Test Yearly",
           "subscriptionGroupID" : "IMM_TEST_GROUP",

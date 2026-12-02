@@ -1,5 +1,5 @@
 {
-  "identifier" : "ImmerseLocalRollTests",
+  "identifier" : "ImmersiaLocalRollTests",
   "nonRenewingSubscriptions" : [],
   "products" : [
     {
@@ -7,7 +7,7 @@
       "familyShareable" : false,
       "internalID" : "IMM_TEST_ROLLS_SMALL",
       "localizations" : [{ "description" : "Synthetic test pack, not a proposed pack", "displayName" : "Test Rolls Small", "locale" : "en_US" }],
-      "productID" : "test.immerse.rolls.small",
+      "productID" : "test.immersia.rolls.small",
       "referenceName" : "Test Rolls Small",
       "type" : "Consumable"
     },
@@ -16,7 +16,7 @@
       "familyShareable" : false,
       "internalID" : "IMM_TEST_ROLLS_LARGE",
       "localizations" : [{ "description" : "Synthetic test pack, not a proposed pack", "displayName" : "Test Rolls Large", "locale" : "en_US" }],
-      "productID" : "test.immerse.rolls.large",
+      "productID" : "test.immersia.rolls.large",
       "referenceName" : "Test Rolls Large",
       "type" : "Consumable"
     }

@@ -5,7 +5,7 @@ import NativeAdapters
 import SwiftUI
 import UIKit
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 /// The shooting screen keeps the portrait layout whichever way the iPhone is held (the captain, 2026-10-16: "Like iPhone
 /// Camera"), and only its words and icons turn. The simulator has no camera and a hosted test cannot turn the iPhone, so
@@ -39,7 +39,7 @@ final class CaptureSidewaysTests: XCTestCase {
         XCTAssertEqual(InterfaceOrientationLock.mask(held: .landscapeRight), .landscapeLeft)
         XCTAssertEqual(InterfaceOrientationLock.mask(held: .portraitUpsideDown), .allButUpsideDown,
                        "The app has no upside-down portrait, so that hold leaves the window as it is")
-        XCTAssertEqual(ImmerseAppDelegate.supportedOrientations, .allButUpsideDown,
+        XCTAssertEqual(ImmersiaAppDelegate.supportedOrientations, .allButUpsideDown,
                        "Every screen turns unless the shooting screen holds the window")
     }
 
@@ -106,20 +106,20 @@ final class CaptureSidewaysTests: XCTestCase {
         window.makeKeyAndVisible()
         defer { window.isHidden = true; window.rootViewController = nil }
         try await Task.sleep(for: .milliseconds(300))
-        XCTAssertEqual(ImmerseAppDelegate.supportedOrientations, .portrait, "The shooting screen holds the window")
+        XCTAssertEqual(ImmersiaAppDelegate.supportedOrientations, .portrait, "The shooting screen holds the window")
         XCTAssertTrue(capture.shootingSessionActive)
         showing.print = true
         try await Task.sleep(for: .milliseconds(800))
-        XCTAssertEqual(ImmerseAppDelegate.supportedOrientations, .portrait, "A print over the camera keeps the hold")
+        XCTAssertEqual(ImmersiaAppDelegate.supportedOrientations, .portrait, "A print over the camera keeps the hold")
         XCTAssertTrue(capture.shootingSessionActive, "The print's cover does not end the session")
         showing.print = false
         try await Task.sleep(for: .milliseconds(800))
-        XCTAssertEqual(ImmerseAppDelegate.supportedOrientations, .portrait, "So does the print closing")
+        XCTAssertEqual(ImmersiaAppDelegate.supportedOrientations, .portrait, "So does the print closing")
         XCTAssertTrue(capture.shootingSessionActive)
         window.isHidden = true
         window.rootViewController = nil
         try await Task.sleep(for: .milliseconds(500))
-        XCTAssertEqual(ImmerseAppDelegate.supportedOrientations, .allButUpsideDown, "The hold ends with the screen")
+        XCTAssertEqual(ImmersiaAppDelegate.supportedOrientations, .allButUpsideDown, "The hold ends with the screen")
         XCTAssertFalse(capture.shootingSessionActive)
     }
 

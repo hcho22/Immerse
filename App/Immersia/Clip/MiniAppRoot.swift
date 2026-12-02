@@ -1,4 +1,4 @@
-import ImmerseServer
+import ImmersiaServer
 import SwiftUI
 
 /// What the mini-app shows (v2 PRD V2-FR-19, V2-FR-21, V2-FR-71): the Join Confirmation of the link that opened it,
@@ -100,7 +100,7 @@ private struct MiniAppHandedOver: View {
                 Button("Open Immersia") { openURL(link) }
                     .primaryAction()
                     .frame(maxWidth: 260)
-                    .accessibilityIdentifier("mini-app-open-immerse")
+                    .accessibilityIdentifier("mini-app-open-immersia")
             }
         }
         .padding(.bottom, 40)

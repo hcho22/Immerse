@@ -92,7 +92,7 @@ describe("the join page and the web album in Cloudflare's runtime, on Convex's l
     expect(iphone.status).toBe(200);
     expect(iphone.headers.get("cache-control")).toBe("no-store");
     const html = await iphone.clone().text();
-    expect(html).toContain(`<meta name="apple-itunes-app" content="app-id=1234567890, app-clip-bundle-id=com.immerse.FilmJournal.Clip, app-clip-display=card">`);
+    expect(html).toContain(`<meta name="apple-itunes-app" content="app-id=1234567890, app-clip-bundle-id=app.immersiacamera.FilmJournal.Clip, app-clip-display=card">`);
     const text = await words(iphone);
     expect(text).toContain("Ana & Leo");
     expect(text).toContain("Hosted by Maya");
@@ -111,8 +111,8 @@ describe("the join page and the web album in Cloudflare's runtime, on Convex's l
     expect(association.status).toBe(200);
     expect(association.headers.get("content-type")).toBe("application/json");
     expect(await association.json()).toEqual({
-      applinks: { details: [{ appIDs: ["TEAM123456.com.immerse.FilmJournal"], components: [{ "/": "/j/*" }] }] },
-      appclips: { apps: ["TEAM123456.com.immerse.FilmJournal.Clip"] },
+      applinks: { details: [{ appIDs: ["TEAM123456.app.immersiacamera.FilmJournal"], components: [{ "/": "/j/*" }] }] },
+      appclips: { apps: ["TEAM123456.app.immersiacamera.FilmJournal.Clip"] },
     });
     const missing = await get("/j/NoSuchEventCodeAtAll00", AGENTS.android);
     expect(missing.status).toBe(404);
@@ -197,7 +197,7 @@ describe("the join page and the web album in Cloudflare's runtime, on Convex's l
   }, 120_000);
 
   test("a mini-app guest's place and waiting pictures go on from the full app, and the server holds each picture once", async () => {
-    // The hand-off on the phone's own Swift client and upload queue (Packages/ImmerseServer, HandOffServerTests),
+    // The hand-off on the phone's own Swift client and upload queue (Packages/ImmersiaServer, HandOffServerTests),
     // against this backend: an event of its own, with the one Roll the Host's free Rolls still hold.
     const created = await maya().mutation("hosting:create", {
       requestId: randomBytes(16).toString("base64url"), title: "Hand-off", camera: "disposable", rolls: 1,
@@ -210,9 +210,9 @@ describe("the join page and the web album in Cloudflare's runtime, on Convex's l
       output = (
         await promisify(execFile)(
           "swift",
-          ["test", "--package-path", resolve(import.meta.dirname, "../../Packages/ImmerseServer"), "--filter", "HandOffServerTests"],
+          ["test", "--package-path", resolve(import.meta.dirname, "../../Packages/ImmersiaServer"), "--filter", "HandOffServerTests"],
           {
-            env: { ...process.env, IMMERSE_LOCAL_CONVEX_URL: backend.url, IMMERSE_LOCAL_HANDOFF_CODE: handOff.joinCode },
+            env: { ...process.env, IMMERSIA_LOCAL_CONVEX_URL: backend.url, IMMERSIA_LOCAL_HANDOFF_CODE: handOff.joinCode },
             encoding: "utf8",
             maxBuffer: 16 * 1024 * 1024,
           },

@@ -11,7 +11,7 @@ import SwiftUI
 /// `Scripts/verify-release-excludes-testing-unlock.sh` checks the Release binary.
 @MainActor @Observable
 final class TestingUnlock {
-    static let defaultsKey = "ImmerseDebugTestingUnlock"
+    static let defaultsKey = "ImmersiaDebugTestingUnlock"
     static let label = "Testing unlock - Debug build"
 
     private let defaults: UserDefaults?
@@ -24,7 +24,7 @@ final class TestingUnlock {
     /// switch is in memory only and starts off, as directly constructed Journals in tests expect.
     init(defaults: UserDefaults?) {
         self.defaults = defaults
-        // `bool(forKey:)` also reads a `-ImmerseDebugTestingUnlock NO` launch argument, as UI tests pass.
+        // `bool(forKey:)` also reads a `-ImmersiaDebugTestingUnlock NO` launch argument, as UI tests pass.
         enabled = defaults.map { $0.object(forKey: Self.defaultsKey) == nil || $0.bool(forKey: Self.defaultsKey) } ?? false
     }
 

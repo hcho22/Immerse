@@ -1,5 +1,5 @@
 import FilmDomain
-import ImmerseServer
+import ImmersiaServer
 import SwiftUI
 
 /// The Host's Load Film for a Group Film (v2 PRD V2-FR-10 to V2-FR-14): its title, one of the three photo Cameras with

@@ -1,4 +1,4 @@
-# Immerse's server (v2)
+# Immersia's server (v2)
 
 This folder is the backend of v2's Group Films, as the [v2 PRD](../2026-09-29-film-camera-experience-v1/2026-11-22-film-camera-experience-v2-prd.md) section 9 proposes it: Convex for the data and the server logic, Cloudflare R2 for the pictures, Clerk for the Hosts' sign-in, and Apple's push notification service for the one alert.
 It holds what Stage 1, "The backend and sign-in", Stage 2, "Events in the full app, with free Rolls only", the server side of Stage 3, "The no-install mini-app and the join page", and the server side of Stage 4, "Buying Rolls and the subscriber benefit", build (PRD section 12).
@@ -38,10 +38,10 @@ Stage 1 is not proved until the checks in section V of [the manual validation pl
 | `worker/` | The join page and the view-only web album as a Cloudflare Worker (Stage 3): the page for each case, the route into the mini-app or the full app, Apple's association file from configuration, the album, one picture and its details, and the album as a ZIP in parts. It holds no storage credential; `wrangler.example.jsonc` is its configuration with placeholders. |
 | `convex/proofs.ts` | Internal fixtures for the proofs and tests (a proof event, a guest, a removal, ending and revealing now), callable only with the deployment's key. |
 | `tests/` | The functions' tests on `convex-test`, an in-memory Convex, with MinIO standing in for R2 and local doubles for Clerk's Backend API, Apple's push service, and the App Store's signatures and server API (`tests/support/apple-double.ts`). |
-| `local-backend/` | The same functions end to end on Convex's own open-source backend, through the HTTP API the app uses, including the app's Swift client (`Packages/ImmerseServer`); Stage 3's run also serves the Worker locally in Cloudflare's own runtime (workerd, through Miniflare), and Stage 4's checks Apple's signatures in the backend's own Node runtime. |
+| `local-backend/` | The same functions end to end on Convex's own open-source backend, through the HTTP API the app uses, including the app's Swift client (`Packages/ImmersiaServer`); Stage 3's run also serves the Worker locally in Cloudflare's own runtime (workerd, through Miniflare), and Stage 4's checks Apple's signatures in the backend's own Node runtime. |
 
-The iPhone's side is `Packages/ImmerseServer` (Convex's HTTP API behind `ServerFunctions`, Accounts, push tokens, the uploader, the age rule and `RollServer`) and the app's hosting screens in `App/Immerse/Sources` (`HostingSession.swift`, `ClerkHostSignIn.swift`, `GroupFilmGate.swift`, `AccountSettings.swift`, and Stage 4's `RollShop.swift` and `RollsView.swift`, which the mini-app leaves out).
-A build without a server configuration (`App/Immerse/Config/Server.xcconfig`) shows none of it and never starts Clerk.
+The iPhone's side is `Packages/ImmersiaServer` (Convex's HTTP API behind `ServerFunctions`, Accounts, push tokens, the uploader, the age rule and `RollServer`) and the app's hosting screens in `App/Immersia/Sources` (`HostingSession.swift`, `ClerkHostSignIn.swift`, `GroupFilmGate.swift`, `AccountSettings.swift`, and Stage 4's `RollShop.swift` and `RollsView.swift`, which the mini-app leaves out).
+A build without a server configuration (`App/Immersia/Config/Server.xcconfig`) shows none of it and never starts Clerk.
 
 ## Running the tests
 
@@ -55,7 +55,7 @@ npm run --prefix Backend test:local-backend
 ```
 
 `npm test` runs the function tests in about five seconds.
-`test:local-backend` downloads Convex's local backend at a pinned release into `~/.cache/immerse` once, checks it against its SHA-256, pushes the functions to it with Convex's CLI and runs Stage 1's path end to end, including `swift test --filter LocalBackendTests` in `Packages/ImmerseServer`; it takes about a minute and a half.
+`test:local-backend` downloads Convex's local backend at a pinned release into `~/.cache/immersia` once, checks it against its SHA-256, pushes the functions to it with Convex's CLI and runs Stage 1's path end to end, including `swift test --filter LocalBackendTests` in `Packages/ImmersiaServer`; it takes about a minute and a half.
 `sh Scripts/validate-local.sh` runs all four in its packages part, and CI installs MinIO for that part.
 
 Convex's CLI no longer makes an anonymous local deployment without a login (convex 1.51), so the end-to-end run starts the open-source backend binary itself as a self-hosted deployment, with a fresh instance secret and its telemetry off.

@@ -1,8 +1,8 @@
 import SwiftUI
 
 @main
-struct ImmerseApp: App {
-    @UIApplicationDelegateAdaptor(ImmerseAppDelegate.self) private var appDelegate
+struct ImmersiaApp: App {
+    @UIApplicationDelegateAdaptor(ImmersiaAppDelegate.self) private var appDelegate
     @State private var launcher = JournalLauncher()
     /// Signing in to host, only where the app has a server (v2 Stage 1); nil in every build without one.
     @State private var hosting: HostingSession?

@@ -85,7 +85,7 @@ import XCTest
 
     private func launch(freeSpace: String, size: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["--hide-inspection-bar", "-ImmerseDebugFreeSpace", freeSpace]
+        app.launchArguments = ["--hide-inspection-bar", "-ImmersiaDebugFreeSpace", freeSpace]
         if let size { app.launchArguments += ["-UIPreferredContentSizeCategoryName", size] }
         app.launch()
         XCTAssertTrue(app.buttons["start-film"].waitForExistence(timeout: 60))

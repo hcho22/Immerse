@@ -1,12 +1,12 @@
 // Checks the server configuration values a build carries under the app's own rule.
 //
-// Scripts/setup-v2-services.sh compiles this file together with Packages/ImmerseServer's ServerConfiguration.swift, so
+// Scripts/setup-v2-services.sh compiles this file together with Packages/ImmersiaServer's ServerConfiguration.swift, so
 // every check below is the app's own code (`ServerConfiguration` and `MiniAppConfiguration`), not a copy of it:
 //
 //   xcrun swiftc -swift-version 6 -parse-as-library -o check \
-//     Packages/ImmerseServer/Sources/ImmerseServer/ServerConfiguration.swift Scripts/CheckServerConfiguration.swift
+//     Packages/ImmersiaServer/Sources/ImmersiaServer/ServerConfiguration.swift Scripts/CheckServerConfiguration.swift
 //   ./check --convex-url https://<name>.convex.cloud --clerk-key pk_test_... --join-host join.example.com \
-//     --support-address support@example.com --app-group group.com.example.immerse
+//     --support-address support@example.com --app-group group.com.example.immersia
 //
 // Each option is optional; only the values given are checked, and with all five the whole configuration is checked as
 // the app and the App Clip read it from their Info.plist. It prints one line per value, naming the value but never
@@ -39,20 +39,20 @@ struct CheckServerConfiguration {
             refused = refused || !accepted
         }
         if info[ServerConfiguration.convexURLKey] != nil {
-            report("IMMERSE_CONVEX_URL", ServerConfiguration.serverURL(in: info) != nil, "an https address")
+            report("IMMERSIA_CONVEX_URL", ServerConfiguration.serverURL(in: info) != nil, "an https address")
         }
         if info[ServerConfiguration.clerkPublishableKeyKey] != nil {
-            report("IMMERSE_CLERK_PUBLISHABLE_KEY", ServerConfiguration.clerkPublishableKey(in: info) != nil,
+            report("IMMERSIA_CLERK_PUBLISHABLE_KEY", ServerConfiguration.clerkPublishableKey(in: info) != nil,
                    "a pk_test_ or pk_live_ key that Clerk's iOS SDK can decode")
         }
         if info[ServerConfiguration.joinHostKey] != nil {
-            report("IMMERSE_JOIN_HOST", ServerConfiguration.joinHost(in: info) != nil, "a bare host name")
+            report("IMMERSIA_JOIN_HOST", ServerConfiguration.joinHost(in: info) != nil, "a bare host name")
         }
         if info[ServerConfiguration.supportAddressKey] != nil {
-            report("IMMERSE_SUPPORT_ADDRESS", ServerConfiguration.supportAddress(in: info) != nil, "an email address")
+            report("IMMERSIA_SUPPORT_ADDRESS", ServerConfiguration.supportAddress(in: info) != nil, "an email address")
         }
         if info[ServerConfiguration.appGroupKey] != nil {
-            report("IMMERSE_APP_GROUP", ServerConfiguration.appGroup(in: info) != nil, "group. followed by an identifier")
+            report("IMMERSIA_APP_GROUP", ServerConfiguration.appGroup(in: info) != nil, "group. followed by an identifier")
         }
         if info.count == options.count {
             report("the app's server configuration", ServerConfiguration(infoDictionary: info) != nil,

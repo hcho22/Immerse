@@ -1,8 +1,8 @@
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import Synchronization
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 /// The hosting session's rules (V2-FR-01 to V2-FR-08), with a stand-in server and sign-in: losing the network never
 /// signs anyone out, a deleted Account signs the iPhone out, and nothing about it survives sign-out but the Films.
@@ -50,7 +50,7 @@ final class HostingSessionTests: XCTestCase {
     func testAnAccountDeletedElsewhereSignsThisIPhoneOut() async {
         let server = ScriptedServer()
         let signIn = StubSignIn(session: true)
-        defaults.set("Maya", forKey: "ImmerseHostDisplayName")
+        defaults.set("Maya", forKey: "ImmersiaHostDisplayName")
         let session = HostingSession(signIn: signIn, functions: server, defaults: defaults)
         server.reply("accounts:me", ["state": "accountDeleted"])
         await session.refresh()
@@ -61,7 +61,7 @@ final class HostingSessionTests: XCTestCase {
     func testDeleteAccountSignsOutOnlyOnceTheServerHasDeletedIt() async {
         let server = ScriptedServer()
         let signIn = StubSignIn(session: true)
-        defaults.set("Maya", forKey: "ImmerseHostDisplayName")
+        defaults.set("Maya", forKey: "ImmersiaHostDisplayName")
         let session = HostingSession(signIn: signIn, functions: server, defaults: defaults)
         server.fail("deletion:deleteAccount", with: .unreachable)
         await session.deleteAccount()
@@ -72,7 +72,7 @@ final class HostingSessionTests: XCTestCase {
         XCTAssertEqual(session.phase, .signedOut)
         XCTAssertTrue(session.accountDeletedNotice)
         XCTAssertEqual(signIn.signOuts, 1)
-        XCTAssertNil(defaults.string(forKey: "ImmerseHostDisplayName"))
+        XCTAssertNil(defaults.string(forKey: "ImmersiaHostDisplayName"))
     }
 
     func testSignOutDropsThisInstallationsPushToken() async {
@@ -90,17 +90,17 @@ final class HostingSessionTests: XCTestCase {
         let server = ScriptedServer()
         let signIn = StubSignIn(session: false)
         signIn.sessionIsKnown = false
-        defaults.set("Maya", forKey: "ImmerseHostDisplayName")
+        defaults.set("Maya", forKey: "ImmersiaHostDisplayName")
         let session = HostingSession(signIn: signIn, functions: server, defaults: defaults)
         XCTAssertEqual(session.phase, .signedIn(displayName: "Maya"))
         await session.refresh()
         XCTAssertEqual(session.phase, .signedIn(displayName: "Maya"), "Nothing is cleared before Clerk answers")
-        XCTAssertEqual(defaults.string(forKey: "ImmerseHostDisplayName"), "Maya")
+        XCTAssertEqual(defaults.string(forKey: "ImmersiaHostDisplayName"), "Maya")
         // Once Clerk answers that there is no session, the iPhone is signed out.
         signIn.sessionIsKnown = true
         await session.refresh()
         XCTAssertEqual(session.phase, .signedOut)
-        XCTAssertNil(defaults.string(forKey: "ImmerseHostDisplayName"))
+        XCTAssertNil(defaults.string(forKey: "ImmersiaHostDisplayName"))
     }
 
     func testAMethodThatEndsWithNoSessionSaysSo() async {

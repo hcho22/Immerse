@@ -1,5 +1,5 @@
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import XCTest
 
 /// The iPhone's own client buying Rolls on Convex's local backend, with Apple's side stood in for: the catalog, the
@@ -9,11 +9,11 @@ import XCTest
 final class LocalBackendRollTests: XCTestCase {
     func testThePhonesClientBuysRollsAndLinksTheSubscription() async throws {
         let environment = ProcessInfo.processInfo.environment
-        guard let url = environment["IMMERSE_LOCAL_CONVEX_URL"].flatMap(URL.init(string:)),
-              let session = environment["IMMERSE_LOCAL_SESSION_TOKEN"],
-              let expectedToken = environment["IMMERSE_LOCAL_APP_ACCOUNT_TOKEN"],
-              let purchase = environment["IMMERSE_LOCAL_SIGNED_PURCHASE"],
-              let subscription = environment["IMMERSE_LOCAL_SIGNED_SUBSCRIPTION"]
+        guard let url = environment["IMMERSIA_LOCAL_CONVEX_URL"].flatMap(URL.init(string:)),
+              let session = environment["IMMERSIA_LOCAL_SESSION_TOKEN"],
+              let expectedToken = environment["IMMERSIA_LOCAL_APP_ACCOUNT_TOKEN"],
+              let purchase = environment["IMMERSIA_LOCAL_SIGNED_PURCHASE"],
+              let subscription = environment["IMMERSIA_LOCAL_SIGNED_SUBSCRIPTION"]
         else { throw XCTSkip("Run by Backend/local-backend/stage4.test.ts, which starts the local stand-ins") }
         let functions = ConvexHTTPClient(deploymentURL: url) { session }
         let rolls = RollServer(functions: functions)

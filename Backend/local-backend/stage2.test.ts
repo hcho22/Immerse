@@ -7,7 +7,7 @@
 //
 // It also measures what the event used in the units section 10 prices (open check OC-2): the Convex function calls
 // the clients made, and R2 Class A and Class B operations and bytes through a counting proxy in front of the R2
-// stand-in. IMMERSE_COST_REPORT names a file to write the counts to. The stand-ins are not the real services;
+// stand-in. IMMERSIA_COST_REPORT names a file to write the counts to. The stand-ins are not the real services;
 // Evidence/NativeApp says what only Convex's and Cloudflare's own meters can confirm.
 import { createHash, randomBytes } from "node:crypto";
 import { writeFileSync } from "node:fs";
@@ -210,7 +210,7 @@ describe("a whole event on Convex's local backend with its real scheduler", () =
       pictureBytes: PICTURE_BYTES,
       viewBytes: VIEW_BYTES,
     };
-    if (process.env.IMMERSE_COST_REPORT) writeFileSync(process.env.IMMERSE_COST_REPORT, `${JSON.stringify(report, null, 2)}\n`);
+    if (process.env.IMMERSIA_COST_REPORT) writeFileSync(process.env.IMMERSIA_COST_REPORT, `${JSON.stringify(report, null, 2)}\n`);
     expect(await maya().mutation("hosting:deleteEvent", { eventId })).toMatchObject({ ok: true });
     let status = 0;
     for (let attempt = 0; attempt < 300 && status !== 404; attempt += 1) {

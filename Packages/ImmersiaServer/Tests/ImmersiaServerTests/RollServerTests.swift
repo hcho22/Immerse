@@ -1,5 +1,5 @@
 import Foundation
-@testable import ImmerseServer
+@testable import ImmersiaServer
 import XCTest
 
 /// The app's side of buying Rolls (v2 PRD V2-FR-60 to V2-FR-65): what the server's answers mean to the app, and which

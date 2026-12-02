@@ -1,12 +1,12 @@
 #if DEBUG
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import Synchronization
 
 /// Debug builds only: a stand-in for StoreKit and the server's Roll functions, for screen tests of the Rolls sheet with
-/// no App Store and no Convex deployment. `-ImmerseDebugRollStore` takes `onSale` (two synthetic packs whose purchases
+/// no App Store and no Convex deployment. `-ImmersiaDebugRollStore` takes `onSale` (two synthetic packs whose purchases
 /// complete), `pending` (each purchase waits for Ask to Buy and is approved two seconds later), `fail` (each purchase
-/// fails) or `notOnSale` (nothing on sale). It needs `-ImmerseDebugHosting` and `-ImmerseDebugGroupFilm`, whose
+/// fails) or `notOnSale` (nothing on sale). It needs `-ImmersiaDebugHosting` and `-ImmersiaDebugGroupFilm`, whose
 /// stand-in holds the balance. The server's own tests hold the rules (Backend/tests/purchases.test.ts), and the real
 /// StoreKit path is held by `RollShopStoreKitTests`. `Scripts/verify-release-excludes-testing-unlock.sh` holds it out of
 /// Release.
@@ -24,7 +24,7 @@ final class DebugRollStore: RollStore {
     private let stream: AsyncStream<RollTransaction>
 
     static func make(hosting: HostingSession, arguments: [String]) -> DebugRollStore? {
-        guard let index = arguments.firstIndex(of: "-ImmerseDebugRollStore"), index + 1 < arguments.count,
+        guard let index = arguments.firstIndex(of: "-ImmersiaDebugRollStore"), index + 1 < arguments.count,
               let server = hosting.functions as? DebugHostingServer else { return nil }
         let scenario = arguments[index + 1]
         server.rolls = DebugRollBackend(onSale: scenario != "notOnSale", events: { server.events })

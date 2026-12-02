@@ -11,7 +11,7 @@ import XCTest
 /// sheet may save to Photos on an iPhone (open check OC-6). Those are section J of Evidence/NativeApp/manual-validation.md.
 @MainActor
 final class MiniAppUITests: ScreenTestCase {
-    private static let link = "https://join.immerse.test/j/OpenEventCodeForTests0"
+    private static let link = "https://join.immersia.test/j/OpenEventCodeForTests0"
     /// Every audit but the Dynamic Type one, which no audit runs (Evidence/NativeApp/qa13-audit-exceptions-052.md).
     private let auditTypes = XCUIAccessibilityAuditType.all.subtracting(.dynamicType)
 
@@ -20,8 +20,8 @@ final class MiniAppUITests: ScreenTestCase {
     private func launchMiniApp(_ scenario: String = "open", link: String? = MiniAppUITests.link) -> XCUIApplication {
         let app = XCUIApplication()
         // The note before the first save shows in every run, whatever an earlier run left on the simulator.
-        app.launchArguments += ["-ImmerseDebugHosting", "signedOut", "-ImmerseDebugGroupFilm", scenario,
-                                "-KeyboardAutocorrection", "NO", "-ImmerseSavedCopiesNoteShown", "NO"]
+        app.launchArguments += ["-ImmersiaDebugHosting", "signedOut", "-ImmersiaDebugGroupFilm", scenario,
+                                "-KeyboardAutocorrection", "NO", "-ImmersiaSavedCopiesNoteShown", "NO"]
         if let link, let url = URL(string: link) { app.open(url) } else { app.launch() }
         return app
     }
@@ -87,13 +87,13 @@ final class MiniAppUITests: ScreenTestCase {
             app.terminate()
         }
         // A code that opens no event, as a deleted event's or an ended album's.
-        let gone = launchMiniApp(link: "https://join.immerse.test/j/NoSuchEventCodeAtAll00")
+        let gone = launchMiniApp(link: "https://join.immersia.test/j/NoSuchEventCodeAtAll00")
         XCTAssertTrue(text(gone, containing: "This event is no longer available.").exists(within: 15))
         XCTAssertFalse(gone.buttons["join-take-roll"].exists)
     }
 
     func testOpenedWithNoLinkOrAnotherSitesLinkItSaysHowToJoin() {
-        for link in [nil, "https://elsewhere.example.com/j/OpenEventCodeForTests0", "https://join.immerse.test/"] {
+        for link in [nil, "https://elsewhere.example.com/j/OpenEventCodeForTests0", "https://join.immersia.test/"] {
             let app = launchMiniApp(link: link)
             XCTAssertTrue(app.staticTexts["mini-app-empty"].exists(within: 15), link ?? "no link")
             XCTAssertFalse(app.staticTexts["join-title"].exists)

@@ -484,7 +484,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ExportPrivacyHarness036.ReceiptFIFOTests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ExportPrivacyHarness036.ReceiptFIFOTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExportPrivacyHarness.app/ExportPrivacyHarness";
@@ -501,7 +501,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ExportPrivacyHarness036.UITests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ExportPrivacyHarness036.UITests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = ExportPrivacyHarness;
@@ -518,7 +518,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ExportPrivacyHarness036.DevelopmentTests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ExportPrivacyHarness036.DevelopmentTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExportPrivacyHarness.app/ExportPrivacyHarness";
@@ -535,7 +535,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ExportPrivacyHarness036.ReceiptFIFOTests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ExportPrivacyHarness036.ReceiptFIFOTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExportPrivacyHarness.app/ExportPrivacyHarness";
@@ -552,7 +552,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ExportPrivacyHarness036.Tests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ExportPrivacyHarness036.Tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExportPrivacyHarness.app/ExportPrivacyHarness";
@@ -625,7 +625,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ExportPrivacyHarness036.ReceiptScopeTests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ExportPrivacyHarness036.ReceiptScopeTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExportPrivacyHarness.app/ExportPrivacyHarness";
@@ -642,7 +642,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ExportPrivacyHarness036.ReceiptScopeTests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ExportPrivacyHarness036.ReceiptScopeTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExportPrivacyHarness.app/ExportPrivacyHarness";
@@ -659,7 +659,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ExportPrivacyHarness036.Tests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ExportPrivacyHarness036.Tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExportPrivacyHarness.app/ExportPrivacyHarness";
@@ -679,7 +679,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ExportPrivacyHarness036;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ExportPrivacyHarness036;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -695,7 +695,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ExportPrivacyHarness036.UITests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ExportPrivacyHarness036.UITests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = ExportPrivacyHarness;
@@ -715,7 +715,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ExportPrivacyHarness036;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ExportPrivacyHarness036;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -794,7 +794,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.validation.ExportPrivacyHarness036.DevelopmentTests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.validation.ExportPrivacyHarness036.DevelopmentTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExportPrivacyHarness.app/ExportPrivacyHarness";

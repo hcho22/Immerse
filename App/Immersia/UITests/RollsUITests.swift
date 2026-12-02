@@ -10,8 +10,8 @@ import XCTest
 final class RollsUITests: ScreenTestCase {
     private func app(store scenario: String) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-ImmerseDebugHosting", "signedIn", "-ImmerseDebugGroupFilm", "open",
-                                "-ImmerseDebugRollStore", scenario]
+        app.launchArguments += ["-ImmersiaDebugHosting", "signedIn", "-ImmersiaDebugGroupFilm", "open",
+                                "-ImmersiaDebugRollStore", scenario]
         return app
     }
 

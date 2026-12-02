@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "FF0469481DB495A7FC25D880"
-               BuildableName = "Immerse.app"
-               BlueprintName = "Immerse"
-               ReferencedContainer = "container:Immerse.xcodeproj">
+               BlueprintIdentifier = "6934FAC1BDB920671F529A65"
+               BuildableName = "Immersia.app"
+               BlueprintName = "Immersia"
+               ReferencedContainer = "container:Immersia.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -29,10 +29,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "8B5F01732F84EBF27E1B53AD"
-               BuildableName = "ImmerseTests.xctest"
-               BlueprintName = "ImmerseTests"
-               ReferencedContainer = "container:Immerse.xcodeproj">
+               BlueprintIdentifier = "810F22C6E82AE41BC00F8578"
+               BuildableName = "ImmersiaTests.xctest"
+               BlueprintName = "ImmersiaTests"
+               ReferencedContainer = "container:Immersia.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -43,10 +43,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1069C31E8F44C6294DCA89D8"
-               BuildableName = "ImmerseUITests.xctest"
-               BlueprintName = "ImmerseUITests"
-               ReferencedContainer = "container:Immerse.xcodeproj">
+               BlueprintIdentifier = "E6E53A213956436C1DA60DD9"
+               BuildableName = "ImmersiaUITests.xctest"
+               BlueprintName = "ImmersiaUITests"
+               ReferencedContainer = "container:Immersia.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -60,10 +60,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "FF0469481DB495A7FC25D880"
-            BuildableName = "Immerse.app"
-            BlueprintName = "Immerse"
-            ReferencedContainer = "container:Immerse.xcodeproj">
+            BlueprintIdentifier = "6934FAC1BDB920671F529A65"
+            BuildableName = "Immersia.app"
+            BlueprintName = "Immersia"
+            ReferencedContainer = "container:Immersia.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -72,10 +72,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "8B5F01732F84EBF27E1B53AD"
-               BuildableName = "ImmerseTests.xctest"
-               BlueprintName = "ImmerseTests"
-               ReferencedContainer = "container:Immerse.xcodeproj">
+               BlueprintIdentifier = "810F22C6E82AE41BC00F8578"
+               BuildableName = "ImmersiaTests.xctest"
+               BlueprintName = "ImmersiaTests"
+               ReferencedContainer = "container:Immersia.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -83,10 +83,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1069C31E8F44C6294DCA89D8"
-               BuildableName = "ImmerseUITests.xctest"
-               BlueprintName = "ImmerseUITests"
-               ReferencedContainer = "container:Immerse.xcodeproj">
+               BlueprintIdentifier = "E6E53A213956436C1DA60DD9"
+               BuildableName = "ImmersiaUITests.xctest"
+               BlueprintName = "ImmersiaUITests"
+               ReferencedContainer = "container:Immersia.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -107,10 +107,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "FF0469481DB495A7FC25D880"
-            BuildableName = "Immerse.app"
-            BlueprintName = "Immerse"
-            ReferencedContainer = "container:Immerse.xcodeproj">
+            BlueprintIdentifier = "6934FAC1BDB920671F529A65"
+            BuildableName = "Immersia.app"
+            BlueprintName = "Immersia"
+            ReferencedContainer = "container:Immersia.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -124,10 +124,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "FF0469481DB495A7FC25D880"
-            BuildableName = "Immerse.app"
-            BlueprintName = "Immerse"
-            ReferencedContainer = "container:Immerse.xcodeproj">
+            BlueprintIdentifier = "6934FAC1BDB920671F529A65"
+            BuildableName = "Immersia.app"
+            BlueprintName = "Immersia"
+            ReferencedContainer = "container:Immersia.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

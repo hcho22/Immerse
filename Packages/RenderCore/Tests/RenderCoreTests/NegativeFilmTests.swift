@@ -200,12 +200,12 @@ final class NegativeFilmTests: XCTestCase {
     // MARK: - The 6×6's table
 
     /// The 6×6 is read from the generator's own table, the file the captain sent
-    /// (`immerse_6x6_color_scan_applelog_33.cube`). The table the app makes from his constants is that file, tone for
+    /// (`immersia_6x6_color_scan_applelog_33.cube`). The table the app makes from his constants is that file, tone for
     /// tone, at all 35,937 of its tones, to the file's six places.
     func testTheTableTheAppMakesIsTheCaptainsTable() throws {
         guard case let .appleLog(side) = Self.mediumFormat.film.table else { return XCTFail("The 6×6 is read from a table") }
         XCTAssertEqual(side, 33)
-        let file = try Fixtures.table("MediumFormatColor/immerse_6x6_color_scan_applelog_33.cube")
+        let file = try Fixtures.table("MediumFormatColor/immersia_6x6_color_scan_applelog_33.cube")
         XCTAssertEqual(file.side, 33)
         let made = Self.mediumFormat.film.appleLogTable(side: side)
         XCTAssertEqual(made.count, 35_937)
@@ -222,7 +222,7 @@ final class NegativeFilmTests: XCTestCase {
     /// The app reads a table between its tones tetrahedrally, as the captain's spec and his own preview do: on 3,000
     /// tones between the table's own, the app's reading of his file is his reader's, to 0.000002.
     func testTheTableIsReadTetrahedrally() throws {
-        let file = try Fixtures.table("MediumFormatColor/immerse_6x6_color_scan_applelog_33.cube")
+        let file = try Fixtures.table("MediumFormatColor/immersia_6x6_color_scan_applelog_33.cube")
         let colors = Self.mediumFormat.colors
         let tones = try XCTUnwrap(colors.tableTones), expected = try XCTUnwrap(colors.tableRead)
         XCTAssertEqual(tones.count, 3000)
@@ -364,7 +364,7 @@ final class NegativeFilmTests: XCTestCase {
     /// alone; Development works in Core Image's 16-bit numbers, which the tests of the whole pipeline measure.
     func testTheReaderReadsTheCaptainsTableAsSwiftDoes() throws {
         try requireTetrahedralReader()
-        let file = try Fixtures.table("MediumFormatColor/immerse_6x6_color_scan_applelog_33.cube")
+        let file = try Fixtures.table("MediumFormatColor/immersia_6x6_color_scan_applelog_33.cube")
         let tones = try XCTUnwrap(Self.mediumFormat.colors.tableTones), expected = try XCTUnwrap(Self.mediumFormat.colors.tableRead)
         var pixels: [Float] = []
         for tone in tones { pixels += [Float(tone[0]), Float(tone[1]), Float(tone[2]), 1] }

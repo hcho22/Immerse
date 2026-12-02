@@ -1,5 +1,5 @@
 import Foundation
-@testable import ImmerseServer
+@testable import ImmersiaServer
 import Synchronization
 import XCTest
 
@@ -156,15 +156,15 @@ final class JoinLinkTests: XCTestCase {
     }
 
     func testTheJoinHostAndSupportAddressAreOptionalConfiguration() {
-        let base: [String: Any] = ["ImmerseConvexURL": "https://a.convex.cloud", "ImmerseClerkPublishableKey": ServerConfigurationTests.key]
+        let base: [String: Any] = ["ImmersiaConvexURL": "https://a.convex.cloud", "ImmersiaClerkPublishableKey": ServerConfigurationTests.key]
         XCTAssertNil(ServerConfiguration(infoDictionary: base)?.joinHost)
         var full = base
-        full["ImmerseJoinHost"] = "Join.Example"
-        full["ImmerseSupportAddress"] = "support@example.org"
+        full["ImmersiaJoinHost"] = "Join.Example"
+        full["ImmersiaSupportAddress"] = "support@example.org"
         XCTAssertEqual(ServerConfiguration(infoDictionary: full)?.joinHost, "join.example")
         XCTAssertEqual(ServerConfiguration(infoDictionary: full)?.supportAddress, "support@example.org")
-        full["ImmerseJoinHost"] = "$(IMMERSE_JOIN_HOST)"
-        full["ImmerseSupportAddress"] = "$(IMMERSE_SUPPORT_ADDRESS)"
+        full["ImmersiaJoinHost"] = "$(IMMERSIA_JOIN_HOST)"
+        full["ImmersiaSupportAddress"] = "$(IMMERSIA_SUPPORT_ADDRESS)"
         XCTAssertNil(ServerConfiguration(infoDictionary: full)?.joinHost)
         XCTAssertNil(ServerConfiguration(infoDictionary: full)?.supportAddress)
     }

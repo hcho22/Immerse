@@ -2,7 +2,7 @@ import FilmDomain
 import FilmPersistence
 import FilmRuntime
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import Network
 import Observation
 import SwiftUI

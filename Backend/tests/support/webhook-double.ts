@@ -11,7 +11,7 @@ export async function startSupportRelay() {
     let raw = "";
     request.on("data", (chunk) => (raw += chunk));
     request.on("end", () => {
-      received.push({ body: JSON.parse(raw), raw, signature: request.headers["x-immerse-signature"] as string | undefined });
+      received.push({ body: JSON.parse(raw), raw, signature: request.headers["x-immersia-signature"] as string | undefined });
       response.writeHead(status);
       response.end();
     });

@@ -1,7 +1,7 @@
 # Native Film Journal Candidate
 
-Open `Immerse.xcodeproj` in Xcode 26.5. It is generated from `project.yml` with
-`xcodegen generate --spec App/Immerse/project.yml` from the repository root.
+Open `Immersia.xcodeproj` in Xcode 26.5. It is generated from `project.yml` with
+`xcodegen generate --spec App/Immersia/project.yml` from the repository root.
 Production dependencies are local Swift packages and, for v2's Host sign-in, Clerk's
 iOS SDK (`ClerkKit` 1.7.3, from Swift Package Manager). No browser prototype code,
 sample-library fixtures, review controls or imports are included, and a build without
@@ -19,7 +19,7 @@ From the repository root:
 
 ```sh
 sh Scripts/validate-local.sh
-IMMERSE_SIMULATOR_UDID=<task-owned-ios26.5-uuid> IMMERSE_STOREKIT_SIMULATOR_UDID=<task-owned-ios26.2-uuid> sh Scripts/validate-local.sh
+IMMERSIA_SIMULATOR_UDID=<task-owned-ios26.5-uuid> IMMERSIA_STOREKIT_SIMULATOR_UDID=<task-owned-ios26.2-uuid> sh Scripts/validate-local.sh
 ```
 
 The first command runs all package tests, compares the documents ZIP, and builds
@@ -51,34 +51,34 @@ argument or `XCUIDevice.shared.appearance`; neither changed the observed pixels.
 
 ## Server Configuration (v2)
 
-v2 Stage 1 adds Hosts' sign-in through Clerk, Immerse's server on Convex and the picture upload path (`Backend/README.md`), and Stage 2 adds Group Films: hosting, joining by link or QR code, shooting the event's Camera offline, Development on the phone, the upload queue and the album (`Sources/GroupFilms.swift` and the `Group*` views; `Evidence/NativeApp/v2-stage2-events-085.md`).
+v2 Stage 1 adds Hosts' sign-in through Clerk, Immersia's server on Convex and the picture upload path (`Backend/README.md`), and Stage 2 adds Group Films: hosting, joining by link or QR code, shooting the event's Camera offline, Development on the phone, the upload queue and the album (`Sources/GroupFilms.swift` and the `Group*` views; `Evidence/NativeApp/v2-stage2-events-085.md`).
 All of it is off unless the Mac that builds has `Config/Server.local.xcconfig`, which git ignores; `Config/Server.xcconfig` includes it and leaves every value empty otherwise.
 `bash Scripts/setup-v2-services.sh` sets up the real services with the captain and writes it (`Backend/SETUP.md`, "The guided script"); by hand, copy `Config/Server.local.xcconfig.example` and fill it in from `Backend/SETUP.md`: the Convex deployment's address, Clerk's publishable key, the join host of a Group Film's link, the support address, and the v2 entitlements (Sign in with Apple, push, Declared Age Range and Associated Domains).
 With it, Start a Film offers **Host a Group Film**, the Journal lists the Group Films this iPhone takes part in, a Group Film's link opens the app at its Join Confirmation, Settings shows the Account with **Sign Out** and **Delete Account** once signed in, and a Debug build's Settings shows **Server checks** for Stage 1's iPhone proofs (`Evidence/NativeApp/manual-validation.md`, section V).
 Without it, the app is the v1 app: no Group Film, no Clerk, no request to any server.
-A missing or malformed value counts as no file, including a publishable key Clerk cannot decode, such as the example's `pk_test_REPLACE_ME` (`ServerConfiguration` in `Packages/ImmerseServer`).
-Screen tests open the hosting screens with a stand-in server and sign-in, a Debug build launched with `-ImmerseDebugHosting signedOut` or `signedIn` (`Sources/DebugHosting.swift`), and Group Films with a stand-in for the event functions, `-ImmerseDebugGroupFilm open` or `revealed`, opening a link with `-ImmerseDebugJoinLink <url>` (`Sources/DebugGroupFilms.swift`); the Release check holds them and Server checks out of Release.
+A missing or malformed value counts as no file, including a publishable key Clerk cannot decode, such as the example's `pk_test_REPLACE_ME` (`ServerConfiguration` in `Packages/ImmersiaServer`).
+Screen tests open the hosting screens with a stand-in server and sign-in, a Debug build launched with `-ImmersiaDebugHosting signedOut` or `signedIn` (`Sources/DebugHosting.swift`), and Group Films with a stand-in for the event functions, `-ImmersiaDebugGroupFilm open` or `revealed`, opening a link with `-ImmersiaDebugJoinLink <url>` (`Sources/DebugGroupFilms.swift`); the Release check holds them and Server checks out of Release.
 An event Roll is a Film in the Group Films' own store, apart from personal Films, whose Trial store refuses every use, so a Roll never touches the Trial.
-The store is under `Application Support/GroupFilms`, or in the App Group's container where the build names an App Group (`IMMERSE_APP_GROUP`), which is the folder the mini-app shares.
+The store is under `Application Support/GroupFilms`, or in the App Group's container where the build names an App Group (`IMMERSIA_APP_GROUP`), which is the folder the mini-app shares.
 
 ## The Mini-app (v2 Stage 3)
 
-Stage 3 adds the mini-app, an App Clip (`ImmerseClip` in `project.yml`; `Evidence/NativeApp/v2-stage3-miniapp-086.md`).
+Stage 3 adds the mini-app, an App Clip (`ImmersiaClip` in `project.yml`; `Evidence/NativeApp/v2-stage3-miniapp-086.md`).
 It builds the full app's own Group Film sources with the `APPCLIP` compilation condition and its own three files under `Clip/`; it links no sign-in SDK and leaves out the Journal, the catalog, Settings, the subscription and hosting.
-A guest's Group Films are kept in the App Group folder both apps open (`GroupFilmsFolder` in `Packages/ImmerseServer`), and the mini-app's guest identity in its own Keychain item that the full app reads, so installing the full app finds the same place, Roll, pictures and upload queue.
+A guest's Group Films are kept in the App Group folder both apps open (`GroupFilmsFolder` in `Packages/ImmersiaServer`), and the mini-app's guest identity in its own Keychain item that the full app reads, so installing the full app finds the same place, Roll, pictures and upload queue.
 Three schemes build it:
 
-- `Immerse` is the app alone, as before; every existing test and every v1 build uses it, and it never builds, signs or carries the App Clip.
-- `ImmerseClip` is the App Clip by itself, with its screen tests (`ClipUITests`), which open it by an event's link against the Debug stand-in server; run from Xcode, set its `_XCAppClipURL` to a link.
-- `ImmerseWithClip` is the app with the App Clip inside it, which is what is archived once Stage 3 is proved; it needs the App Clip's App ID, the App Group and the two entitlements files of `Backend/SETUP.md`, step 1a.
+- `Immersia` is the app alone, as before; every existing test and every v1 build uses it, and it never builds, signs or carries the App Clip.
+- `ImmersiaClip` is the App Clip by itself, with its screen tests (`ClipUITests`), which open it by an event's link against the Debug stand-in server; run from Xcode, set its `_XCAppClipURL` to a link.
+- `ImmersiaWithClip` is the app with the App Clip inside it, which is what is archived once Stage 3 is proved; it needs the App Clip's App ID, the App Group and the two entitlements files of `Backend/SETUP.md`, step 1a.
 
-`sh Scripts/verify-app-clip-size.sh` archives `ImmerseWithClip` unsigned, thins it as the App Store does and fails when the App Clip is over its budget under Apple's 15 MB cap; validation's `mini-app` part runs it and the App Clip's screen tests.
+`sh Scripts/verify-app-clip-size.sh` archives `ImmersiaWithClip` unsigned, thins it as the App Store does and fails when the App Clip is over its budget under Apple's 15 MB cap; validation's `mini-app` part runs it and the App Clip's screen tests.
 The Host's switch for the view-only web album is on the event's page after the reveal; the join page and the web album themselves are `Backend/worker`.
 
 ## Product Configuration
 
 Live product IDs and prices are intentionally unconfigured. Supply the Info.plist
-keys `ImmerseMonthlyProductID` and `ImmerseYearlyProductID` only after approved
+keys `ImmersiaMonthlyProductID` and `ImmersiaYearlyProductID` only after approved
 Apple setup and DEC-02 decisions. The adapter validates a monthly and yearly
 auto-renewable subscription in one group. UI displays only StoreKit's localized
 prices, verifies transactions, handles pending/cancelled/error states, observes
@@ -92,7 +92,7 @@ It appears only when the scheme's Run action uses Debug.
 `Scripts/verify-release-excludes-testing-unlock.sh`, run by the local validation script, fails if Release contains it.
 
 Debug builds alone also preview each saved capture (`Sources/DevelopedPreviews.swift` and FilmRuntime's `PreviewDevelopment`, both under `#if DEBUG`), at the captain's request of 2026-10-21.
-While **Develop at once - Debug build** is on in Settings (on by default; `-ImmerseDebugDevelopedPreview NO` turns it off for one launch), every photo of the 6×6 and the Disposable and every clip of the 16mm and the Super 8 shows developed on the shooting screen, marked **Debug preview**, as soon as it is saved.
+While **Develop at once - Debug build** is on in Settings (on by default; `-ImmersiaDebugDevelopedPreview NO` turns it off for one launch), every photo of the 6×6 and the Disposable and every clip of the 16mm and the Super 8 shows developed on the shooting screen, marked **Debug preview**, as soon as it is saved.
 Those four Cameras' shooting screens show **Develop at once** with a hammer beside **Done** for as long as the switch is on, so its state shows without opening Settings.
 It renders through Development's own code with the treatment Development will assign, so a preview is the developed master or Developed Clip; a movie clip keeps its captured sound, while the Developed Movie can replace it with a Soundtrack.
 Every capture develops, one at a time in the order it was saved, and each preview takes the card from the one before as it is ready.
@@ -100,7 +100,7 @@ The roll stays sealed and develops as before, the Instant is unchanged, and prev
 The same Release check fails if Release contains any of it.
 
 The app warns before captures and Development while the iPhone has less than 2 GB free (`Sources/LowStorage.swift`), and stops nothing.
-A Debug build launched with `-ImmerseDebugFreeSpace <bytes>` reads that many bytes free instead of the iPhone's own, and any other value, such as `unreadable`, is a reading that fails; screen tests and screenshots use it, and the same script fails if Release contains it.
+A Debug build launched with `-ImmersiaDebugFreeSpace <bytes>` reads that many bytes free instead of the iPhone's own, and any other value, such as `unreadable`, is a reading that fails; screen tests and screenshots use it, and the same script fails if Release contains it.
 `Sources/PrivacyInfo.xcprivacy` declares the free-space reading, as Apple requires.
 
 The test target alone bundles `Tests/Fixtures/LocalSubscriptions.storekit`.
@@ -157,6 +157,6 @@ two-phone restore remain unaccepted; a software correction is not hardware proof
 For private synthetic populated UI testing, use the separate target and commands
 in `Probes/PopulatedJournalHarness/README.md`. It compiles the production views but
 is not shipped, does not test capture/Trial, and adds no production fixture hook.
-Set `IMMERSE_WORKFLOW_SIMULATOR_UDID=<task-owned-uuid>` to include those tests in
+Set `IMMERSIA_WORKFLOW_SIMULATOR_UDID=<task-owned-uuid>` to include those tests in
 the validation script. CI prepares all three simulator test selections; no CI
 pass is claimed until the pipeline observes it.

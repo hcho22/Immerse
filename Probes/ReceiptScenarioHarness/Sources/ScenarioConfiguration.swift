@@ -26,7 +26,7 @@ struct ScenarioConfiguration: Codable, Equatable, Sendable {
 
     var camera: CameraPackage { CameraCatalog.all.first { $0.id == cameraID }! }
     var name: String { "\(runID.uuidString)-\(cameraID.rawValue)-\(backend.rawValue)-\(fault.rawValue)-\(pauseAt)" }
-    var service: String { "com.immerse.validation.receipt035.\(name)" }
+    var service: String { "app.immersiacamera.validation.receipt035.\(name)" }
     var directory: URL {
         URL.documentsDirectory.appendingPathComponent("ReceiptScenarios", isDirectory: true).appendingPathComponent(name)
     }

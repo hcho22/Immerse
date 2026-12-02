@@ -1,12 +1,12 @@
 import FilmDomain
 import FilmPersistence
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import NativeAdapters
 import Synchronization
 import UIKit
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 /// Group Films on the phone (v2 PRD V2-FR-31 to V2-FR-36, V2-FR-50, V2-FR-53, V2-FR-07), against the Debug stand-in for
 /// the server's event functions behind a switch that takes the network away: a guest who joined shoots offline and every

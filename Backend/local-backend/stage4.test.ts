@@ -1,6 +1,6 @@
 // Stage 4's server end to end on Convex's own local backend: the functions pushed with Convex's CLI as a real deployment
 // is, run in the backend's own runtimes (Apple's signatures are checked in its Node runtime), and called through the
-// HTTP API the app uses, including by the app's own Swift client (`Packages/ImmerseServer`). Apple is the stand-in of
+// HTTP API the app uses, including by the app's own Swift client (`Packages/ImmersiaServer`). Apple is the stand-in of
 // tests/support/apple-double.ts: a certificate chain made for the run, which the deployment is told to trust, and the
 // App Store Server API's answers on 127.0.0.1. Nothing reaches Apple; section B of the manual validation plan is what
 // Apple's sandbox shows.
@@ -114,15 +114,15 @@ describe("buying Rolls on Convex's local backend", () => {
     const subscription = await apple.subscribe({ transactionId: "2000000300000301", productId: MONTHLY });
     const { stdout } = await promisify(execFile)(
       "swift",
-      ["test", "--package-path", resolve(import.meta.dirname, "../../Packages/ImmerseServer"), "--filter", "LocalBackendRollTests"],
+      ["test", "--package-path", resolve(import.meta.dirname, "../../Packages/ImmersiaServer"), "--filter", "LocalBackendRollTests"],
       {
         env: {
           ...process.env,
-          IMMERSE_LOCAL_CONVEX_URL: backend.url,
-          IMMERSE_LOCAL_SESSION_TOKEN: clerk.sessionToken("user_swift", 30 * 60),
-          IMMERSE_LOCAL_APP_ACCOUNT_TOKEN: token,
-          IMMERSE_LOCAL_SIGNED_PURCHASE: purchase,
-          IMMERSE_LOCAL_SIGNED_SUBSCRIPTION: subscription,
+          IMMERSIA_LOCAL_CONVEX_URL: backend.url,
+          IMMERSIA_LOCAL_SESSION_TOKEN: clerk.sessionToken("user_swift", 30 * 60),
+          IMMERSIA_LOCAL_APP_ACCOUNT_TOKEN: token,
+          IMMERSIA_LOCAL_SIGNED_PURCHASE: purchase,
+          IMMERSIA_LOCAL_SIGNED_SUBSCRIPTION: subscription,
         },
         encoding: "utf8",
         maxBuffer: 16 * 1024 * 1024,

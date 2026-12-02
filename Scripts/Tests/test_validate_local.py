@@ -7,9 +7,9 @@ from unittest import mock
 
 from support import Sandbox, fixture
 
-SIMULATORS = {"IMMERSE_WORKFLOW_SIMULATOR_UDID": "HARNESS-SIM", "IMMERSE_SIMULATOR_UDID": "APP-SIM",
-              "IMMERSE_STOREKIT_SIMULATOR_UDID": "BILLING-SIM"}
-APP = "-quiet -project App/Immerse/Immerse.xcodeproj -scheme Immerse"
+SIMULATORS = {"IMMERSIA_WORKFLOW_SIMULATOR_UDID": "HARNESS-SIM", "IMMERSIA_SIMULATOR_UDID": "APP-SIM",
+              "IMMERSIA_STOREKIT_SIMULATOR_UDID": "BILLING-SIM"}
+APP = "-quiet -project App/Immersia/Immersia.xcodeproj -scheme Immersia"
 ALLOWANCE = "-test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 CODE_SIGNING_ALLOWED=NO"
 SCREEN = APP + " -derivedDataPath DerivedData/ValidationSimulator -destination platform=iOS Simulator,id=APP-SIM"
 
@@ -17,6 +17,7 @@ MAC = [
     "python3 -B -m unittest discover -s Scripts/Tests",
     "verify-validation-parts.sh",
     "verify-requirement-map.sh",
+    "verify-product-name.sh",
     "swift test --package-path Packages/FilmDomain",
     "swift test --package-path Packages/MediaCatalog",
     "swift test --package-path Packages/RenderFixtures",
@@ -25,7 +26,7 @@ MAC = [
     "swift test --package-path Packages/NativeAdapters",
     "swift test --package-path Packages/EntitlementCore",
     "swift test --package-path Packages/FilmRuntime",
-    "swift test --package-path Packages/ImmerseServer",
+    "swift test --package-path Packages/ImmersiaServer",
     "swift test --package-path Probes/TrialCommitStudy",
     "swift test --package-path Probes/DevelopmentProcessExit",
     "swift build --package-path Probes/AssetReviewGenerator",
@@ -61,14 +62,14 @@ def light(selection):
             + ALLOWANCE + " test"]
 
 
-EVERY_SCREEN_SUITE = "-only-testing:ImmerseUITests"
-TEXT_SIZES = "-only-testing:ImmerseUITests/ContentSizeTests"
-OTHER_SUITES = "-only-testing:ImmerseUITests -skip-testing:ImmerseUITests/ContentSizeTests"
+EVERY_SCREEN_SUITE = "-only-testing:ImmersiaUITests"
+TEXT_SIZES = "-only-testing:ImmersiaUITests/ContentSizeTests"
+OTHER_SUITES = "-only-testing:ImmersiaUITests -skip-testing:ImmersiaUITests/ContentSizeTests"
 DARK = [
     "xcodebuild " + SCREEN + " -resultBundlePath DerivedData/ValidationDark-<time>.xcresult"
-    " -only-testing:ImmerseUITests/JournalFlowTests -only-testing:ImmerseUITests/MovieCapacityUITests"
-    " -only-testing:ImmerseUITests/FilmStockUITests -only-testing:ImmerseUITests/LowStorageUITests"
-    " -only-testing:ImmerseUITests/HostingUITests "
+    " -only-testing:ImmersiaUITests/JournalFlowTests -only-testing:ImmersiaUITests/MovieCapacityUITests"
+    " -only-testing:ImmersiaUITests/FilmStockUITests -only-testing:ImmersiaUITests/LowStorageUITests"
+    " -only-testing:ImmersiaUITests/HostingUITests "
     + ALLOWANCE + " test-without-building",
 ]
 # The billing simulator boots before the Mac tests, so its first-boot work is over when its tests run last.
@@ -76,15 +77,15 @@ BOOT_BILLING = ["quiet-simulator.sh BILLING-SIM"]
 BILLING = [
     "xcodebuild " + APP + " -destination platform=iOS Simulator,id=BILLING-SIM"
     " -derivedDataPath DerivedData/ValidationSimulator -resultBundlePath DerivedData/StoreKit-<time>.xcresult"
-    " -only-testing:ImmerseTests -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120"
+    " -only-testing:ImmersiaTests -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120"
     " CODE_SIGNING_ALLOWED=NO test",
 ]
 # The mini-app: the App Clip's size check, which needs no simulator, then its own screen tests.
 CLIP_SIZE = ["verify-app-clip-size.sh"]
 CLIP_SCREEN = [
-    "xcodebuild -quiet -project App/Immerse/Immerse.xcodeproj -scheme ImmerseClip"
+    "xcodebuild -quiet -project App/Immersia/Immersia.xcodeproj -scheme ImmersiaClip"
     " -derivedDataPath DerivedData/MiniAppSimulator -destination platform=iOS Simulator,id=APP-SIM"
-    " -resultBundlePath DerivedData/MiniApp-<time>.xcresult -only-testing:ImmerseClipUITests " + ALLOWANCE + " test",
+    " -resultBundlePath DerivedData/MiniApp-<time>.xcresult -only-testing:ImmersiaClipUITests " + ALLOWANCE + " test",
 ]
 VERSIONS = ["xcodebuild -version", "swift --version"]
 WHOLE = (VERSIONS + BOOT_BILLING + MAC + HARNESS + PIN_APP + RENDER + light(EVERY_SCREEN_SUITE) + DARK + CLIP_SIZE
@@ -101,7 +102,7 @@ PARTS = {
 class ValidateLocalTests(unittest.TestCase):
     def validate(self, part=None, simulators=SIMULATORS, xcodebuild_exits="0", failures="harness-film-card-tap"):
         sandbox = Sandbox(self)
-        sandbox.record_instead("verify-validation-parts.sh", "verify-requirement-map.sh", "verify-document-package.sh",
+        sandbox.record_instead("verify-validation-parts.sh", "verify-requirement-map.sh", "verify-product-name.sh", "verify-document-package.sh",
                                "verify-release-excludes-testing-unlock.sh", "verify-app-clip-size.sh",
                                "quiet-simulator.sh")
         # The scripts' own tests are only recorded; the rerun check still runs for real.
@@ -111,7 +112,7 @@ class ValidateLocalTests(unittest.TestCase):
         os.makedirs(sandbox.path("Packages", "RenderCore"))
         environment = dict(simulators)
         if part:
-            environment["IMMERSE_VALIDATE_PART"] = part
+            environment["IMMERSIA_VALIDATE_PART"] = part
         result = sandbox.run(["sh", "Scripts/validate-local.sh"], fixture(failures),
                              xcodebuild_exits=xcodebuild_exits, environment=environment)
         commands = [re.sub(r"\d{8}T\d{6}Z", "<time>", command).rstrip() for command in sandbox.calls("commands")]
@@ -124,7 +125,7 @@ class ValidateLocalTests(unittest.TestCase):
 
     def test_run_whole_on_one_simulator_it_pins_that_simulator_before_the_harness_and_before_the_app(self):
         # As the single job did, and as a run on a Mac with one simulator does.
-        shared = dict(SIMULATORS, IMMERSE_WORKFLOW_SIMULATOR_UDID="APP-SIM")
+        shared = dict(SIMULATORS, IMMERSIA_WORKFLOW_SIMULATOR_UDID="APP-SIM")
         result, commands = self.validate(simulators=shared)
         self.assertEqual(result.returncode, 0, result.stderr)
         harness = [command.replace("HARNESS-SIM", "APP-SIM") for command in HARNESS]
@@ -154,17 +155,17 @@ class ValidateLocalTests(unittest.TestCase):
 
     def test_the_part_and_simulators_of_the_job_running_these_tests_do_not_reach_them(self):
         # The packages part runs these tests with its own part and simulators in the environment.
-        job = {"IMMERSE_VALIDATE_PART": "packages", "IMMERSE_SIMULATOR_UDID": "JOB-SIM",
-               "IMMERSE_STOREKIT_SIMULATOR_UDID": "JOB-BILLING-SIM"}
+        job = {"IMMERSIA_VALIDATE_PART": "packages", "IMMERSIA_SIMULATOR_UDID": "JOB-SIM",
+               "IMMERSIA_STOREKIT_SIMULATOR_UDID": "JOB-BILLING-SIM"}
         with mock.patch.dict(os.environ, job):
             result, commands = self.validate(simulators={})
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(commands, VERSIONS + MAC + CLIP_SIZE)
 
     def test_a_named_part_refuses_to_run_without_its_simulator(self):
-        for part, missing in (("packages", "IMMERSE_STOREKIT_SIMULATOR_UDID"), ("harness", "IMMERSE_WORKFLOW_SIMULATOR_UDID"),
-                              ("ui-text", "IMMERSE_SIMULATOR_UDID"), ("ui-flows", "IMMERSE_SIMULATOR_UDID"),
-                              ("mini-app", "IMMERSE_SIMULATOR_UDID")):
+        for part, missing in (("packages", "IMMERSIA_STOREKIT_SIMULATOR_UDID"), ("harness", "IMMERSIA_WORKFLOW_SIMULATOR_UDID"),
+                              ("ui-text", "IMMERSIA_SIMULATOR_UDID"), ("ui-flows", "IMMERSIA_SIMULATOR_UDID"),
+                              ("mini-app", "IMMERSIA_SIMULATOR_UDID")):
             with self.subTest(part):
                 simulators = {name: udid for name, udid in SIMULATORS.items() if name != missing}
                 result, commands = self.validate(part, simulators=simulators)
@@ -175,7 +176,7 @@ class ValidateLocalTests(unittest.TestCase):
     def test_an_unknown_part_is_refused(self):
         result, commands = self.validate("ui")
         self.assertEqual(result.returncode, 2)
-        self.assertIn('unknown IMMERSE_VALIDATE_PART "ui"', result.stderr)
+        self.assertIn('unknown IMMERSIA_VALIDATE_PART "ui"', result.stderr)
         self.assertEqual(commands, [])
 
     def test_a_failure_no_record_excuses_stops_validation_there(self):

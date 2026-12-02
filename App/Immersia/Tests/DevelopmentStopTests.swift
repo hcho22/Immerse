@@ -7,7 +7,7 @@ import NativeAdapters
 import RenderCore
 import Synchronization
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 /// What the captain met on 2026-10-28 (Evidence/NativeApp/development-stop-079.md): a 16mm Film on the color Film Stock,
 /// one Recorded Clip with Live Audio, stopped early, whose Development stopped with "Could not finish" and advice to check

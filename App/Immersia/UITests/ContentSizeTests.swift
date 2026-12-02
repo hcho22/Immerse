@@ -407,7 +407,7 @@ final class ContentSizeTests: ScreenTestCase {
     /// The Disposable Load screen with the free-space reading set just under 2 GB, in tests of their own so the other
     /// Load screen tests measure the screen as it is with room.
     private func checkLowStorageWarning(_ category: String) {
-        let app = launch(category, arguments: ["-ImmerseDebugFreeSpace", "1999999999"])
+        let app = launch(category, arguments: ["-ImmersiaDebugFreeSpace", "1999999999"])
         openCameraCatalog(app)
         chooseCamera("disposable1990s", app)
         XCTAssertTrue(app.navigationBars["Disposable"].waitForExistence(timeout: 5), "Disposable \(category)")

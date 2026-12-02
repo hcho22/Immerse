@@ -1,4 +1,4 @@
-import ImmerseServer
+import ImmersiaServer
 import SwiftUI
 
 /// The Account in Settings (V2-FR-05): who is signed in, Sign Out, and Delete Account, reached from Settings in one tap

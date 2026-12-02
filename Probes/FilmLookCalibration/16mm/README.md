@@ -1,4 +1,4 @@
-# Immerse film looks - calibration tools (internal; supersedes the 6x6-only zip)
+# Immersia film looks - calibration tools (internal; supersedes the 6x6-only zip)
 
 Needs: pip install --break-system-packages spectral_film_lut colour-science scikit-image scipy pillow
 Put the generators (vision3_250d_lut.py, portra400_lut.py) and effects_16mm_reference.py next to these files.

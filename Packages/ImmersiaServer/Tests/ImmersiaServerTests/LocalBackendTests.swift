@@ -1,5 +1,5 @@
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import XCTest
 
 /// The iPhone's own client against Convex's local backend and the R2 stand-in: Convex's HTTP API with a Clerk-style
@@ -15,8 +15,8 @@ final class LocalBackendTests: XCTestCase {
 
     private func stand() throws -> Stand {
         let environment = ProcessInfo.processInfo.environment
-        guard let url = environment["IMMERSE_LOCAL_CONVEX_URL"].flatMap(URL.init(string:)),
-              let token = environment["IMMERSE_LOCAL_SESSION_TOKEN"], let event = environment["IMMERSE_LOCAL_EVENT_ID"]
+        guard let url = environment["IMMERSIA_LOCAL_CONVEX_URL"].flatMap(URL.init(string:)),
+              let token = environment["IMMERSIA_LOCAL_SESSION_TOKEN"], let event = environment["IMMERSIA_LOCAL_EVENT_ID"]
         else { throw XCTSkip("Run by Backend/local-backend/stage1.test.ts, which starts the local stand-ins") }
         return Stand(convexURL: url, sessionToken: token, eventID: event)
     }

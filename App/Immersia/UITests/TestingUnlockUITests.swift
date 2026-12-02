@@ -5,7 +5,7 @@ extension XCUIApplication {
     /// the same Trial and subscription gate as a Release build. The persisted switch is unchanged.
     static func shippingGate() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-ImmerseDebugTestingUnlock", "NO"]
+        app.launchArguments += ["-ImmersiaDebugTestingUnlock", "NO"]
         return app
     }
 }

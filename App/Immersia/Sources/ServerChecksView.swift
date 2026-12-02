@@ -1,7 +1,7 @@
 #if DEBUG
 import CryptoKit
 import Security
-import ImmerseServer
+import ImmersiaServer
 import SwiftUI
 import UserNotifications
 

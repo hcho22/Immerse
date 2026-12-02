@@ -63,7 +63,7 @@
 				D317E710AB5D3D2F81882064 /* Assets.xcassets */,
 			);
 			name = Sources;
-			path = ../../App/Immerse/Sources;
+			path = ../../App/Immersia/Sources;
 			sourceTree = "<group>";
 		};
 		FAEDC1FD21B14D82305310B9 /* Products */ = {
@@ -200,7 +200,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.SetupAccessibilityProbe;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.SetupAccessibilityProbe;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -272,7 +272,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.SetupAccessibilityProbe.Tests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.SetupAccessibilityProbe.Tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = SetupAccessibilityProbe;
@@ -352,7 +352,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.SetupAccessibilityProbe.Tests;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.SetupAccessibilityProbe.Tests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = SetupAccessibilityProbe;
@@ -372,7 +372,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.SetupAccessibilityProbe;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.SetupAccessibilityProbe;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};

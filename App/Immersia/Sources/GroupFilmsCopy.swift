@@ -1,5 +1,5 @@
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 
 /// The words Group Films say (v2 PRD V2-FR-18 and section 7), in one place: why a link cannot be joined, what a refusal
 /// means, and the warnings before what cannot be undone. No case shows an empty page, a spinner that never ends, or an

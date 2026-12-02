@@ -1,4 +1,4 @@
-import ImmerseServer
+import ImmersiaServer
 import SwiftUI
 
 /// Immersia's mini-app (v2 PRD V2-FR-19): the App Clip a Group Film's link or QR code opens on an iPhone with nothing
@@ -8,8 +8,8 @@ import SwiftUI
 /// `CaptureView`), built into a second target, so everything it does the full app does too (App Store guideline
 /// 2.5.16). It has no sign-in, no hosting, no purchases, no alert and no Photos access in it.
 @main
-struct ImmerseClipApp: App {
-    @UIApplicationDelegateAdaptor(ImmerseAppDelegate.self) private var appDelegate
+struct ImmersiaClipApp: App {
+    @UIApplicationDelegateAdaptor(ImmersiaAppDelegate.self) private var appDelegate
     @State private var miniApp = MiniApp.make()
     @Environment(\.scenePhase) private var scenePhase
 

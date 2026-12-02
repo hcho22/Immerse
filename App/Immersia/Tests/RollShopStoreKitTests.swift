@@ -1,9 +1,9 @@
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 import StoreKit
 import StoreKitTest
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 /// Buying Rolls through real StoreKit (v2 PRD V2-FR-60, V2-FR-65, section 9.7), in Apple's local StoreKit test session
 /// with the synthetic packs of `Fixtures/LocalRolls.storekit`, against a stand-in for the server's Roll functions: a
@@ -14,8 +14,8 @@ import XCTest
 /// (`Evidence/NativeApp/v2-stage4-rolls-087.md`), and Apple's `REFUND` notification to the server is the PRD's path.
 @MainActor
 final class RollShopStoreKitTests: XCTestCase {
-    private let small = "test.immerse.rolls.small"
-    private let large = "test.immerse.rolls.large"
+    private let small = "test.immersia.rolls.small"
+    private let large = "test.immersia.rolls.large"
 
     private func session() async throws -> SKTestSession {
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "LocalRolls", withExtension: "storekit"))
@@ -25,7 +25,7 @@ final class RollShopStoreKitTests: XCTestCase {
         session.clearTransactions()
         let products = try await Product.products(for: [small, large])
         guard Set(products.map(\.id)) == Set([small, large]), products.allSatisfy({ $0.displayName.hasPrefix("Test ") }) else {
-            throw NSError(domain: "ImmerseStoreKitTestIsolation", code: 1,
+            throw NSError(domain: "ImmersiaStoreKitTestIsolation", code: 1,
                           userInfo: [NSLocalizedDescriptionKey: "Local StoreKit fixture is not active. No purchase API may run."])
         }
         return session
@@ -33,10 +33,10 @@ final class RollShopStoreKitTests: XCTestCase {
 
     private func shop(_ server: RollStandInServer, signedIn: Bool = true, store: RollStore = StoreKitRollStore()) -> RollShop {
         let defaults = UserDefaults(suiteName: "RollShopStoreKitTests-\(UUID().uuidString)")!
-        if signedIn { defaults.set("Maya", forKey: "ImmerseHostDisplayName") }
+        if signedIn { defaults.set("Maya", forKey: "ImmersiaHostDisplayName") }
         let hosting = HostingSession(signIn: RollShopSignIn(session: signedIn), functions: server, defaults: defaults)
         return RollShop(hosting: hosting, functions: server, store: store, subscriptionProductIDs: [],
-                        supportAddress: "support@immerse.test")
+                        supportAddress: "support@immersia.test")
     }
 
     private func unfinishedRollPurchases() async -> [UInt64] {
@@ -160,13 +160,13 @@ final class RollShopStoreKitTests: XCTestCase {
 final class RollShopTests: XCTestCase {
     private func shop(_ server: RollStandInServer, store: ScriptedRollStore, signedIn: Bool = true) -> RollShop {
         let defaults = UserDefaults(suiteName: "RollShopTests-\(UUID().uuidString)")!
-        if signedIn { defaults.set("Maya", forKey: "ImmerseHostDisplayName") }
+        if signedIn { defaults.set("Maya", forKey: "ImmersiaHostDisplayName") }
         let hosting = HostingSession(signIn: RollShopSignIn(session: signedIn), functions: server, defaults: defaults)
-        return RollShop(hosting: hosting, functions: server, store: store, subscriptionProductIDs: ["test.immerse.monthly"],
-                        supportAddress: "support@immerse.test")
+        return RollShop(hosting: hosting, functions: server, store: store, subscriptionProductIDs: ["test.immersia.monthly"],
+                        supportAddress: "support@immersia.test")
     }
 
-    private let sale = RollShop.OnSale(pack: RollPack(productId: "test.immerse.rolls.small", rolls: 5), price: "$0.01")
+    private let sale = RollShop.OnSale(pack: RollPack(productId: "test.immersia.rolls.small", rolls: 5), price: "$0.01")
 
     func testACancelledPurchaseChangesNothingAndSaysNothing() async {
         let server = RollStandInServer()
@@ -196,7 +196,7 @@ final class RollShopTests: XCTestCase {
         await shop.buy(sale)
         XCTAssertFalse(finished.marked)
         XCTAssertEqual(shop.notice?.kind, .problem)
-        XCTAssertTrue(shop.notice?.text.contains("support@immerse.test") == true)
+        XCTAssertTrue(shop.notice?.text.contains("support@immersia.test") == true)
     }
 
     func testAnActiveSubscriptionIsSentOnceForItsFreeRolls() async {
@@ -219,11 +219,11 @@ final class RollShopTests: XCTestCase {
         let store = ScriptedRollStore(result: .cancelled)
         store.subscription = "subscription.jws.sig"
         let defaults = UserDefaults(suiteName: "RollShopTests-\(UUID().uuidString)")!
-        defaults.set("Maya", forKey: "ImmerseHostDisplayName")
+        defaults.set("Maya", forKey: "ImmersiaHostDisplayName")
         let signIn = RollShopSignIn(session: true)
         let hosting = HostingSession(signIn: signIn, functions: server, defaults: defaults)
-        let shop = RollShop(hosting: hosting, functions: server, store: store, subscriptionProductIDs: ["test.immerse.monthly"],
-                            supportAddress: "support@immerse.test")
+        let shop = RollShop(hosting: hosting, functions: server, store: store, subscriptionProductIDs: ["test.immersia.monthly"],
+                            supportAddress: "support@immersia.test")
         await shop.refresh()
         XCTAssertEqual(shop.balance, 23)
         XCTAssertEqual(shop.subscriberRolls, 20)
@@ -318,7 +318,7 @@ final class RollStandInServer: ServerFunctions, @unchecked Sendable {
         set { lock.withLock { state.subscriberOffered = newValue } }
     }
 
-    private static let packs = ["test.immerse.rolls.small": 5, "test.immerse.rolls.large": 25]
+    private static let packs = ["test.immersia.rolls.small": 5, "test.immersia.rolls.large": 25]
 
     func call(_ kind: FunctionKind, _ path: String, _ args: [String: JSONValue]) async throws(ServerError) -> JSONValue {
         let result: Result<JSONValue, ServerError> = lock.withLock { Result { () throws(ServerError) -> JSONValue in try answer(path, args) } }
@@ -333,7 +333,7 @@ final class RollStandInServer: ServerFunctions, @unchecked Sendable {
         if state.offline { throw .unreachable }
         switch path {
         case "purchases:catalog":
-            return ["packs": [["productId": "test.immerse.rolls.small", "rolls": 5], ["productId": "test.immerse.rolls.large", "rolls": 25]],
+            return ["packs": [["productId": "test.immersia.rolls.small", "rolls": 5], ["productId": "test.immersia.rolls.large", "rolls": 25]],
                     "subscriber": ["offered": .bool(state.subscriberOffered),
                                    "credited": state.subscriberRolls.map { .number(Double($0)) } ?? .null]]
         case "purchases:shoppingToken":

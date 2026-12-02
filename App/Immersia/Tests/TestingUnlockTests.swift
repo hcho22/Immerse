@@ -5,7 +5,7 @@ import FilmPersistence
 import NativeAdapters
 import RenderCore
 import XCTest
-@testable import Immerse
+@testable import Immersia
 
 /// The Debug-only testing unlock loads every Camera as a subscription Film without reading or
 /// writing this iPhone's Trial record, and turning it off restores the original Trial gating.

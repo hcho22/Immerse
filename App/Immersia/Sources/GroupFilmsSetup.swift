@@ -1,7 +1,7 @@
 import EntitlementCore
 import FilmPersistence
 import Foundation
-import ImmerseServer
+import ImmersiaServer
 
 /// A Trial store that refuses every use, for the Group Films' own Journal: a Roll taken in a Group Film never starts,
 /// uses or blocks the Trial (v2 PRD V2-FR-07). Reading finds no record, so nothing about the Trial shows there.

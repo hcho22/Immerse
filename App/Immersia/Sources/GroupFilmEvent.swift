@@ -1,6 +1,6 @@
 import CoreImage.CIFilterBuiltins
 import FilmDomain
-import ImmerseServer
+import ImmersiaServer
 #if APPCLIP
 import StoreKit
 #endif
@@ -39,7 +39,7 @@ struct GroupFilmEventView: View {
                         if place.summary.phase == .revealed {
                             GroupAlbumSection(eventID: eventID)
                             #if APPCLIP
-                            OrbitNote(.info, GroupFilmsCopy.miniAppInstall, identifier: "group-get-immerse")
+                            OrbitNote(.info, GroupFilmsCopy.miniAppInstall, identifier: "group-get-immersia")
                             #endif
                         }
                         if place.place == .joined || place.place == .left { roll(place, groupFilms) }

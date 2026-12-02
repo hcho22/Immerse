@@ -129,7 +129,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.TrialKeychainProbe;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.TrialKeychainProbe;
 				PRODUCT_NAME = TrialKeychainProbe;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -270,7 +270,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.immerse.TrialKeychainProbe;
+				PRODUCT_BUNDLE_IDENTIFIER = app.immersiacamera.TrialKeychainProbe;
 				PRODUCT_NAME = TrialKeychainProbe;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;

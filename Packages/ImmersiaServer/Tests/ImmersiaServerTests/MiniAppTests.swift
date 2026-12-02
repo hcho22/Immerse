@@ -1,5 +1,5 @@
 import Foundation
-@testable import ImmerseServer
+@testable import ImmersiaServer
 import XCTest
 
 /// What the mini-app and its hand-off to the full app rest on (v2 PRD V2-FR-19, V2-FR-47): the mini-app's configuration
@@ -8,30 +8,30 @@ import XCTest
 final class MiniAppConfigurationTests: XCTestCase {
     func testTheMiniAppNeedsTheServerAndTheJoinHostAndNoSignInKey() {
         let configuration = MiniAppConfiguration(infoDictionary: [
-            "ImmerseConvexURL": "https://a.convex.cloud", "ImmerseJoinHost": "Join.Example.com",
-            "ImmerseSupportAddress": "support@example.com",
+            "ImmersiaConvexURL": "https://a.convex.cloud", "ImmersiaJoinHost": "Join.Example.com",
+            "ImmersiaSupportAddress": "support@example.com",
         ])
         XCTAssertEqual(configuration?.convexURL.absoluteString, "https://a.convex.cloud")
         XCTAssertEqual(configuration?.joinHost, "join.example.com")
         XCTAssertEqual(configuration?.supportAddress, "support@example.com")
-        XCTAssertNotNil(MiniAppConfiguration(infoDictionary: ["ImmerseConvexURL": "http://127.0.0.1:3210", "ImmerseJoinHost": "join.immerse.test"]))
+        XCTAssertNotNil(MiniAppConfiguration(infoDictionary: ["ImmersiaConvexURL": "http://127.0.0.1:3210", "ImmersiaJoinHost": "join.immersia.test"]))
     }
 
     func testAMiniAppBuiltWithoutTheConfigurationHasNone() {
         XCTAssertNil(MiniAppConfiguration(infoDictionary: [:]))
-        XCTAssertNil(MiniAppConfiguration(infoDictionary: ["ImmerseConvexURL": "https://a.convex.cloud"]))
-        XCTAssertNil(MiniAppConfiguration(infoDictionary: ["ImmerseConvexURL": "https://a.convex.cloud", "ImmerseJoinHost": ""]))
-        XCTAssertNil(MiniAppConfiguration(infoDictionary: ["ImmerseConvexURL": "http://a.convex.cloud", "ImmerseJoinHost": "join.example.com"]))
+        XCTAssertNil(MiniAppConfiguration(infoDictionary: ["ImmersiaConvexURL": "https://a.convex.cloud"]))
+        XCTAssertNil(MiniAppConfiguration(infoDictionary: ["ImmersiaConvexURL": "https://a.convex.cloud", "ImmersiaJoinHost": ""]))
+        XCTAssertNil(MiniAppConfiguration(infoDictionary: ["ImmersiaConvexURL": "http://a.convex.cloud", "ImmersiaJoinHost": "join.example.com"]))
         // Unexpanded build settings, as a build without the local configuration file leaves them.
-        XCTAssertNil(MiniAppConfiguration(infoDictionary: ["ImmerseConvexURL": "$(IMMERSE_CONVEX_URL)", "ImmerseJoinHost": "$(IMMERSE_JOIN_HOST)"]))
+        XCTAssertNil(MiniAppConfiguration(infoDictionary: ["ImmersiaConvexURL": "$(IMMERSIA_CONVEX_URL)", "ImmersiaJoinHost": "$(IMMERSIA_JOIN_HOST)"]))
     }
 
     func testTheAppGroupIsConfigurationAndAbsentWithoutIt() {
-        XCTAssertEqual(ServerConfiguration.appGroup(in: ["ImmerseAppGroup": "group.com.example.immerse"]), "group.com.example.immerse")
+        XCTAssertEqual(ServerConfiguration.appGroup(in: ["ImmersiaAppGroup": "group.com.example.immersia"]), "group.com.example.immersia")
         XCTAssertNil(ServerConfiguration.appGroup(in: [:]))
-        XCTAssertNil(ServerConfiguration.appGroup(in: ["ImmerseAppGroup": ""]))
-        XCTAssertNil(ServerConfiguration.appGroup(in: ["ImmerseAppGroup": "$(IMMERSE_APP_GROUP)"]))
-        XCTAssertNil(ServerConfiguration.appGroup(in: ["ImmerseAppGroup": "com.example.not-a-group"]))
+        XCTAssertNil(ServerConfiguration.appGroup(in: ["ImmersiaAppGroup": ""]))
+        XCTAssertNil(ServerConfiguration.appGroup(in: ["ImmersiaAppGroup": "$(IMMERSIA_APP_GROUP)"]))
+        XCTAssertNil(ServerConfiguration.appGroup(in: ["ImmersiaAppGroup": "com.example.not-a-group"]))
     }
 }
 

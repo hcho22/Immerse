@@ -12,7 +12,7 @@
 	<true/>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:$(IMMERSE_JOIN_HOST)</string>
+		<string>applinks:$(IMMERSIA_JOIN_HOST)</string>
 	</array>
 </dict>
 </plist>

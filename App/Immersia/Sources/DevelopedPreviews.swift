@@ -24,7 +24,7 @@ import SwiftUI
 /// checks the Release binary.
 @MainActor @Observable
 final class DevelopedPreviews {
-    static let defaultsKey = "ImmerseDebugDevelopedPreview"
+    static let defaultsKey = "ImmersiaDebugDevelopedPreview"
     static let label = "Develop at once - Debug build"
     /// Caches are never backed up and iOS may empty them; a preview is made again only by the next capture.
     static var cacheDirectory: URL {
@@ -92,7 +92,7 @@ final class DevelopedPreviews {
         self.root = root
         self.defaults = defaults
         self.directory = directory
-        // `bool(forKey:)` also reads a `-ImmerseDebugDevelopedPreview NO` launch argument, as UI tests can pass.
+        // `bool(forKey:)` also reads a `-ImmersiaDebugDevelopedPreview NO` launch argument, as UI tests can pass.
         enabled = defaults.map { $0.object(forKey: Self.defaultsKey) == nil || $0.bool(forKey: Self.defaultsKey) } ?? false
     }
 

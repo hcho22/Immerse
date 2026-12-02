@@ -2,15 +2,15 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>ImmerseClerkPublishableKey</key>
-	<string>$(IMMERSE_CLERK_PUBLISHABLE_KEY)</string>
-	<key>ImmerseJoinHost</key>
-	<string>$(IMMERSE_JOIN_HOST)</string>
-	<key>ImmerseSupportAddress</key>
-	<string>$(IMMERSE_SUPPORT_ADDRESS)</string>
-	<key>ImmerseAppGroup</key>
-	<string>$(IMMERSE_APP_GROUP)</string>
-	<key>ImmerseConvexURL</key>
-	<string>$(IMMERSE_CONVEX_URL)</string>
+	<key>ImmersiaClerkPublishableKey</key>
+	<string>$(IMMERSIA_CLERK_PUBLISHABLE_KEY)</string>
+	<key>ImmersiaJoinHost</key>
+	<string>$(IMMERSIA_JOIN_HOST)</string>
+	<key>ImmersiaSupportAddress</key>
+	<string>$(IMMERSIA_SUPPORT_ADDRESS)</string>
+	<key>ImmersiaAppGroup</key>
+	<string>$(IMMERSIA_APP_GROUP)</string>
+	<key>ImmersiaConvexURL</key>
+	<string>$(IMMERSIA_CONVEX_URL)</string>
 </dict>
 </plist>

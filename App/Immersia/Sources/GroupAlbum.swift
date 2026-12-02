@@ -1,5 +1,5 @@
 import CryptoKit
-import ImmerseServer
+import ImmersiaServer
 #if !APPCLIP
 import Photos
 #endif
@@ -291,7 +291,7 @@ enum ShareSheet {
 /// Said once, before the first save (V2-FR-44): a saved picture is an independent copy that removing it later cannot
 /// recall. It is presented by whatever is on top, the album or one picture's full view.
 struct SavedCopiesNote: View {
-    private static let key = "ImmerseSavedCopiesNoteShown"
+    private static let key = "ImmersiaSavedCopiesNoteShown"
     static var shown: Bool { UserDefaults.standard.bool(forKey: key) }
     let save: () -> Void
 

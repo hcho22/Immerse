@@ -17,7 +17,7 @@ export type ApnsRequest = {
 
 // A self-signed certificate for 127.0.0.1, made with openssl for this run only.
 function selfSignedCertificate() {
-  const directory = mkdtempSync(join(tmpdir(), "immerse-apns-"));
+  const directory = mkdtempSync(join(tmpdir(), "immersia-apns-"));
   try {
     execFileSync(
       "openssl",
@@ -57,7 +57,7 @@ export async function startApnsDouble() {
   const config = {
     APNS_KEY_ID: "ABC123DEFG",
     APNS_TEAM_ID: "TEAM123456",
-    APNS_TOPIC: "com.immerse.FilmJournal",
+    APNS_TOPIC: "app.immersiacamera.FilmJournal",
     APNS_PRIVATE_KEY: signing.privateKey.export({ type: "pkcs8", format: "pem" }).toString(),
     APNS_ORIGIN: `https://127.0.0.1:${address.port}`,
     APNS_CA_PEM: cert,

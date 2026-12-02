@@ -7,8 +7,8 @@
 # Usage: sh Scripts/collect-failure-evidence.sh [output directory]
 set -u
 out=${1:-DerivedData/FailureEvidence}
-report_dirs=${IMMERSE_EVIDENCE_REPORT_DIRS:-"$HOME/Library/Logs/DiagnosticReports /Library/Logs/DiagnosticReports"}
-films=${IMMERSE_EVIDENCE_FILMS_DIR:-"$(getconf DARWIN_USER_TEMP_DIR)DevelopmentProcessExit"}
+report_dirs=${IMMERSIA_EVIDENCE_REPORT_DIRS:-"$HOME/Library/Logs/DiagnosticReports /Library/Logs/DiagnosticReports"}
+films=${IMMERSIA_EVIDENCE_FILMS_DIR:-"$(getconf DARWIN_USER_TEMP_DIR)DevelopmentProcessExit"}
 minutes=20
 log_seconds=300
 log_bytes=50000000

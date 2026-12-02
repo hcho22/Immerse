@@ -79,7 +79,7 @@ describe("what is on sale", () => {
   test("an unset or placeholder configuration sells nothing and offers no subscriber Rolls", async () => {
     const t = newBackend();
     const { host } = await hostWithToken(t);
-    for (const packs of [undefined, "com.immerse.FilmJournal.rolls.REPLACE_ME:REPLACE_WITH_ROLLS", `${PACK_SMALL}:0`, `${PACK_SMALL}:5,${PACK_SMALL}:6`]) {
+    for (const packs of [undefined, "app.immersiacamera.FilmJournal.rolls.REPLACE_ME:REPLACE_WITH_ROLLS", `${PACK_SMALL}:0`, `${PACK_SMALL}:5,${PACK_SMALL}:6`]) {
       if (packs === undefined) delete process.env.ROLL_PACKS;
       else process.env.ROLL_PACKS = packs;
       expect((await host.query(api.purchases.catalog, {})).packs).toEqual([]);
@@ -205,13 +205,13 @@ describe("a purchase is credited once, after Apple confirms it", () => {
     const { host, token } = await hostWithToken(t);
     const before = await balance(host);
     const id = transactionId();
-    const signedTransaction = await apple.purchase({ transactionId: id, productId: "test.immerse.rolls.retired", appAccountToken: token });
+    const signedTransaction = await apple.purchase({ transactionId: id, productId: "test.immersia.rolls.retired", appAccountToken: token });
     expect(await host.action(api.appStore.creditPurchase, { signedTransaction })).toMatchObject({ state: "notOnSale" });
     expect(await balance(host)).toBe(before);
-    process.env.ROLL_PACKS = `${apple.settings.ROLL_PACKS},test.immerse.rolls.retired:7`;
+    process.env.ROLL_PACKS = `${apple.settings.ROLL_PACKS},test.immersia.rolls.retired:7`;
     expect(await host.action(api.appStore.creditPurchase, { signedTransaction })).toMatchObject({ state: "credited", rolls: 7 });
     // Its size is fixed once seen: a later change to the packs changes nothing.
-    process.env.ROLL_PACKS = `${apple.settings.ROLL_PACKS},test.immerse.rolls.retired:70`;
+    process.env.ROLL_PACKS = `${apple.settings.ROLL_PACKS},test.immersia.rolls.retired:70`;
     await host.action(api.appStore.creditPurchase, { signedTransaction });
     expect(await balance(host)).toBe(before + 7);
   });
@@ -485,6 +485,6 @@ describe("the internal ledger", () => {
     await t.mutation(internal.purchases.applyTransaction, { transaction });
     await t.mutation(internal.purchases.applyTransaction, { transaction });
     expect(await ledgerFor(t, transaction.transactionId)).toHaveLength(1);
-    expect(BUNDLE_ID).toBe("com.immerse.FilmJournal");
+    expect(BUNDLE_ID).toBe("app.immersiacamera.FilmJournal");
   });
 });

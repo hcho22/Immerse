@@ -66,11 +66,11 @@ struct LowStorageNotice: View {
 
 #if DEBUG
 /// A set free-space reading for screen tests and screenshots, which cannot fill a disk: launching with
-/// `-ImmerseDebugFreeSpace <bytes>` reads that many bytes, and any other value, such as `unreadable`, is a reading
+/// `-ImmersiaDebugFreeSpace <bytes>` reads that many bytes, and any other value, such as `unreadable`, is a reading
 /// that fails. Without the argument the app reads the iPhone. Compiled out of Release, which
 /// `Scripts/verify-release-excludes-testing-unlock.sh` checks.
 struct DebugFreeSpace: FreeSpaceReading {
-    static let defaultsKey = "ImmerseDebugFreeSpace"
+    static let defaultsKey = "ImmersiaDebugFreeSpace"
     private let bytes: Int64?
 
     init?(defaults: UserDefaults) {
