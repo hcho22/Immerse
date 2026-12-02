@@ -1,6 +1,6 @@
 # Film Camera Experience — V1 Architecture Decision Records
 
-**Collection date:** September 29, 2026 · **Version:** 2.1 (ADRs 0025 to 0033 and their reconciliation notes added November 22, 2026 with the v2 PRD, and ADR 0034 and its reconciliation note the same day with its version 1.1; ADR 0024 and its reconciliation note added October 29, 2026; ADRs 0018 to 0023 and their reconciliation notes added October 26, 2026; ADR 0017 and its reconciliation note added October 16, 2026; ADR 0016 and its reconciliation note added October 10, 2026 and extended through October 13, 2026; version 2.0 added ADRs 0013 to 0015 and their reconciliation notes on October 6, 2026; version 1.2 added ADR 0012 on September 30, 2026)\
+**Collection date:** September 29, 2026 · **Version:** 2.1 (ADR 0035 and its reconciliation note added December 1, 2026; ADRs 0025 to 0033 and their reconciliation notes added November 22, 2026 with the v2 PRD, and ADR 0034 and its reconciliation note the same day with its version 1.1; ADR 0024 and its reconciliation note added October 29, 2026; ADRs 0018 to 0023 and their reconciliation notes added October 26, 2026; ADR 0017 and its reconciliation note added October 16, 2026; ADR 0016 and its reconciliation note added October 10, 2026 and extended through October 13, 2026; version 2.0 added ADRs 0013 to 0015 and their reconciliation notes on October 6, 2026; version 1.2 added ADR 0012 on September 30, 2026)\
 **Status:** Existing recorded decisions, collected for local download.  
 **Companion:** [Detailed PRD, version 2.1](2026-10-06-film-camera-experience-v1-prd-version-2.0.md) · [PRD amendment of 2026-10-26](2026-10-26-film-camera-experience-v1-prd-phone-feedback.md) · [PRD amendment of 2026-10-29](2026-10-29-film-camera-experience-v1-prd-phone-feedback.md) · [v2 PRD, version 1.1](2026-11-22-film-camera-experience-v2-prd.md) · [Task tracker](2026-09-29-film-camera-experience-v1-task-tracker.md)
 
@@ -42,6 +42,7 @@ They supersede ADRs 0004, 0005 and 0011 in full and parts of ADRs 0001, 0003, 00
 Nothing is built from them until the captain approves the v2 PRD.
 
 ADR 0034 was added later on 2026-11-22 with version 1.1 of the v2 PRD.
+ADR 0035 was added on 2026-12-01 with the [rename PRD](2026-12-01-immersia-rename-prd.md).
 It records the captain's answers to that PRD's open questions where they change a record: the Host may shoot in their own event, taking one Roll; free Rolls are given once per Account; the Host can set a later Start Time; a removed guest's pictures go with them; a guest who leaves keeps the album; and ending early reveals at once.
 It narrows ADRs 0026 and 0029 and supersedes the parked rules on removing a guest and on leaving, whose text stays as written; ADR 0025 stands.
 
@@ -85,6 +86,7 @@ The PRD supplies the later detailed rules and explicitly labels open engineering
 - [ADR 0032 - The album is kept 12 months after the reveal, members save with no account, and the Host may open a view-only web album](adr/0032-the-album-is-kept-12-months-and-the-host-may-open-a-view-only-web-album.md) - applies to v2; added on 2026-11-22
 - [ADR 0033 - Convex, Cloudflare, Clerk and Apple's push service are the v2 backend](adr/0033-convex-cloudflare-clerk-and-apples-push-service-are-the-v2-backend.md) - applies to v2; added on 2026-11-22
 - [ADR 0034 - The Host may shoot, free Rolls come once, events may start later, a removed guest's pictures go with them, and ending early reveals at once](adr/0034-the-host-may-shoot-free-rolls-come-once-and-a-removed-guests-pictures-go-with-them.md) - applies to v2; added on 2026-11-22 with the v2 PRD's version 1.1
+- [ADR 0035 - The product is named Immersia, and every identifier takes the name before launch](adr/0035-the-product-is-named-immersia-and-every-identifier-takes-the-name-before-launch.md) - applies to v1 and v2; added on 2026-12-01
 
 ## Reconciliation with later requirements
 
@@ -163,6 +165,7 @@ Who answers the support address, and how fast, stays open in the v2 PRD.
 | 0032 | Applies to v2: albums kept 12 months after the reveal with a warning, saving with no account, a view-only web album the Host switches on; no Private Prints or originals window. Added on 2026-11-22. |
 | 0033 | Applies to v2: Convex for data, logic and the timed reveal; Cloudflare for pictures, the join page and the web album; Clerk for sign-in; Apple's push service from Convex. Added on 2026-11-22. |
 | 0034 | Applies to v2: the Host may shoot, taking one Roll; free Rolls come once per Account; a later Start Time; a removed guest's pictures go with them; a guest who leaves keeps the album and may rejoin while the event is open; ending early reveals at once. Narrows ADRs 0026 and 0029 and supersedes the parked removal and leaving rules. Added on 2026-11-22. |
+| 0035 | Applies to v1 and v2: the product is named Immersia and every live identifier takes the name; earlier records keep the old name. Added on 2026-12-01. |
 
 The per-ADR notes below reconcile later PRD scope and requirements; the original ADR text remains unchanged.
 
@@ -1308,3 +1311,34 @@ Decided by the captain on 2026-11-22 (v2 PRD, version 1.1).
 Interpret the ADR with the v2 PRD, version 1.1: V2-FR-12, V2-FR-25, V2-FR-26, V2-FR-40, V2-FR-43, V2-FR-53, V2-FR-56, V2-FR-62 and V2-FR-63, and its section 16.
 The parked rules it supersedes stay in the domain model's section on the superseded Group design and in PRD 2.1 section 8 as history.
 The open question it left open, OQ-12, is the v2 PRD's; the captain answered it on 2026-11-23 (PRD version 1.2): reports go to a configurable support address, and Immerse's operator answers support within 48 hours.
+
+---
+
+### ADR 0035
+
+Standalone source: [0035-the-product-is-named-immersia-and-every-identifier-takes-the-name-before-launch.md](adr/0035-the-product-is-named-immersia-and-every-identifier-takes-the-name-before-launch.md)
+
+# The product is named Immersia, and every identifier takes the name before launch
+
+The product and project were named Immerse.
+On 2026-12-01 the captain renamed them Immersia and chose the full rename over a change of brand or of brand and code alone.
+
+**Everything live takes the new name.**
+What a person sees, the code, scripts, configuration, living documents, bundle identifiers, App Group, stored keys, server names and the repository all change.
+Apple identifiers are built on the captain's domain, immersiacamera.app: the app is `app.immersiacamera.FilmJournal`.
+Settings reads its version from the app.
+
+**History keeps the old name.**
+Evidence, earlier PRDs and ADRs 0001 to 0034 are not rewritten, so "Immerse" there means Immersia.
+
+The alternatives were to keep the old identifiers under a new brand, or to rename code but keep the bundle identifiers and App Group.
+The accepted costs are that setup stages done under the old name are redone, and that Films in the old install on the captain's iPhone do not carry over; anything wanted is saved to Photos first.
+
+Decided by the captain on 2026-12-01 (rename PRD).
+
+---
+
+### Reconciliation note for ADR 0035
+
+Interpret the ADR with the [rename PRD](2026-12-01-immersia-rename-prd.md), which lists every identifier.
+No earlier record is superseded; only the name they use changes.
