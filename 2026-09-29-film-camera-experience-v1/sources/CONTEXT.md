@@ -92,6 +92,10 @@
 > **End Early** now reveals at once, without the **Reveal Delay**, and **Reveal**, **Reveal Delay**, **End Time**, **Host**, **Member**, **Roll** and **Free Rolls** were edited to match; **Free Rolls** are given once ever per Account.
 > New term: **Start Time**; before it the Host may already add Rolls, **Pause Joining** and **Replace Join Code**.
 > The "Group Films (v2)" rules were edited to match, and two Flagged ambiguities were added.
+>
+> **2026-12-01 note (ADR 0035).**
+> The captain renamed the product from Immerse to Immersia ([ADR 0035](../adr/0035-the-product-is-named-immersia-and-every-identifier-takes-the-name-before-launch.md)).
+> The terms below say Immersia; no term's meaning changed, and earlier documents and evidence keep the old name.
 
 An iOS camera experience built around completing and developing bounded films, rather than applying vintage filters to immediately reviewable captures.
 
@@ -250,7 +254,7 @@ The optional, reversible removal of a personal or Group **Film** from one user's
 _Avoid_: Delete Film, leave Group Film, media backup, shared closure
 
 **Report Capture**:
-A **Guest**'s report of a revealed **Group Film** picture they consider inappropriate or unsafe, sent to the **Host** and to Immerse's support address.
+A **Guest**'s report of a revealed **Group Film** picture they consider inappropriate or unsafe, sent to the **Host** and to Immersia's support address.
 _Avoid_: Automatic Discard, Withdraw, editing another contributor's work
 
 **Withdraw**:
@@ -358,7 +362,7 @@ The web page a **Join Code**'s link opens: it shows the event, sends an iPhone t
 _Avoid_: Browser camera, web upload page
 
 **Mini-app**:
-The no-install part of Immerse, Apple's App Clip, that a **Join Code** opens on an iPhone without the full app, in which a **Guest** joins, shoots, uploads and sees the **Event Album**.
+The no-install part of Immersia, Apple's App Clip, that a **Join Code** opens on an iPhone without the full app, in which a **Guest** joins, shoots, uploads and sees the **Event Album**.
 _Avoid_: Web app, browser capture, Lite app
 
 **Join Film**:
@@ -603,7 +607,7 @@ _Avoid_: Draft, incomplete album
 - Running out of Rolls or every Guest finishing never reveals anything; only the scheduled Reveal, or End Early, does.
 - A picture taken before the End Time that reaches the server after the Reveal joins the **Event Album** when it arrives, until the Event Album ends, in its place by capture time.
 - After the Reveal every **Member** sees every picture, a Guest who used **Leave Film** included; this is one fixed rule.
-- Any Member may save any picture, or the whole Event Album, to Photos with no Account; saved copies are outside Immerse's control.
+- Any Member may save any picture, or the whole Event Album, to Photos with no Account; saved copies are outside Immersia's control.
 - A Group Film picture has no **Darkroom** and no **Basic Edits** in v2.
 - Each picture carries its shooter's **Guest Name** as **Contributor Attribution**, shown only in its details and never printed on the image.
 - The Event Album shows every picture in capture order, with a numbered **Discarded Frame** where a picture was withdrawn or removed.
@@ -614,11 +618,11 @@ _Avoid_: Draft, incomplete album
 - After the Reveal the Host may **Discard** any picture for everyone; the Host can never edit, crop, caption or reorder another person's picture.
 - The Host may **Remove Guest**, which ends that Guest's shooting and access to the Group Film for good and removes every picture they took in it, for everyone, including pictures still waiting on their phone and the Instant prints it keeps.
 - A Guest may **Leave Film**, which ends their shooting while their Roll stays used and their pictures stay; they still see the Event Album after the Reveal and may rejoin while the Group Film is open.
-- After the Reveal a Guest may **Report Capture**; the report reaches the Host and Immerse's support address and removes nothing by itself.
+- After the Reveal a Guest may **Report Capture**; the report reaches the Host and Immersia's support address and removes nothing by itself.
 - The Host may **Delete Event** after a warning, removing the whole Group Film and every picture in it for everyone.
 - **Delete Account** removes that person's own pictures from every Group Film; a deleted Host's Group Films still run to their Reveal and stay available to their Guests for the 12 months, with nobody able to change their settings.
 - The one push alert is the **Reveal Notification**, sent at the Reveal to Members with the full app; Mini-app Guests come back through the same link and are invited to install the full app.
-- Personal Films never leave the iPhone; Group Film pictures are stored on Immerse's server; nothing is used for advertising or tracking.
+- Personal Films never leave the iPhone; Group Film pictures are stored on Immersia's server; nothing is used for advertising or tracking.
 - V1 offers one all-inclusive Subscription with no feature or Camera tiers.
 - An active Subscription permits unlimited personal Film creation with no per-Film charge; in v2 it also brings a larger number of **Free Rolls**, and hosting a Group Film never needs it.
 - Personal Film use, including Subscription purchase, capture, Development, Darkroom work, export and the Trial Film, does not require an Account; v1 has no Account or sign-in.
