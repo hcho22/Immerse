@@ -33,12 +33,18 @@ class VerifyProductNameTests(unittest.TestCase):
     def test_the_earlier_name_in_a_path_fails(self):
         self.assertEqual(self.check("App/Immerse.swift", "x\n").returncode, 1)
 
-    def test_records_and_links_to_the_earlier_address_pass(self):
-        self.assertEqual(self.check("Evidence/a.md", "Immerse\n").returncode, 0)
-        self.assertEqual(self.check("README.md", "https://github.com/hcho22/Immerse/pull/69\n").returncode, 0)
+    def test_records_pass_with_links_to_the_earlier_address(self):
+        for text in ("Immerse", "https://github.com/hcho22/Immerse/pull/69"):
+            self.assertEqual(self.check("Evidence/a.md", text + "\n").returncode, 0)
 
-    def test_a_link_does_not_excuse_the_rest_of_its_line(self):
-        self.assertEqual(self.check("README.md", "Immerse: https://github.com/hcho22/Immerse/pull/69\n").returncode, 1)
+    def test_a_link_to_the_earlier_address_fails_in_a_live_file(self):
+        for text in ("https://github.com/hcho22/Immerse/pull/69", "https://github.com/hcho22/Immerse.git"):
+            result = self.check("README.md", text + "\n")
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("README.md:1", result.stderr)
+
+    def test_a_link_to_the_address_in_use_passes(self):
+        self.assertEqual(self.check("README.md", "https://github.com/hcho22/Immersia/pull/69\n").returncode, 0)
 
 
 if __name__ == "__main__":
