@@ -1,14 +1,22 @@
 # Physical v1 Validation Handoff
 
-Prepared 2026-10-01 for Firstmate instruction 029, reconciled on 2026-10-02 after checkpoint 049, re-pinned on 2026-10-13 to the build that holds all of PRD 2.1, re-pinned on 2026-10-14 to the build that also holds the four changes merged that day, re-pinned on 2026-10-15 to the build that also holds the Darkroom side by side in landscape, and re-pinned on 2026-10-17 to the build that also holds the Instant's camera staying on and the shooting screen held upright, re-pinned on 2026-10-18 to the build that also holds two changes that touch no screen: the screen tests' fixes and the clip reader's error, re-pinned on 2026-10-19 to the build that also holds the hosted tests' wait for the app's window scene, re-pinned on 2026-10-19 again to the build that also holds the slider drags' held lift and the app's one launch per screen-test class, re-pinned on 2026-10-20 to the build that also holds the shooting-screen tests' quicker waits, re-pinned on 2026-10-28 to the build that also holds the screen tests' warm-up of a freshly booted simulator, the Debug build's Develop at once and the 2026-10-26 phone-feedback amendment, re-pinned on 2026-10-29 to the build that also holds a failed clip read's named error and the photo Roll Cameras' **Finish & Develop Early**, re-pinned on 2026-10-30 to the build that also holds the 2026-10-29 phone-feedback amendment's three changes: the 16mm Development fix, Print Zoom with Adjust's crop box, and the shooting screen's control strip with its sideways top bar, re-pinned on 2026-11-01 to the build that also holds the Instant's flash and the flash look on its prints, and re-pinned on 2026-12-02 to the build that also holds the app icon, the Orbit design, v2 Stages 1 to 4 and the rename to Immersia.
+Prepared 2026-10-01 for Firstmate instruction 029, reconciled on 2026-10-02 after checkpoint 049, re-pinned on 2026-10-13 to the build that holds all of PRD 2.1, re-pinned on 2026-10-14 to the build that also holds the four changes merged that day, re-pinned on 2026-10-15 to the build that also holds the Darkroom side by side in landscape, and re-pinned on 2026-10-17 to the build that also holds the Instant's camera staying on and the shooting screen held upright, re-pinned on 2026-10-18 to the build that also holds two changes that touch no screen: the screen tests' fixes and the clip reader's error, re-pinned on 2026-10-19 to the build that also holds the hosted tests' wait for the app's window scene, re-pinned on 2026-10-19 again to the build that also holds the slider drags' held lift and the app's one launch per screen-test class, re-pinned on 2026-10-20 to the build that also holds the shooting-screen tests' quicker waits, re-pinned on 2026-10-28 to the build that also holds the screen tests' warm-up of a freshly booted simulator, the Debug build's Develop at once and the 2026-10-26 phone-feedback amendment, re-pinned on 2026-10-29 to the build that also holds a failed clip read's named error and the photo Roll Cameras' **Finish & Develop Early**, re-pinned on 2026-10-30 to the build that also holds the 2026-10-29 phone-feedback amendment's three changes: the 16mm Development fix, Print Zoom with Adjust's crop box, and the shooting screen's control strip with its sideways top bar, re-pinned on 2026-11-01 to the build that also holds the Instant's flash and the flash look on its prints, re-pinned on 2026-12-02 to the build that also holds the app icon, the Orbit design, v2 Stages 1 to 4 and the rename to Immersia, and re-pinned on 2026-12-04 to the build that also holds Accounts for people 16 or over.
 Text in history keeps the product's earlier name, Immerse ([ADR 0035](../../2026-09-29-film-camera-experience-v1/adr/0035-the-product-is-named-immersia-and-every-identifier-takes-the-name-before-launch.md)).
 **Plan only; every physical scenario below is deferred and unaccepted. v1 is not ready for manual sign-off.**
 Nothing in this plan has been run on a phone.
 
 ## The Candidate
 
-The software candidate is commit `26f33c7baef82b2a73d0d15e16af5c231d4bf65c` on `main`, the squash of https://github.com/hcho22/Immersia/pull/87, the last code change of the rename.
-It holds everything the pin before it, `48c6afe`, did, and these changes merged since:
+The software candidate is commit `e154d71c622c1870d253e2a878706defd8d94119` on `main`, the squash of https://github.com/hcho22/Immersia/pull/90, which makes Accounts for people 16 or over.
+It holds everything the pin before it, `26f33c7`, did, and these changes merged since:
+
+| Pull request | What it changed | Where | Record |
+| --- | --- | --- | --- |
+| https://github.com/hcho22/Immersia/pull/88, https://github.com/hcho22/Immersia/pull/89 | Documents only: the repository's links point to `hcho22/Immersia`, with a check script that rejects the old address, and the last re-pin with the rename's tests N01 to N08 | None of `App`, `Packages`, `Backend` | - |
+| https://github.com/hcho22/Immersia/pull/90 | An Account needs age 16 or over, where it needed 13, by Apple's age range or by the birth month and year, counted in Gregorian years in any calendar. Saying you are under 16 signs out a person who is signed in with Clerk but has no Account yet, and blocks sign-in and Account creation on that iPhone for a day; a sign-out that fails is tried again at the next refresh. When an Account leaves the iPhone, whoever signs in next is asked their age again. The age screens put the month and the year one above the other at the accessibility text sizes, and "You can't sign in yet" scrolls where its text is taller than the screen. The server's code changed in comments only | `App`, `Packages`, `Backend` | [v2 PRD](../../2026-09-29-film-camera-experience-v1/2026-11-22-film-camera-experience-v2-prd.md) 1.3, V2-FR-03; ADR 0028's reconciliation note in the [collected ADRs](../../2026-09-29-film-camera-experience-v1/2026-09-29-film-camera-experience-v1-adrs.md); the note in [084](v2-stage1-backend-084.md) |
+
+Their device checks are named in "What changed between `26f33c7` and this pin" below.
+The pin before this one, `26f33c7`, the squash of https://github.com/hcho22/Immersia/pull/87, the last code change of the rename, held everything `48c6afe` did, and these changes merged after `48c6afe`:
 
 | Pull request | What it changed | Where | Record |
 | --- | --- | --- | --- |
@@ -24,8 +32,8 @@ It holds everything the pin before it, `48c6afe`, did, and these changes merged 
 | https://github.com/hcho22/Immersia/pull/86 | Immersia on every screen, in the mini-app and on the web; Settings' version line reads the app's own version | `App`, `Packages`, `Backend` | [rename PRD](../../2026-09-29-film-camera-experience-v1/2026-12-01-immersia-rename-prd.md) |
 | https://github.com/hcho22/Immersia/pull/87 | Immersia in folders, schemes, code, bundle identifiers, Keychain and stored keys, scripts and the server's strings. A new bundle identifier installs as a different app | `App`, `Packages`, `Backend` | rename PRD; [088](largest-text-command-scroll-088.md) for its one test fix |
 
-Their device checks are named in "What changed between `48c6afe` and this pin" below.
-The pin before this one, `48c6afe`, the squash of https://github.com/hcho22/Immersia/pull/73, held everything `4410d45` did and added one change to the app; the change merged after it changes documents only:
+Their device checks are named in "What changed between `48c6afe` and `26f33c7`" below.
+The pin before that one, `48c6afe`, the squash of https://github.com/hcho22/Immersia/pull/73, held everything `4410d45` did and added one change to the app; the change merged after it changes documents only:
 
 | Pull request | What it changed | Record |
 | --- | --- | --- |
@@ -118,7 +126,7 @@ To check it out and confirm it:
 
 ```sh
 git fetch origin
-git checkout --detach 26f33c7baef82b2a73d0d15e16af5c231d4bf65c
+git checkout --detach e154d71c622c1870d253e2a878706defd8d94119
 git rev-parse HEAD     # must print the hash above
 git status --short     # must print nothing
 ```
@@ -126,9 +134,9 @@ git status --short     # must print nothing
 Re-pin before any manual run if the app has changed since this commit.
 The app is built from `App/Immersia`, the local packages under `Packages` and Clerk's iOS SDK 1.7.3 (`App/Immersia/project.yml`).
 The v2 scenarios also need the server in `Backend`.
-To tell whether any of it has changed, run `git diff --stat 26f33c7baef82b2a73d0d15e16af5c231d4bf65c origin/main -- App Packages Backend`.
+To tell whether any of it has changed, run `git diff --stat e154d71c622c1870d253e2a878706defd8d94119 origin/main -- App Packages Backend`.
 No output means the software is the same and this pin stands.
-When this was written `26f33c7` was the newest commit on `main` that changes any of them, and the newest on `main` was `dfd3c76`, https://github.com/hcho22/Immersia/pull/88, which changes documents and a check script only, so that command printed nothing.
+When this was written `e154d71` was the newest commit on `main` that changes any of them, and also the newest commit on `main`, so that command printed nothing.
 Any output in `App` or `Packages` means the candidate has changed: write the new commit's full hash here, and reassess every scenario the change touches before running it.
 A change to tests or to a README only, under `App`, changes no app, but a test change still moves the pin, so the plan names the commit that was built.
 Output in `Backend` alone leaves the app as it is: deploy the changed server and reassess the V, S, J, K and N scenarios it touches.
@@ -138,6 +146,8 @@ reassess affected scenarios after any production, asset, signing or OS change.
 The earlier pins are history; do not test any of them as the candidate.
 Their hashes, paths and commands are as they were at that commit, under the earlier name.
 
+- `26f33c7baef82b2a73d0d15e16af5c231d4bf65c` on `main` (https://github.com/hcho22/Immersia/pull/87), the pin from 2026-12-02 to 2026-12-04.
+  It holds everything `e154d71` does except https://github.com/hcho22/Immersia/pull/90: its Accounts are for people 13 or over, an age decline leaves a Clerk session that has no Account signed in, and its age screens keep the month and the year side by side at every text size, so it cannot pass V01, V08, V09 or V10.
 - `48c6afe5c5b83a10c9f689c3ced79101f621d746` on `main` (https://github.com/hcho22/Immersia/pull/73), the pin from 2026-11-01 to 2026-12-02.
   It is named Immerse, with the earlier bundle identifier `com.immerse.FilmJournal`, and has no app icon, Orbit design or v2 code, so it cannot pass A01, N01 to N08 or any v2 scenario.
 - `4410d458e5d8fd0024b1cca359e140d2d708a699` on `main` (https://github.com/hcho22/Immersia/pull/71), the pin from 2026-10-30 to 2026-11-01.
@@ -172,7 +182,21 @@ and [QA-14 handoff](launch-readiness.md). It does not replace those IDs, change
 original ADRs, include deferred Groups/Accounts, or check any tracker box.
 The counts are the ones `Scripts/verify-requirement-map.sh` checks since this re-pin (163 intake IDs since the 2026-10-29 amendment's tasks, and 136 clauses since FR-36 to FR-41 gained theirs on 2026-10-30); 137 intake IDs were the count after CAP-15, the warning below 2 GB free, was added on 2026-10-13, and 154 after the 2026-10-26 amendment; the 122 tasks and 72 clauses this plan cited before were the counts before PRD 2.0 added fourteen tasks and two clauses (FR-01 A11 and FR-07 A05), and 136 intake IDs the count before CAP-15.
 
-### What changed between `48c6afe` and this pin
+### What changed between `26f33c7` and this pin
+
+Each line names the record to read and the scenarios below that carry its device checks.
+
+| Change since `26f33c7` | Record | Scenarios |
+| --- | --- | --- |
+| Accounts for people 16 or over, by Apple's age range or the birth month and year | v2 PRD 1.3, V2-FR-03; the note in [084](v2-stage1-backend-084.md) | [V01](#v01---signing-up-behind-the-age-confirmation-with-each-method) (15 refused, the month after the sixteenth birthday month accepted), [V08](#v08---the-age-signal-where-ios-gives-one) (Apple's gate at 16) |
+| An under-16 answer signs out a Clerk session that has no Account yet, also when the server cannot be reached, and a sign-out that fails is tried again | v2 PRD 1.3, V2-FR-03 | [V09](#v09---an-under-16-answer-signs-out-a-sign-in-that-has-no-account-also-offline), new |
+| The one-day block on sign-in and Account creation after an under-16 answer | V2-FR-03 | V01 steps 2 to 4, V09 |
+| The age asked again when an Account leaves the iPhone | V2-FR-03 | V01 step 6 (sign-out), [V06](#v06---delete-account-removes-everything-section-8-says) step 4 (Delete Account), V03 (a session that ends), and the note before V01 for every other sign-in |
+| The age screens stacked or scrolled at the largest text sizes | - | [V10](#v10---the-age-screens-at-the-largest-text-size), new |
+
+Nothing else in the app changed: https://github.com/hcho22/Immersia/pull/90 touched only the hosting gate, the hosting session and the age rule (`git diff 26f33c7 e154d71 -- App Packages Backend`), and the server's code changed in comments only.
+
+### What changed between `48c6afe` and `26f33c7`
 
 Each line names the record to read and the scenarios below that carry its device checks.
 
@@ -352,7 +376,8 @@ The rows after it were recorded at the earlier candidates they name and keep the
 
 | Observed software gate | Bound evidence and limit |
 | --- | --- |
-| Gates at the pinned candidate `26f33c7` | The pull request check of https://github.com/hcho22/Immersia/pull/87 passed at its head `115a92f`, whose tree is the same as `26f33c7`'s, on its first attempt (run 46902984409, all five parts and `local-native`), and its notes say no screen test was rerun in any part. Its earlier head `eccfe42` (run 46817323015) failed in the ui-flows part on `JournalFlowTests.testLargestDynamicTypeCatalogAndLandscapeSettings`; [088](largest-text-command-scroll-088.md) records the cause and the test's fix, which `115a92f` holds. **`main`'s own check on `26f33c7` failed** (run 46948128834, first attempt, not rerun when this was written): its packages and harness parts never started, because no hosted Mac took them ("The job was not acquired by Runner of type hosted even after multiple attempts"), so GitHub cancelled both and `local-native` failed after them. Its scope, mini-app, ui-text and ui-flows parts passed with no rerun, and no test failed. Packages and harness have therefore run on this tree only in the pull request's check. A Mac and simulators only, and the simulator has no camera or microphone: no iPhone ran anything. |
+| Gates at the pinned candidate `e154d71` | The pull request check of https://github.com/hcho22/Immersia/pull/90 passed at its head `cf1f95c`, whose tree is the same as `e154d71`'s, on the second attempt of run 47247267516. Its first attempt passed the scope, ui-text, ui-flows, harness and mini-app parts, but its packages part was cancelled at its 110-minute limit, 1 h 50 min after it started, while it was building and running the app's hosted tests, with no test failure in its log, and `local-native` failed after it; the second attempt ran the packages part again, which passed in 1 h 46 min, and `local-native` passed. No part's notes name a test that passed only through a rerun. `main`'s own check on `e154d71` (run 47348381205, https://github.com/hcho22/Immersia/actions/runs/47348381205) passed on its first attempt: the scope, packages, ui-text, ui-flows, harness and mini-app parts and `local-native` all passed, and every part's notes say no screen test was rerun. A Mac and simulators only, and the simulator has no camera or microphone: no iPhone ran anything, and neither the real Clerk and Convex services nor Apple's age range sheet took part. |
+| Gates at the earlier pin `26f33c7` (history) | The pull request check of https://github.com/hcho22/Immersia/pull/87 passed at its head `115a92f`, whose tree is the same as `26f33c7`'s, on its first attempt (run 46902984409, all five parts and `local-native`), and its notes say no screen test was rerun in any part. Its earlier head `eccfe42` (run 46817323015) failed in the ui-flows part on `JournalFlowTests.testLargestDynamicTypeCatalogAndLandscapeSettings`; [088](largest-text-command-scroll-088.md) records the cause and the test's fix, which `115a92f` holds. **`main`'s own check on `26f33c7` failed** (run 46948128834, first attempt, not rerun when this was written): its packages and harness parts never started, because no hosted Mac took them ("The job was not acquired by Runner of type hosted even after multiple attempts"), so GitHub cancelled both and `local-native` failed after them. Its scope, mini-app, ui-text and ui-flows parts passed with no rerun, and no test failed. Packages and harness have therefore run on this tree only in the pull request's check. A Mac and simulators only, and the simulator has no camera or microphone: no iPhone ran anything. |
 | Gates at the earlier pin `48c6afe` (history) | The pull request check of https://github.com/hcho22/Immersia/pull/73 passed at its head `1476d57`, whose tree is the same as `48c6afe`'s, on its first attempt (run 41211908461, all four parts and `local-native`), and no part's notes name a test that passed only through a rerun. `main`'s own check on `48c6afe` passed on its first attempt (run 41234532113: scope, packages, harness, ui-text and ui-flows, then `local-native`), and no part's notes name a test that passed only through a rerun. `main`'s own check on `f1ba6cc`, the documents of https://github.com/hcho22/Immersia/pull/74 after this pin, passed on its first attempt (run 41318623070), and no part's notes name a test that passed only through a rerun. A Mac and simulators only, and the simulator has no camera or microphone: no iPhone ran anything. |
 | Gates at the earlier pin `4410d45` (history) | The pull request check of https://github.com/hcho22/Immersia/pull/71 passed at its head `df3128a`, whose tree is the same as `4410d45`'s, on its first attempt (run 41139811340, all four parts and `local-native`); its harness part passed only through a rerun, which its notes excuse by two dropped touches, in `PopulatedWorkflowTests.testBlackAndWhite6x6PrintTakesChemicalToning` and `PopulatedWorkflowTests.testSixBySixDarkroomKeepsThePrintAreaAtEveryToolAtTheLargestSize` ([dropped-touch-059](dropped-touch-059.md)). https://github.com/hcho22/Immersia/pull/70 passed at its head `0416479`, whose tree is the same as `5bf5d77`'s, on its first attempt (run 41099134551); its earlier head `56b2b8e` (run 41085860304) had three parts cancelled at the 75-minute limit with no test failed, which [080](print-zoom-and-crop-box-080.md) records with the limit raised to 110 minutes, the captain's choice ("immerse limit 1"); `main`'s own check on `5bf5d77` passed on its first attempt (run 41120413318). https://github.com/hcho22/Immersia/pull/69 passed at its head `170e98d` on its first attempt (run 40981054290), whose tree differs from `ac371d7`'s only by the documents of https://github.com/hcho22/Immersia/pull/68; `main`'s own check on `ac371d7` passed on its first attempt (run 40997555064), its ui-flows part only through a rerun excused by a dropped touch in `CaptureSidewaysUITests.testInstantShootingScreenKeepsItsLayoutHeldSideways`, and on `0aeba02`, the documents of https://github.com/hcho22/Immersia/pull/68, passed (run 40997467544). `main`'s own check on `4410d45` passed on its first attempt (run 41149811265: scope, packages, harness, ui-text and ui-flows, then `local-native`), and no part's notes name a test that passed only through a rerun. A Mac and simulators only, and the simulator has no camera or microphone: no iPhone ran anything. |
 | Gates at the earlier pin `25fdec1` (history) | The pull request check of https://github.com/hcho22/Immersia/pull/66 passed at its head `9b3e825`, whose tree is the same as `25fdec1`'s, on its first attempt (run 40920731362, all four parts and `local-native`). https://github.com/hcho22/Immersia/pull/65 passed at its head `2c9dad8`, whose tree is the same as `edf8ca2`'s, on its first attempt (run 40807636356), and `main`'s own check on `edf8ca2` passed on its first attempt (run 40817738459). `main`'s own check on `25fdec1` passed on its first attempt (run 40942022224: scope, packages, harness, ui-text and ui-flows, then `local-native`), and no part's notes name a test that passed only through a rerun. A Mac and simulators only, and the simulator has no camera or microphone: no iPhone ran anything. |
@@ -2085,7 +2110,7 @@ Every capture develops, one after another in the order it was saved, and none is
 That is how to tell the switch's state without opening Settings: while it is on, those four Cameras' shooting screens show **Develop at once** with a hammer beside **Done**, from before the first capture, and with it off, as on the Instant at any time, nothing shows there.
 The roll itself stays sealed and develops exactly as before, and the Instant is unchanged.
 Release, TestFlight and App Store builds have none of it (`sh Scripts/verify-release-excludes-testing-unlock.sh`).
-The candidate, `26f33c7`, holds it, as did the pins of 2026-11-01, `48c6afe`, of 2026-10-30, `4410d45`, of 2026-10-29, `25fdec1`, and of 2026-10-28, `d5fd1af`.
+The candidate, `e154d71`, holds it, as did the pins of 2026-12-02, `26f33c7`, of 2026-11-01, `48c6afe`, of 2026-10-30, `4410d45`, of 2026-10-29, `25fdec1`, and of 2026-10-28, `d5fd1af`.
 A card over the viewfinder is a developed result shown before Development, which FR-04 rules out for the product, so **turn the switch off for every scenario outside P01 to P05**, and above all for L03 and L05, which watch that the viewfinder never previews the developed result; no **Develop at once** beside **Done** shows it is off.
 Run by hand on HC_iPhone13 with the [Debug testing unlock](#debug-testing-unlock) on, with the common steps of [Looks on a Real iPhone](#before-you-start).
 Each scenario reads **UNTESTED: physical execution deferred**.
@@ -2327,7 +2352,7 @@ completion stays withheld until every required check, decision and hardware gate
 is resolved and recorded. Actual publication needs separate release authority.
 ## 2026-10-26 phone-feedback acceptance
 
-These cases map one-to-one to the physical-iPhone rows in the amendment's section 5.4. Every case is **UNTESTED: physical execution deferred**. The candidate pinned on 2026-10-28, `d5fd1af`, was this change's merge, the candidates pinned on 2026-10-29, `25fdec1`, on 2026-10-30, `4410d45`, on 2026-11-01, `48c6afe`, and on 2026-12-02, `26f33c7`, hold it too, and the captain must authorize physical execution. Simulator screenshots and package results do not count as phone results. Use test Films and a non-private scene; preserve receipts without keeping private pictures, recordings, or audio.
+These cases map one-to-one to the physical-iPhone rows in the amendment's section 5.4. Every case is **UNTESTED: physical execution deferred**. The candidate pinned on 2026-10-28, `d5fd1af`, was this change's merge, the candidates pinned on 2026-10-29, `25fdec1`, on 2026-10-30, `4410d45`, on 2026-11-01, `48c6afe`, on 2026-12-02, `26f33c7`, and on 2026-12-04, `e154d71`, hold it too, and the captain must authorize physical execution. Simulator screenshots and package results do not count as phone results. Use test Films and a non-private scene; preserve receipts without keeping private pictures, recordings, or audio.
 
 | Case | Physical-only acceptance row | State |
 | --- | --- | --- |
@@ -2438,7 +2463,7 @@ Run only against the pinned candidate and only after the captain authorizes the 
 On 2026-10-28 the captain renamed the photo Roll Cameras' early-finish action from **Rewind & Develop Early** to **Finish & Develop Early**, because neither original rewinds its film at the end; the Movie Cameras keep **Stop & Develop Early**, the Instant still has no early end, and the rule is unchanged: the rest of the roll is wasted after the confirmation that names the exact number of exposures ([078](finish-and-develop-early-078.md), DEC-01 in part).
 He also gave the photo item the skip-to-end symbol (⏭, `forward.end`) in place of skip-back (⏮, `backward.end`), which the Movie's item keeps.
 The simulator holds the label and its symbol on the Disposable and the 6×6 at the default text size and at AX XXXL, and the Movie's label and symbol beside them (`FinishEarlyWorkflowTests`); only a phone shows how the menu reads and how VoiceOver says it.
-The candidate pinned on 2026-10-29, `25fdec1`, was this change's merge, and the candidates pinned on 2026-10-30, `4410d45`, on 2026-11-01, `48c6afe`, and on 2026-12-02, `26f33c7`, hold it too; the pin before them, `d5fd1af`, does not hold it (The Candidate, above).
+The candidate pinned on 2026-10-29, `25fdec1`, was this change's merge, and the candidates pinned on 2026-10-30, `4410d45`, on 2026-11-01, `48c6afe`, on 2026-12-02, `26f33c7`, and on 2026-12-04, `e154d71`, hold it too; the pin before them, `d5fd1af`, does not hold it (The Candidate, above).
 Run by hand on HC_iPhone13 with the [Debug testing unlock](#debug-testing-unlock) on and **Develop at once** off, with the common steps of [Looks on a Real iPhone](#before-you-start), on test Films that can be finished.
 Each scenario reads **UNTESTED: physical execution deferred**.
 
@@ -2486,7 +2511,7 @@ On 2026-10-28 a 16mm Film on **Color** with one clip of about 16 seconds, stoppe
 [079](development-stop-079.md) traces it to Development stopping when Immersia leaves the screen, as an auto-lock makes it do, with iOS taking the clip's video encoder at that moment, so the stop was reported as a failure and blamed on storage.
 The build now keeps the screen on while any Development runs, says when Development stopped because Immersia left the screen, names every other cause in its own words, and mentions storage only for a full iPhone.
 The simulator keeps an app's video encoder in the background and never locks by itself, so only a phone shows these.
-The candidates pinned on 2026-10-30, `4410d45`, on 2026-11-01, `48c6afe`, and on 2026-12-02, `26f33c7`, hold it; the pin before them, `25fdec1`, does not (The Candidate, above).
+The candidates pinned on 2026-10-30, `4410d45`, on 2026-11-01, `48c6afe`, on 2026-12-02, `26f33c7`, and on 2026-12-04, `e154d71`, hold it; the pin before them, `25fdec1`, does not (The Candidate, above).
 Run by hand on HC_iPhone13 with the [Debug testing unlock](#debug-testing-unlock) on and **Develop at once** off, with the common steps of [Looks on a Real iPhone](#before-you-start), and Immersia opened from the Home Screen so no debugger is attached.
 Before starting, write down **Settings > Display & Brightness > Auto-Lock** and leave it at 30 seconds, the default, unless a step says otherwise.
 Each scenario reads **UNTESTED: physical execution deferred**.
@@ -2613,7 +2638,7 @@ Print Zoom: in the full-screen photo view of every photo Camera, the Instant pri
 Adjust's crop box: corner and edge handles, a pinch or drag on the print under the box, the box re-centering after a handle is let go, a rule-of-thirds grid while anything moves, the shapes Original, Freeform, Square, 4:3 and 3:2 sideways or upright on the Disposable, a square box with no shapes on the 6×6, and a straighten dial from -45° to +45° in tenths; the Instant keeps quarter turns only.
 The Darkroom's controls band is 250 points tall where it was 330, so the print area is 80 points taller on every iPhone.
 The simulator holds the gestures' results, the shapes, the square 6×6, the Instant's turns, the dial's range and every earlier recipe's bytes (`PrintZoomWorkflowTests`, `DarkroomCropTests`); only a phone shows how they feel by hand, how sharp the furthest zoom is, and how the oldest supported iPhone keeps up.
-The candidates pinned on 2026-10-30, `4410d45`, on 2026-11-01, `48c6afe`, and on 2026-12-02, `26f33c7`, hold it; the pin before them, `25fdec1`, does not (The Candidate, above).
+The candidates pinned on 2026-10-30, `4410d45`, on 2026-11-01, `48c6afe`, on 2026-12-02, `26f33c7`, and on 2026-12-04, `e154d71`, hold it; the pin before them, `25fdec1`, does not (The Candidate, above).
 Run by hand on HC_iPhone13 with the [Debug testing unlock](#debug-testing-unlock) on and **Develop at once** off, with the common steps of [Looks on a Real iPhone](#before-you-start), on developed test prints of the Disposable, the 6×6 and the Instant, at least one of them photographed with fine detail such as text or leaves.
 Each scenario reads **UNTESTED: physical execution deferred**.
 
@@ -2810,7 +2835,7 @@ The build puts the Zoom Steps, the focus switch and the 6×6's Focus and Exposur
 Held sideways, the top bar stays above the Viewfinder area: Done and the count (such as "27" or "3:20") turn in place in its corners, and the Camera's name is hidden while VoiceOver still reads it with the whole count; in every hold Done keeps a little space between it and the Viewfinder area ([081](shooting-strip-081.md), FR-39 and FR-40 of the 2026-10-29 amendment).
 For a build holding this change these supersede H01's and H02's statements that the focus switch, the 6×6's rows and the Zoom Steps float over the bottom of the Viewfinder area and that the turned header runs down the area's side or scrolls across the screen; P01 points to U03 for the notice held sideways.
 The simulator measures the strip under the area on every Camera, over the area's bottom edge on the iPhone SE (3rd generation) and the same in every hold, and the top bar in both sideways holds (`CaptureSidewaysTests`, `CaptureSidewaysUITests`); only a phone shows how the strip sits under a thumb, how the 6×6's slider swap feels with a lens running, and how the turned pieces read in the hand.
-The candidate pinned on 2026-10-30, `4410d45`, was this change's merge, and the candidates pinned on 2026-11-01, `48c6afe`, and on 2026-12-02, `26f33c7`, hold it too; the pin before them, `25fdec1`, does not hold it (The Candidate, above).
+The candidate pinned on 2026-10-30, `4410d45`, was this change's merge, and the candidates pinned on 2026-11-01, `48c6afe`, on 2026-12-02, `26f33c7`, and on 2026-12-04, `e154d71`, hold it too; the pin before them, `25fdec1`, does not hold it (The Candidate, above).
 Run by hand on HC_iPhone13 with the [Debug testing unlock](#debug-testing-unlock) on, with the common steps of [Looks on a Real iPhone](#before-you-start), **Portrait Orientation Lock** off in Control Center, and one test Film of each of the five Cameras.
 Each scenario reads **UNTESTED: physical execution deferred**.
 
@@ -2897,7 +2922,7 @@ The choice stays as set while the camera stops and starts again around each prin
 The same day he asked for a developed flash look on the Instant too ("add harsh flash look for instant too", then "real flash - brighter subject"): on an Instant Film loaded with this build, a print the flash lit develops with the subject in the middle lit clearly brighter, close to blowing out on a near face, and the background falling away dark, the white card unchanged; an Instant Film loaded before keeps its treatment version and develops its flash-lit prints with no flash look.
 The common steps and H01 name the Instant's flash button beside the Disposable's.
 The simulator holds the switch's place and the note on lenses with and without flash, that an exposure asks for flash only when the switch is on and the lens has it, that the choice outlasts a print's stop and restart and ends with a lens switch or another Film, and that a print whose capture records the flash fired develops with the flash look in version 5, with the card unchanged, and with none in version 4 (`CaptureControllerIntegrationTests`, `CaptureBehaviorTests`, `FilmLookTests`, `InstantVersionTests`, `TreatmentVersionDevelopmentTests`); the simulator has no camera, so only a phone shows the flash firing and the print it lights.
-The candidate pinned on 2026-11-01, `48c6afe`, was this change's merge, and the candidate pinned on 2026-12-02, `26f33c7`, holds it too; the pin before them, `4410d45`, does not hold it (The Candidate, above).
+The candidate pinned on 2026-11-01, `48c6afe`, was this change's merge, and the candidates pinned on 2026-12-02, `26f33c7`, and on 2026-12-04, `e154d71`, hold it too; the pin before them, `4410d45`, does not hold it (The Candidate, above).
 Run by hand on HC_iPhone13 with the [Debug testing unlock](#debug-testing-unlock) on, with the common steps of [Looks on a Real iPhone](#before-you-start), on a test Instant Film loaded with the candidate, with at least seven exposures left, in a room dim enough that a flash shows: E01 to E03 take six exposures (three in E01, one in E02 and two in E03), and the seventh keeps the pack open, so the camera can still open again after E03 step 2.
 Each scenario reads **UNTESTED: physical execution deferred**.
 
@@ -2976,7 +3001,7 @@ The flash button's state after each step.
 On 2026-11-21 the captain chose the app icon, "Tilted Spread": an open journal seen from above whose two pages are two frames on one film strip, tilted and running off every edge, in the paper palette ("lets go with tilted spread. i like this color vs orbits cream"), and asked for it now, ahead of the public name ("yes replace it, add it now").
 The build gives Immersia that icon, where it had none, in its default, dark and tinted appearances, with no lettering ([083](app-icon-083.md)).
 The simulator shows the icon on the home screen in the Default, Dark and Tinted styles ([083](app-icon-083.md), "What the simulator showed"); only a phone shows how it reads on a real display, at arm's length, and in the Clear style, which iOS makes from the default icon.
-The candidate, `26f33c7`, is the first pin that holds it (The Candidate, above).
+The candidate pinned on 2026-12-02, `26f33c7`, was the first pin that holds it, and the candidate, `e154d71`, holds it too (The Candidate, above).
 Run by hand on HC_iPhone13 with the candidate installed.
 The scenario reads **UNTESTED: physical execution deferred**.
 
@@ -3031,7 +3056,7 @@ The captain runs them; an agent needs its own scope for every step, the deletion
 **Prepare the services, for N03 and N06 to N08 only.**
 
 1. On the Mac, run the setup wizard, `bash Scripts/setup-v2-services.sh`, from the repository's root to its end; it redoes the stages the rename changed and ends with a check ([SETUP](../../Backend/SETUP.md), steps 1 to 7).
-2. Build `26f33c7` in Debug with the `App/Immersia/Config/Server.local.xcconfig` it wrote: scheme **Immersia** on the Host's iPhone, **ImmersiaWithClip** where a step says so.
+2. Build `e154d71` in Debug with the `App/Immersia/Config/Server.local.xcconfig` it wrote: scheme **Immersia** on the Host's iPhone, **ImmersiaWithClip** where a step says so.
 3. Have a second iPhone on iOS 26 (G1) with neither app installed, with Developer Mode on.
 
 In every scenario, "Immerse" on a screen, in a message, in a file's name or on a page is a failure, apart from an event title or note somebody typed and old pictures in Photos.
@@ -3041,7 +3066,7 @@ In every scenario, "Immerse" on a screen, in a message, in a file's name or on a
 **Steps.**
 
 1. Finish the iPhone's preparation above, then search the iPhone for Immerse.
-2. Build and run `26f33c7` with scheme **Immersia**, as "Xcode Build and Run" says.
+2. Build and run `e154d71` with scheme **Immersia**, as "Xcode Build and Run" says.
 3. Look at the Film Journal and, in Xcode, at the app's bundle identifier.
 
 **Expect.**
@@ -3127,7 +3152,7 @@ A fresh install says the Trial is used, a step stops or loses a photo, a second 
 
 **Steps.**
 
-1. On the Host's iPhone tap Start a Film, then **Host a Group Film**, and sign in with Google, so that sign-in returns through the new bundle identifier.
+1. On the Host's iPhone tap Start a Film, then **Host a Group Film**, confirm a birth month and year of 16 or over, and sign in with Google, so that sign-in returns through the new bundle identifier.
 2. Load a Disposable Group Film that is open now, and send its link to G1 in Messages.
 3. Install the app on G1 from Xcode with scheme **Immersia**, then tap the link.
 4. Type a name, tap **Take a Roll**, and take one picture.
@@ -3183,7 +3208,8 @@ The date, the commit, the iPhone and its iOS version, a screenshot, and PASS, FA
 
 These are the proofs the [v2 PRD](../../2026-09-29-film-camera-experience-v1/2026-11-22-film-camera-experience-v2-prd.md)'s Stage 1 ends with (section 12): sign-up, a second iPhone, eight days signed in, Delete Account, a picture-sized upload that cannot be read without a grant, a push from Convex, and every v1 personal Film action with the network off.
 They are v2's, not v1's: the v1 candidate above needs none of them, and a build without the server configuration file is exactly the v1 app.
-The software and what it showed against local stand-ins are in [084](v2-stage1-backend-084.md); compile-only or simulator evidence is not a pass, so **Stage 1 is not proved until V01 to V08 pass**.
+The software and what it showed against local stand-ins are in [084](v2-stage1-backend-084.md); compile-only or simulator evidence is not a pass, so **Stage 1 is not proved until V01 to V10 pass**.
+V09 and V10 check the age rules of https://github.com/hcho22/Immersia/pull/90 (V2-FR-03 in v2 PRD 1.3).
 Each scenario reads **UNTESTED: physical execution deferred, no real service provisioned**.
 
 **Before you start.**
@@ -3192,6 +3218,13 @@ Each scenario reads **UNTESTED: physical execution deferred, no real service pro
 2. On the Mac, fill in `App/Immersia/Config/Server.local.xcconfig` (SETUP.md step 7) and build the **Debug** configuration of a commit that holds this change to two iPhones on iOS 26: HC_iPhone13 and a second iPhone.
 3. Keep the Convex dashboard (Data and Logs), Clerk's dashboard (Users) and Cloudflare's R2 bucket view open on the Mac.
 4. Write down, for each scenario, the date, the build's commit, each iPhone's model and iOS version, and what each dashboard showed.
+
+**The age question before every sign-in.**
+Every way to sign in, **Host a Group Film** and the Rolls sheet alike, asks the age first ("Hosting needs an Account"), until there is an Account on the iPhone.
+Accounts are for people 16 or over: a birth month and year counts from the month after the sixteenth birthday month.
+When the Account leaves the iPhone, by **Sign Out**, **Delete Account** or a session that ends, whoever signs in next is asked again.
+Wherever a step in the V, S, J, K or N scenarios says to sign in, answer with a birth month and year of 16 or over first, unless the step says otherwise.
+An under-16 answer blocks sign-in and Account creation on that iPhone for a day; deleting and reinstalling the app ends the block.
 
 ### V01 - Signing up behind the age confirmation, with each method
 
@@ -3202,13 +3235,14 @@ Each scenario reads **UNTESTED: physical execution deferred, no real service pro
 3. Go back and tap **Host a Group Film** again.
 4. Delete and reinstall the app (or wait a day), then confirm a birth month and year of 16 or over (last month, 16 years ago, is the youngest accepted).
 5. Sign in with Apple; then delete that Account (V06) and repeat steps 4 and 5 with Google, and then with email and the code Clerk sends.
-6. Sign in with Apple, sign out, then sign in with Google using the same verified email address.
+6. Sign in with Apple, sign out in Settings, then tap **Host a Group Film** again, confirm 16 or over once more, and sign in with Google using the same verified email address.
 
 **Expect.**
 
-- Step 2 shows "You can't sign in yet"; Clerk's dashboard shows no new user and Convex's `accounts` table no new row; step 3 shows the same screen.
+- Step 2 shows "You can't sign in yet"; Clerk's dashboard shows no new user and Convex's `accounts` table no new row; step 3 shows the same screen, with no age question and no sign-in method, for a day from step 2.
 - Each method ends at Load a Group Film (Stage 2; Settings shows "Signed in as" the person's name), with one Clerk user and one `accounts` row whose `ageConfirmation` is `birthMonthAndYear` (or `declaredAgeRange` where iOS asked for an age range) and whose `ageConfirmedAt` is the moment of sign-up.
 - Sign in with Apple is offered above Google.
+- In step 6, after the sign-out, **Host a Group Film** asks "When were you born?" before any sign-in method.
 - Step 6 reaches the same Clerk user and the same `accounts` row (Clerk's automatic account linking).
 
 **It fails if.**
@@ -3241,7 +3275,7 @@ A second Account is made, or either iPhone is signed out by the other.
 
 **Expect.**
 
-- On Clerk's free plan, which the captain chose on 2026-11-23 (seven days fixed): step 4 asks for sign-in again, signing in returns to the same Account, and nothing about the Host's event changed. That is the known gap 084 states (V2-FR-08 and M-4 not met for events past seven days), not a failure of this check.
+- On Clerk's free plan, which the captain chose on 2026-11-23 (seven days fixed): step 4 asks for the age and then sign-in again, signing in returns to the same Account, and nothing about the Host's event changed. That is the known gap 084 states (V2-FR-08 and M-4 not met for events past seven days), not a failure of this check.
 - With a native session lifetime set past eight days (Clerk Pro, or a development instance): no sign-in prompt at any step, and the server accepts the request in step 4.
 - Airplane Mode never signs anyone out (step 3 still shows Load a Group Film, and Settings "Signed in as").
 
@@ -3302,14 +3336,14 @@ If Convex's Node runtime cannot open the HTTP/2 connection, the PRD's fallback i
 1. With the Host from V04 and V05 signed in, holding a stored picture in the proof event and a push token, note the Account's rows in Convex (`accounts`, `memberships`, `pictures`, `pushTokens`) and the R2 object.
 2. On HC_iPhone13, open Settings and tap **Delete Account**, read the confirmation, and tap **Delete Account**.
 3. Within one minute, look at Clerk's Users, Convex's tables and the R2 bucket, and request the picture's last read address.
-4. Check that Settings no longer shows **Delete Account**, then sign in again with the same method.
+4. Check that Settings no longer shows **Delete Account**, then tap **Host a Group Film**, confirm 16 or over, and sign in again with the same method.
 5. Check that every personal Film on the iPhone is unchanged.
 
 **Expect.**
 
 - The confirmation says what is removed, that Rolls are lost, that saved copies cannot be recalled, that an Apple subscription bills until cancelled, and that personal Films stay.
 - Within a minute: the Clerk user is gone; no `accounts` row and no row naming the Account remain; the picture's row keeps only its exposure number (`removed`); the push token is gone; the R2 object is gone and its address answers 404; the proof event has no Host and is otherwise unchanged.
-- Step 4 makes a new, empty Account.
+- Step 4 asks "When were you born?" before any sign-in method, and makes a new, empty Account.
 
 **It fails if.**
 Any record naming the person survives, the object can still be read, or a personal Film changed.
@@ -3339,6 +3373,58 @@ iOS's age range sheet (or no sheet, where sharing is automatic) answers instead 
 
 **What is a finding and not a failure.**
 Without such an Apple Account the check cannot run; write that down, and the birth month and year path of V01 stands.
+
+### V09 - An under-16 answer signs out a sign-in that has no Account, also offline
+
+An Account is made only after Clerk's sign-in, so for a moment a person can be signed in with Clerk and have no Account, and an unreachable server leaves them there.
+An under-16 answer then ends that Clerk session; without a network the sign-out can fail, and the app tries it again at its next refresh: opening **Host a Group Film**, opening Settings or launching the app.
+
+**Steps.**
+
+1. On the second iPhone, with the app newly installed and nobody signed in, pause the Convex deployment in its dashboard (Settings, Pause Deployment), so the server cannot answer.
+2. Tap **Start a Film**, then **Host a Group Film**, confirm a birth month and year of 16 or over, and sign in with email and the code Clerk sends.
+3. Go back to the Film Journal, force-quit and reopen the app, then tap **Start a Film** and **Host a Group Film** again.
+4. Enter a birth month and a year that make you 15 and tap **Continue**; then open Settings, and look at the user's sessions in Clerk's dashboard.
+5. Delete and reinstall the app, and repeat steps 2 and 3 with another email address.
+6. Turn on Airplane Mode and repeat step 4, then go back and tap **Host a Group Film** again.
+7. Turn Airplane Mode off and resume the deployment, then tap **Host a Group Film** again, open Settings, and look at the second user's sessions in Clerk's dashboard.
+8. Tap **Host a Group Film** once more within the day; then delete and reinstall the app, confirm 16 or over, and sign in with the second email address.
+
+**Expect.**
+
+- Step 2 makes a Clerk user with an active session and no `accounts` row; in step 3, **Host a Group Film** asks the age again.
+- Step 4 shows "You can't sign in yet"; Settings no longer shows the Account section, and the user's session in Clerk's dashboard has ended, while the user is still listed.
+- Step 6 shows "You can't sign in yet" both times, wherever the sign-out stands while the iPhone is offline.
+- By the end of step 7 the second user's session has ended, Settings shows no Account section, and **Host a Group Film** still shows "You can't sign in yet".
+- Step 8 shows "You can't sign in yet" again; after the reinstall, the sign-in makes one `accounts` row and reaches Load a Group Film.
+- Convex's `accounts` table gains no row before step 8.
+
+**It fails if.**
+A Clerk session outlives an under-16 answer once the iPhone is back online, an `accounts` row is made for a person who answered under 16, or the age question or a sign-in method shows within the day after that answer.
+
+**Write down.**
+Screenshots of Settings and of each screen after the answers, the Clerk user ids and their sessions in Clerk's dashboard at steps 4 and 7, and the `accounts` rows.
+
+### V10 - The age screens at the largest text size
+
+**Steps.**
+
+1. On HC_iPhone13, signed out, set the largest text size (Settings, Accessibility, Display & Text Size, Larger Text, with Larger Accessibility Sizes on).
+2. Tap **Start a Film**, then **Host a Group Film**, and scroll through "Hosting needs an Account".
+3. Choose a month and type a year that make you 15, and tap **Continue**.
+4. Scroll "You can't sign in yet" to **Back** and tap it.
+5. Turn VoiceOver on and repeat steps 2 to 4 after deleting and reinstalling the app.
+6. Set the default text size again.
+
+**Expect.**
+At the largest size the month and the year sit one above the other, each whole, with no month's name broken; every line can be read and **Continue** can be reached by scrolling; "You can't sign in yet" scrolls to **Back**, and nothing on either screen is cut off or covered; VoiceOver reads each control by its name ("Birth year" for the year).
+At the default size the month and the year sit side by side and "You can't sign in yet" sits in the middle of the screen without scrolling.
+
+**It fails if.**
+Any text is clipped or overlaps, a month's name breaks inside a word, **Continue** or **Back** cannot be reached, or VoiceOver skips a control.
+
+**Write down.**
+Screenshots of both screens at the largest and default sizes.
 
 ## v2 Stage 2: Group Films on Real iPhones and the Real Services
 
@@ -3752,7 +3838,7 @@ None of the scenarios below can run until it is made and App Store Connect's pro
 5. On P1, sign out, tap a pack, and see what is asked.
 
 **Expect.**
-The balance grows by exactly the pack's Rolls within a minute, and the history shows "Bought"; the dashboard holds one purchase and one credit for it however often the app opened; P2 shows the same balance and history; a signed-out tap asks for sign-in and opens no App Store sheet.
+The balance grows by exactly the pack's Rolls within a minute, and the history shows "Bought"; the dashboard holds one purchase and one credit for it however often the app opened; P2 shows the same balance and history; a signed-out tap asks the age, then for sign-in, and opens no App Store sheet.
 
 **It fails if.**
 The Rolls are credited twice or not at all, P2 shows another balance, or a signed-out person reaches Apple's sheet.
@@ -3853,7 +3939,7 @@ Subscriber Rolls arrive before Apple's confirmation, more than once, or are take
 
 1. After K07, on P2 with the same sandbox SB2 (the same subscription), sign in as A3 and open Rolls.
 2. Read what the app says and the dashboard.
-3. On P1, delete A2 from Settings; then sign in as a new Account A4 with SB2 still subscribed, and open Rolls.
+3. On P1, delete A2 from Settings; then, asked the age again, sign in as a new Account A4 with SB2 still subscribed, and open Rolls.
 
 **Expect.**
 A3 gets no subscriber Rolls and is told the subscription's free Rolls went to another Immersia Account, without naming it, and that support can move them; after Delete Account the subscription's row stays with no Account on it and A4 gets none, which is the build's reading of V2-FR-05 with V2-FR-62 and V2-FR-63 (087, "A reading for the captain").
