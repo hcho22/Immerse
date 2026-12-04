@@ -249,6 +249,19 @@ final class HostingSession {
     }
 }
 
+/// A decline is kept for a day, so going back does not simply offer the question again (the FTC's advice on age
+/// screens). Nothing about the person is kept with it.
+enum AgeDecline {
+    private static let key = "ImmersiaAgeDeclinedAt"
+
+    static func record(defaults: UserDefaults, now: Date = .now) { defaults.set(now, forKey: key) }
+
+    static func isRecent(defaults: UserDefaults, now: Date = .now) -> Bool {
+        guard let at = defaults.object(forKey: key) as? Date else { return false }
+        return now.timeIntervalSince(at) < 24 * 60 * 60
+    }
+}
+
 /// What a sign-in method can say went wrong, in the person's words.
 struct HostSignInError: Error {
     let words: String

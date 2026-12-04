@@ -83,19 +83,6 @@ struct AgeCheck {
     }
 }
 
-/// A decline is kept for a day, so going back does not simply offer the question again (the FTC's advice on age
-/// screens). Nothing about the person is kept with it.
-enum AgeDecline {
-    private static let key = "ImmersiaAgeDeclinedAt"
-
-    static func record(defaults: UserDefaults, now: Date = .now) { defaults.set(now, forKey: key) }
-
-    static func isRecent(defaults: UserDefaults, now: Date = .now) -> Bool {
-        guard let at = defaults.object(forKey: key) as? Date else { return false }
-        return now.timeIntervalSince(at) < 24 * 60 * 60
-    }
-}
-
 /// The age 16-or-over confirmation (V2-FR-03, open check OC-9). Where iOS says the person is in a region whose law
 /// requires an age check (iOS 26.2's `isEligibleForAgeFeatures`), Apple's Declared Age Range answers with a gate at 16.
 /// Everywhere else, or when the person does not share an age range, they give their birth month and year, which stay on
