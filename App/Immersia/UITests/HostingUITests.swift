@@ -1,7 +1,7 @@
 import XCTest
 
 /// Hosting's way in (v2 Stage 1; V2-FR-01 to V2-FR-05): a build with no server shows nothing of it; with one, Group Film
-/// under Start a Film is the only place that asks a signed-out person to sign in, behind the age 13-or-over
+/// under Start a Film is the only place that asks a signed-out person to sign in, behind the age 16-or-over
 /// confirmation; and Delete Account is two taps from the Journal's Settings. A Debug launch argument stands a stand-in
 /// server and sign-in in for Clerk and Convex (`DebugHosting.swift`), so no real service is reached; signing in with the
 /// real services is a manual check (`Evidence/NativeApp/manual-validation.md`, section V).
@@ -50,7 +50,7 @@ final class HostingUITests: ScreenTestCase {
         XCTAssertFalse(app.staticTexts["Sign in to host"].exists)
     }
 
-    func testAPersonUnder13IsNotSignedUpAndStaysSignedOut() throws {
+    func testAPersonUnder16IsNotSignedUpAndStaysSignedOut() throws {
         let app = app(hosting: "signedOut")
         app.launch()
         openCameraCatalog(app)
@@ -58,11 +58,15 @@ final class HostingUITests: ScreenTestCase {
         XCTAssertTrue(app.staticTexts["Hosting needs an Account"].exists(within: 10))
         let continueButton = app.buttons["age-continue"]
         XCTAssertFalse(continueButton.isEnabled, "No answer is chosen for the person")
-        choose(month: "January", year: String(Calendar.current.component(.year, from: .now) - 10), app)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Accounts are for people 16 or over'")).firstMatch.exists)
+        // Fifteen whatever the month is.
+        choose(month: "January", year: String(Calendar.current.component(.year, from: .now) - 15), app)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'you are 16 or over'")).firstMatch.exists)
         keep(app, "Hosting-age")
         try audit(app, name: "Hosting-age", for: JournalFlowTests.auditTypes)
         continueButton.tap()
         XCTAssertTrue(app.staticTexts["You can't sign in yet"].exists(within: 5))
+        XCTAssertTrue(app.staticTexts["Accounts are for people 16 or over. You can still join Group Films as a guest, and every personal Film works as before."].exists)
         keep(app, "Hosting-too-young")
         app.buttons["too-young-back"].tap()
         XCTAssertTrue(app.navigationBars["Choose a Camera"].waitForExistence(timeout: 5))
@@ -76,13 +80,41 @@ final class HostingUITests: ScreenTestCase {
         XCTAssertFalse(app.buttons["sign-out"].exists, "Nobody was signed in")
     }
 
+    /// At the largest text size every word and button of the age screen and the decline can still be reached.
+    func testTheAgeScreensAtTheLargestTextSize() {
+        let app = app(hosting: "signedOut")
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch()
+        openCameraCatalog(app)
+        tapWhole(app, app.buttons["group-film"])
+        XCTAssertTrue(app.staticTexts["Hosting needs an Account"].exists(within: 10))
+        XCTAssertTrue(app.buttons["age-continue"].exists(within: 10), "Apple is asked for at most three seconds")
+        keep(app, "Hosting-age-largest-text")
+        scrollUpUntilWhole(app, app.buttons["birth-month"])
+        choose(month: "January", year: String(Calendar.current.component(.year, from: .now) - 15), app)
+        keep(app, "Hosting-age-largest-text-fields")
+        let continueButton = app.buttons["age-continue"]
+        scrollUp(app, by: 100) { continueButton.frame.maxY <= app.keyboards.firstMatch.frame.minY }
+        keep(app, "Hosting-age-largest-text-answered")
+        XCTAssertLessThanOrEqual(continueButton.frame.maxY, app.keyboards.firstMatch.frame.minY, "Continue clears the keyboard")
+        continueButton.tap()
+        XCTAssertTrue(app.staticTexts["You can't sign in yet"].exists(within: 5))
+        keep(app, "Hosting-too-young-largest-text")
+        let back = app.buttons["too-young-back"]
+        scrollUpUntilWhole(app, back)
+        keep(app, "Hosting-too-young-largest-text-back")
+        tapWhole(app, back)
+        XCTAssertTrue(app.navigationBars["Choose a Camera"].waitForExistence(timeout: 5))
+    }
+
     func testSigningInMakesTheAccountAndDeleteAccountIsTwoTapsFromSettings() throws {
         let app = app(hosting: "signedOut")
         app.launch()
         openCameraCatalog(app)
         tapWhole(app, app.buttons["group-film"])
         XCTAssertTrue(app.staticTexts["Hosting needs an Account"].exists(within: 10))
-        choose(month: "March", year: "2000", app)
+        // Sixteen or seventeen whatever the month is.
+        choose(month: "December", year: String(Calendar.current.component(.year, from: .now) - 17), app)
         app.buttons["age-continue"].tap()
         XCTAssertTrue(app.staticTexts["Sign in to host"].exists(within: 5))
         XCTAssertTrue(app.buttons["sign-in-apple"].exists, "Sign in with Apple is offered")

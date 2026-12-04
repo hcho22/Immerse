@@ -3198,9 +3198,9 @@ Each scenario reads **UNTESTED: physical execution deferred, no real service pro
 **Steps.**
 
 1. On HC_iPhone13, tap **Start a Film**, then **Host a Group Film**.
-2. On "Hosting needs an Account", check that nothing is chosen, enter a birth month and a year that make you under 13, and tap **Continue**.
+2. On "Hosting needs an Account", check that nothing is chosen, enter a birth month and a year that make you 15 (this month, 16 years ago, also counts as 15), and tap **Continue**.
 3. Go back and tap **Host a Group Film** again.
-4. Delete and reinstall the app (or wait a day), then confirm a birth month and year of 13 or over.
+4. Delete and reinstall the app (or wait a day), then confirm a birth month and year of 16 or over (last month, 16 years ago, is the youngest accepted).
 5. Sign in with Apple; then delete that Account (V06) and repeat steps 4 and 5 with Google, and then with email and the code Clerk sends.
 6. Sign in with Apple, sign out, then sign in with Google using the same verified email address.
 
@@ -3335,7 +3335,7 @@ Any personal Film action waits, fails or asks for sign-in with the network off.
 1. If an Apple Account in a region where iOS requires age checks is available (iOS 26.2 or later), sign in to it on the second iPhone and open **Host a Group Film**.
 
 **Expect.**
-iOS's age range sheet (or no sheet, where sharing is automatic) answers instead of the birth month and year; 13 or over continues to sign-in with `ageConfirmation` `declaredAgeRange`, under 13 shows "You can't sign in yet".
+iOS's age range sheet (or no sheet, where sharing is automatic) answers instead of the birth month and year; 16 or over continues to sign-in with `ageConfirmation` `declaredAgeRange`, under 16 shows "You can't sign in yet".
 
 **What is a finding and not a failure.**
 Without such an Apple Account the check cannot run; write that down, and the birth month and year path of V01 stands.

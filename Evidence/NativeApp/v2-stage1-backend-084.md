@@ -165,6 +165,8 @@ Manual check V03 is the eight-day procedure.
 
 **Reading: a neutral age screen, the person's birth month and year, everywhere; Apple's Declared Age Range with a gate at 13 where iOS says the region's law requires it.**
 
+The age in this record is superseded: it has been 16, not 13, since 2026-12-03 (V2-FR-03 in the [v2 PRD](../../2026-09-29-film-camera-experience-v1/2026-11-22-film-camera-experience-v2-prd.md)); the way of confirming it is unchanged.
+
 Sources, read on 2026-11-23:
 
 - Apple's guide to the Declared Age Range API (https://developer.apple.com/documentation/declaredagerange/requesting-people-share-their-age-range-with-your-app): `requestAgeRange(ageGates:)` from iOS 26.0; "the system presents a sheet that describes the data you're requesting and asks people to grant permission to share their age range"; "In some regulated regions, the system automatically provides the person's age range" and "they can't decline sharing"; `declinedSharing` comes back only in a nonregulated region; `isEligibleForAgeFeatures` (iOS 26.2) says whether the person is in such a region. The entitlement is `com.apple.developer.declared-age-range`.

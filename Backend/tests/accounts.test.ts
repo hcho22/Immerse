@@ -1,5 +1,5 @@
 // Accounts and the age confirmation (V2-FR-01, V2-FR-03): every server operation that needs an Account refuses a
-// request without a valid Clerk session, and no Account exists without the age 13-or-over confirmation.
+// request without a valid Clerk session, and no Account exists without the age 16-or-over confirmation.
 import { describe, expect, test } from "vitest";
 import { api } from "../convex/_generated/api";
 import { newBackend, newEvent, newHost, readAddresses, refusalCode, signedIn } from "./support/convex";

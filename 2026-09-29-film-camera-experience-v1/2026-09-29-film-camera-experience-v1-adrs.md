@@ -1,6 +1,6 @@
 # Film Camera Experience — V1 Architecture Decision Records
 
-**Collection date:** September 29, 2026 · **Version:** 2.1 (ADR 0035 and its reconciliation note added December 1, 2026; ADRs 0025 to 0033 and their reconciliation notes added November 22, 2026 with the v2 PRD, and ADR 0034 and its reconciliation note the same day with its version 1.1; ADR 0024 and its reconciliation note added October 29, 2026; ADRs 0018 to 0023 and their reconciliation notes added October 26, 2026; ADR 0017 and its reconciliation note added October 16, 2026; ADR 0016 and its reconciliation note added October 10, 2026 and extended through October 13, 2026; version 2.0 added ADRs 0013 to 0015 and their reconciliation notes on October 6, 2026; version 1.2 added ADR 0012 on September 30, 2026)\
+**Collection date:** September 29, 2026 · **Version:** 2.1 (ADR 0028's reconciliation note amended December 3, 2026; ADR 0035 and its reconciliation note added December 1, 2026; ADRs 0025 to 0033 and their reconciliation notes added November 22, 2026 with the v2 PRD, and ADR 0034 and its reconciliation note the same day with its version 1.1; ADR 0024 and its reconciliation note added October 29, 2026; ADRs 0018 to 0023 and their reconciliation notes added October 26, 2026; ADR 0017 and its reconciliation note added October 16, 2026; ADR 0016 and its reconciliation note added October 10, 2026 and extended through October 13, 2026; version 2.0 added ADRs 0013 to 0015 and their reconciliation notes on October 6, 2026; version 1.2 added ADR 0012 on September 30, 2026)\
 **Status:** Existing recorded decisions, collected for local download.  
 **Companion:** [Detailed PRD, version 2.1](2026-10-06-film-camera-experience-v1-prd-version-2.0.md) · [PRD amendment of 2026-10-26](2026-10-26-film-camera-experience-v1-prd-phone-feedback.md) · [PRD amendment of 2026-10-29](2026-10-29-film-camera-experience-v1-prd-phone-feedback.md) · [v2 PRD, version 1.1](2026-11-22-film-camera-experience-v2-prd.md) · [Task tracker](2026-09-29-film-camera-experience-v1-task-tracker.md)
 
@@ -158,7 +158,7 @@ Who answers the support address, and how fast, stays open in the v2 PRD.
 | 0025 | Applies to v2: Group Films are photo events with the Disposable, the 6×6 or the Instant, each guest taking one Roll, at most 200 Rolls and 7 days, capture only. Supersedes ADR 0004 and ADR 0007's Group part. Added on 2026-11-22. A Host who shoots takes one Roll like any guest (ADR 0034). |
 | 0026 | Applies to v2: anyone signed in can host, paying once per event in Rolls bought through in-app purchase, a Roll used only when a guest takes it, free Rolls for everyone and more for subscribers. Supersedes ADR 0005 and parts of ADR 0006. Added on 2026-11-22. Narrowed by ADR 0034: free Rolls, both amounts, are given once per Account. |
 | 0027 | Applies to v2: guests join by one lasting link or QR code in a no-install mini-app or the full app; the Host pauses or replaces the code; iOS 26 stays. Supersedes the installed-app rule. Added on 2026-11-22. |
-| 0028 | Applies to v2: only the Host signs in, with Apple, Google or email through Clerk, at 13 or over; guests may sign in later; personal Films and the per-iPhone Trial need no Account. Supersedes part of ADR 0003. Added on 2026-11-22. |
+| 0028 | Applies to v2: only the Host signs in, with Apple, Google or email through Clerk, at 16 or over (13 until 2026-12-03); guests may sign in later; personal Films and the per-iPhone Trial need no Account. Supersedes part of ADR 0003. Added on 2026-11-22. |
 | 0029 | Applies to v2: the reveal is automatic at the End Time or up to 24 hours after, with no Private Review or release by hand; everyone who joined sees every picture; guests withdraw their own; one alert. Supersedes parts of ADRs 0001, 0006 and 0010 and the parked closure and Release rules. Added on 2026-11-22. Narrowed by ADR 0034: the 7 days count from a later Start Time where set, ending early reveals at once, and a removed guest's pictures go with them. |
 | 0030 | Applies to v2: pictures develop on the phone that took them, only finished pictures upload, sealed until the reveal, originals never leave the phone, no render worker. Added on 2026-11-22. |
 | 0031 | Applies to v2: the Host may delete a whole event after a warning; deleting an Account removes the person's pictures everywhere; a deleted Host's events still reveal. Supersedes ADR 0009's Group part and ADR 0011. Added on 2026-11-22. |
@@ -1041,6 +1041,13 @@ Decided by the captain on 2026-11-21 and 2026-11-22 (v2 PRD, version 1.0).
 
 Interpret the ADR with the v2 PRD, V2-FR-01 to V2-FR-08.
 The tasks IDN-01 to IDN-05 and TRI-05 to TRI-10 stay in the tracker's Deferred to v2 section as history; the Account-scoped Trial does not return.
+
+**Amended on 2026-12-03: age 16 or over.**
+The captain raised the age for Accounts from 13 to 16 ("immersia - make accounts 16+"), so the ADR's "Hosting and signing in require age 13 or over" now reads 16 or over; its text stays as written.
+[Clerk's terms](https://clerk.com/legal/standard-terms) bar storing personal information of an end user under 16 without evidence of verifiable parental consent, and Immersia let a person make an Account at 13 with no parental consent step.
+Guests and personal Films still need no Account and no age.
+People of 13 to 15 can no longer host; they can still join events as guests and use personal Films.
+The app had not launched; test Accounts of anyone under 16 are the captain's to delete.
 
 ---
 

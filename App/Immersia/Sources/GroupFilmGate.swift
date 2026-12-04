@@ -10,7 +10,7 @@ extension EnvironmentValues {
 }
 
 /// Group Film under Start a Film (V2-FR-02, V2-FR-10): the one place that asks a signed-out person to sign in: the age
-/// 13-or-over confirmation, then Sign in with Apple, Google or email through Clerk, then the Account, then Load Film.
+/// 16-or-over confirmation, then Sign in with Apple, Google or email through Clerk, then the Account, then Load Film.
 struct GroupFilmEntry: View {
     var body: some View {
         NavigationLink { GroupFilmGate() } label: {
@@ -25,8 +25,7 @@ struct GroupFilmEntry: View {
 /// before anything is bought (V2-FR-60). It shows the sign-in steps until there is an Account, then its content.
 struct GroupFilmGate<SignedIn: View>: View {
     @Environment(\.hosting) private var hosting
-    @State private var confirmation: AgeConfirmationMethod?
-    @State private var tooYoung = false
+    @State private var ageCheck = AgeCheck()
     let title: String
     @ViewBuilder let signedIn: () -> SignedIn
 
@@ -38,50 +37,56 @@ struct GroupFilmGate<SignedIn: View>: View {
     var body: some View {
         Group {
             if let hosting {
-                switch hosting.phase {
-                case .signedIn:
-                    signedIn()
-                case .needsAccount:
-                    if tooYoung { TooYoungView() }
-                    else if let confirmation { CreatingAccount(confirmation: confirmation) }
-                    else { AgeConfirmationView(confirmed: { confirmation = $0 }, declined: decline) }
-                case .signedOut:
-                    if tooYoung { TooYoungView() }
-                    else if let confirmation { SignInMethodsView(confirmation: confirmation) }
-                    else { AgeConfirmationView(confirmed: { confirmation = $0 }, declined: decline) }
+                switch ageCheck.step(for: hosting.phase) {
+                case .signedIn: signedIn()
+                case .tooYoung: TooYoungView()
+                case .askAge: AgeConfirmationView(confirmed: { ageCheck.confirmation = $0 }, declined: decline)
+                case .createAccount(let confirmation): CreatingAccount(confirmation: confirmation)
+                case .signIn(let confirmation): SignInMethodsView(confirmation: confirmation)
                 }
             }
         }
         .orbitSheetGround(screen: true)
         .navigationTitle(title)
         .toolbarTitleDisplayMode(.inline)
-        .onAppear { tooYoung = hosting.map { AgeDecline.isRecent(defaults: $0.defaults) } ?? false }
+        .onAppear { ageCheck.tooYoung = hosting.map { AgeDecline.isRecent(defaults: $0.defaults) } ?? false }
+        .onChange(of: hosting?.phase) { old, _ in
+            if case .signedIn = old { ageCheck.confirmation = nil }
+        }
         .task { await hosting?.refresh() }
     }
 
     private func decline() {
-        if let hosting { AgeDecline.record(defaults: hosting.defaults) }
-        tooYoung = true
+        ageCheck.tooYoung = true
+        Task { await hosting?.declineAge() }
     }
 }
 
-/// A decline is kept for a day, so going back does not simply offer the question again (the FTC's advice on age
-/// screens). Nothing about the person is kept with it.
-enum AgeDecline {
-    private static let key = "ImmersiaAgeDeclinedAt"
+/// What a Host's way in shows next: until there is an Account, nothing that reaches Clerk with a person's data comes
+/// before the age confirmation (V2-FR-03). The confirmation counts for one visit and one sign-in: it goes when an
+/// Account leaves this iPhone, so whoever signs in next is asked again.
+struct AgeCheck {
+    enum Step: Equatable {
+        case askAge, tooYoung, signedIn
+        case signIn(AgeConfirmationMethod)
+        case createAccount(AgeConfirmationMethod)
+    }
 
-    static func record(defaults: UserDefaults, now: Date = .now) { defaults.set(now, forKey: key) }
+    var confirmation: AgeConfirmationMethod?
+    var tooYoung = false
 
-    static func isRecent(defaults: UserDefaults, now: Date = .now) -> Bool {
-        guard let at = defaults.object(forKey: key) as? Date else { return false }
-        return now.timeIntervalSince(at) < 24 * 60 * 60
+    func step(for phase: HostingSession.Phase) -> Step {
+        if case .signedIn = phase { return .signedIn }
+        if tooYoung { return .tooYoung }
+        guard let confirmation else { return .askAge }
+        return phase == .needsAccount ? .createAccount(confirmation) : .signIn(confirmation)
     }
 }
 
-/// The age 13-or-over confirmation (V2-FR-03, open check OC-9). Where iOS says the person is in a region whose law
-/// requires an age check (iOS 26.2's `isEligibleForAgeFeatures`), Apple's Declared Age Range answers with a gate at 13.
+/// The age 16-or-over confirmation (V2-FR-03, open check OC-9). Where iOS says the person is in a region whose law
+/// requires an age check (iOS 26.2's `isEligibleForAgeFeatures`), Apple's Declared Age Range answers with a gate at 16.
 /// Everywhere else, or when the person does not share an age range, they give their birth month and year, which stay on
-/// the iPhone: a neutral question with no answer chosen for them, never an "I'm 13 or over" box.
+/// the iPhone: a neutral question with no answer chosen for them, never an "I'm 16 or over" box.
 struct AgeConfirmationView: View {
     let confirmed: (AgeConfirmationMethod) -> Void
     let declined: () -> Void
@@ -89,6 +94,12 @@ struct AgeConfirmationView: View {
     @State private var month: Int?
     @State private var yearText = ""
     @FocusState private var yearFocused: Bool
+    @Environment(\.dynamicTypeSize) private var textSize
+
+    /// Side by side, or one above the other at the accessibility sizes, where half a row would break a month's name.
+    private var fields: AnyLayout {
+        textSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
+    }
 
     /// The year typed, once it is four digits from 120 years ago to this year.
     private var year: Int? {
@@ -100,7 +111,7 @@ struct AgeConfirmationView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 Text("Hosting needs an Account").orbitFont(.title).accessibilityAddTraits(.isHeader)
-                Text("Only the Host signs in. Guests and personal Films never need an Account. Accounts are for people 13 or over.")
+                Text("Only the Host signs in. Guests and personal Films never need an Account. Accounts are for people 16 or over.")
                     .orbitFont(.body).foregroundStyle(Orbit.body).fixedSize(horizontal: false, vertical: true)
                 if askingApple {
                     ProgressView().frame(maxWidth: .infinity).padding(.top, 20)
@@ -118,7 +129,7 @@ struct AgeConfirmationView: View {
     private var birthMonthAndYear: some View {
         VStack(alignment: .leading, spacing: 16) {
             OrbitSectionLabel("When were you born?").padding(.leading, 4)
-            HStack(spacing: 12) {
+            fields {
                 Menu {
                     ForEach(1...12, id: \.self) { value in
                         Button(Calendar.current.monthSymbols[value - 1]) { month = value }
@@ -140,7 +151,7 @@ struct AgeConfirmationView: View {
                     .accessibilityLabel("Birth year")
                     .accessibilityIdentifier("birth-year")
             }
-            Text("Your birth month and year stay on this iPhone. Immersia keeps only that you confirmed you are 13 or over.")
+            Text("Your birth month and year stay on this iPhone. Immersia keeps only that you confirmed you are 16 or over.")
                 .orbitFont(.footnote).foregroundStyle(Orbit.label).fixedSize(horizontal: false, vertical: true)
             Button("Continue") {
                 yearFocused = false
@@ -190,13 +201,12 @@ struct AgeConfirmationView: View {
 
     private enum AppleAnswer: Sendable { case oldEnough, tooYoung, notShared }
 
-    /// Apple's Declared Age Range with a gate at 13, presented over `controller`.
+    /// Apple's Declared Age Range with a gate at `AgeGate.minimumAge`, presented over `controller`.
     private nonisolated static func askAppleForAgeRange(in controller: UIViewController) async -> AppleAnswer {
         do {
             switch try await AgeRangeService.shared.requestAgeRange(ageGates: AgeGate.minimumAge, in: controller) {
             case .sharing(let range):
-                guard let lower = range.lowerBound else { return .tooYoung }
-                return lower >= AgeGate.minimumAge ? .oldEnough : .tooYoung
+                return AgeGate.isOldEnough(sharedLowerBound: range.lowerBound) ? .oldEnough : .tooYoung
             case .declinedSharing:
                 return .notShared
             @unknown default:
@@ -230,21 +240,29 @@ private struct TooYoungView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        VStack(spacing: 20) {
-            Image(systemName: "person.crop.circle.badge.xmark").font(.system(size: 34, weight: .light))
-                .frame(width: 96, height: 96).background(Orbit.surface, in: Circle())
-                .accessibilityHidden(true)
-            Text("You can't sign in yet").orbitFont(.title).multilineTextAlignment(.center).accessibilityAddTraits(.isHeader)
-            Text("Accounts are for people 13 or over. You can still join Group Films as a guest, and every personal Film works as before.")
-                .orbitFont(.body).foregroundStyle(Orbit.body).multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-            Button("Back") { dismiss() }
-                .buttonStyle(OrbitPillStyle(kind: .white, minHeight: 56, fullWidth: true))
-                .accessibilityIdentifier("too-young-back")
+        // Centered where it fits, and scrolled where larger text makes it taller than the screen.
+        GeometryReader { screen in
+            ScrollView {
+                VStack(spacing: 20) {
+                    Image(systemName: "person.crop.circle.badge.xmark").font(.system(size: 34, weight: .light))
+                        .frame(width: 96, height: 96).background(Orbit.surface, in: Circle())
+                        .accessibilityHidden(true)
+                    Text("You can't sign in yet").orbitFont(.title).multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                    Text("Accounts are for people 16 or over. You can still join Group Films as a guest, and every personal Film works as before.")
+                        .orbitFont(.body).foregroundStyle(Orbit.body).multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button("Back") { dismiss() }
+                        .buttonStyle(OrbitPillStyle(kind: .white, minHeight: 56, fullWidth: true))
+                        .accessibilityIdentifier("too-young-back")
+                }
+                .foregroundStyle(.white)
+                .padding(.horizontal, 24)
+                .padding(.vertical, 16)
+                .frame(maxWidth: .infinity, minHeight: screen.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .foregroundStyle(.white)
-        .padding(.horizontal, 24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

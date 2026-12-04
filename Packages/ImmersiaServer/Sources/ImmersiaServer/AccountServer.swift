@@ -22,7 +22,7 @@ public enum AccountState: Equatable, Sendable {
     case signedIn(Account)
 }
 
-/// How the age 13-or-over confirmation was made (open check OC-9).
+/// How the age 16-or-over confirmation was made (open check OC-9).
 public enum AgeConfirmationMethod: String, Sendable {
     /// Apple's Declared Age Range, where iOS says the person's region requires it.
     case declaredAgeRange
@@ -59,7 +59,7 @@ public struct AccountServer: Sendable {
         }
     }
 
-    /// Creates the Account once the person has confirmed they are 13 or over. Safe to repeat.
+    /// Creates the Account once the person has confirmed they are 16 or over. Safe to repeat.
     public func createAccount(displayName: String, confirmedBy method: AgeConfirmationMethod) async throws(ServerError) {
         _ = try await functions.call(.mutation, "accounts:createAccount", [
             "displayName": .string(displayName), "ageConfirmed": true, "ageConfirmation": .string(method.rawValue),

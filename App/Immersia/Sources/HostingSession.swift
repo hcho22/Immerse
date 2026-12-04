@@ -105,7 +105,10 @@ final class HostingSession {
             return
         }
         do {
-            switch try await accounts.state() {
+            let state = try await accounts.state()
+            // Signed out while the server answered, as by an age decline: its answer is about a session that has gone.
+            guard signIn.hasSession else { return }
+            switch state {
             case .signedIn(let account): settle(.signedIn(displayName: account.displayName))
             case .noAccount: settle(.needsAccount)
             case .signedOut:
@@ -118,11 +121,12 @@ final class HostingSession {
         } catch {
             // Unreachable, or refused for a moment: nobody is signed out for it.
         }
+        await signOutIfDeclined()
     }
 
-    /// Creates the Account once the person signed in and confirmed age 13 or over (V2-FR-03).
+    /// Creates the Account once the person signed in and confirmed age 16 or over (V2-FR-03).
     func createAccount(confirmedBy method: AgeConfirmationMethod) async {
-        await run {
+        await runUnlessDeclined {
             let name = HostingSession.displayName(from: self.signIn.suggestedDisplayName)
             try await self.accounts.createAccount(displayName: name, confirmedBy: method)
             await self.refresh()
@@ -131,23 +135,23 @@ final class HostingSession {
 
     func signInWithApple(identityToken: String, givenName: String?, familyName: String?,
                          confirmedBy method: AgeConfirmationMethod) async {
-        await run {
+        await runUnlessDeclined {
             try await self.signIn.signInWithApple(identityToken: identityToken, givenName: givenName, familyName: familyName)
         }
         await finishSignIn(confirmedBy: method)
     }
 
     func signInWithGoogle(confirmedBy method: AgeConfirmationMethod) async {
-        await run { try await self.signIn.signInWithGoogle() }
+        await runUnlessDeclined { try await self.signIn.signInWithGoogle() }
         await finishSignIn(confirmedBy: method)
     }
 
     func sendEmailCode(to address: String) async -> Bool {
-        await run { try await self.signIn.sendEmailCode(to: address) }
+        await runUnlessDeclined { try await self.signIn.sendEmailCode(to: address) }
     }
 
     func verifyEmailCode(_ code: String, confirmedBy method: AgeConfirmationMethod) async {
-        await run { try await self.signIn.verifyEmailCode(code) }
+        await runUnlessDeclined { try await self.signIn.verifyEmailCode(code) }
         await finishSignIn(confirmedBy: method)
     }
 
@@ -159,6 +163,19 @@ final class HostingSession {
         }
         await refresh()
         if phase == .needsAccount { await createAccount(confirmedBy: method) }
+    }
+
+    /// The person said they are under `AgeGate.minimumAge`: they are left signed out (V2-FR-03), also out of a Clerk
+    /// session whose Account was never made, as when the server could not be reached after signing in.
+    func declineAge() async {
+        AgeDecline.record(defaults: defaults)
+        await refresh()
+    }
+
+    private func signOutIfDeclined() async {
+        guard AgeDecline.isRecent(defaults: defaults), signIn.hasSession, !isSignedIn else { return }
+        try? await signIn.signOut()
+        if !signIn.hasSession { settle(.signedOut) }
     }
 
     /// Signs out of Clerk and drops this installation's push token. Personal Films are untouched (V2-FR-02).
@@ -204,6 +221,15 @@ final class HostingSession {
         }
     }
 
+    @discardableResult
+    private func runUnlessDeclined(_ work: @escaping @MainActor () async throws -> Void) async -> Bool {
+        guard !AgeDecline.isRecent(defaults: defaults) else {
+            await refresh()
+            return false
+        }
+        return await run(work)
+    }
+
     /// A display name of 1 to 40 characters from what Clerk knows, or "Host".
     static func displayName(from suggestion: String?) -> String {
         let trimmed = (suggestion ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
@@ -220,6 +246,19 @@ final class HostingSession {
             if let signInError = error as? HostSignInError { return signInError.words }
             return "Sign-in did not finish. Try again."
         }
+    }
+}
+
+/// A decline is kept for a day, so going back does not simply offer the question again (the FTC's advice on age
+/// screens). Nothing about the person is kept with it.
+enum AgeDecline {
+    private static let key = "ImmersiaAgeDeclinedAt"
+
+    static func record(defaults: UserDefaults, now: Date = .now) { defaults.set(now, forKey: key) }
+
+    static func isRecent(defaults: UserDefaults, now: Date = .now) -> Bool {
+        guard let at = defaults.object(forKey: key) as? Date else { return false }
+        return now.timeIntervalSince(at) < 24 * 60 * 60
     }
 }
 
