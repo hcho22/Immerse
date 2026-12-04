@@ -137,7 +137,58 @@ final class HostingSessionTests: XCTestCase {
         XCTAssertEqual(session.phase, .signedOut)
         XCTAssertEqual(signIn.signOuts, 1)
         XCTAssertTrue(AgeDecline.isRecent(defaults: defaults))
-        XCTAssertTrue(server.calls.isEmpty, "No Account is made, and nothing is sent")
+        XCTAssertEqual(server.calls.map(\.path), ["accounts:me"], "No Account is made")
+    }
+
+    func testDecliningTheAgeAfterAnUnreachableServerSignsOut() async {
+        let server = ScriptedServer()
+        let signIn = StubSignIn(session: false)
+        let session = HostingSession(signIn: signIn, functions: server, defaults: defaults)
+        server.failEverything(with: .unreachable)
+        await session.signInWithGoogle(confirmedBy: .birthMonthAndYear)
+        XCTAssertTrue(signIn.hasSession)
+        XCTAssertEqual(session.phase, .signedOut)
+        await session.refresh()
+        XCTAssertEqual(signIn.signOuts, 0, "Nobody is signed out without an under-16 answer")
+        await session.declineAge()
+        XCTAssertFalse(signIn.hasSession)
+        XCTAssertEqual(session.phase, .signedOut)
+        XCTAssertEqual(signIn.signOuts, 1)
+    }
+
+    func testAFailedSignOutAfterADeclineIsTriedAgainWhenTheGateReopens() async {
+        let server = ScriptedServer()
+        let signIn = StubSignIn(session: true)
+        signIn.signOutFails = true
+        server.reply("accounts:me", ["state": "noAccount"])
+        let session = HostingSession(signIn: signIn, functions: server, defaults: defaults)
+        await session.declineAge()
+        XCTAssertTrue(signIn.hasSession)
+        await session.createAccount(confirmedBy: .birthMonthAndYear)
+        await session.signInWithGoogle(confirmedBy: .birthMonthAndYear)
+        let sent = await session.sendEmailCode(to: "a@example.com")
+        XCTAssertFalse(sent)
+        XCTAssertEqual(signIn.signIns, 0, "No sign-in goes on while the decline is recent")
+        XCTAssertFalse(server.calls.contains { $0.path == "accounts:createAccount" })
+        signIn.signOutFails = false
+        let relaunched = HostingSession(signIn: signIn, functions: server, defaults: defaults)
+        await relaunched.refresh()
+        XCTAssertFalse(signIn.hasSession)
+        XCTAssertEqual(relaunched.phase, .signedOut)
+    }
+
+    func testADeclineNeverSignsOutAnAccount() async {
+        let server = ScriptedServer()
+        let signIn = StubSignIn(session: true)
+        let session = HostingSession(signIn: signIn, functions: server, defaults: defaults)
+        XCTAssertEqual(session.phase, .needsAccount, "The iPhone does not know of the Account yet")
+        server.reply("accounts:me", ["state": "signedIn", "account": ["displayName": "Maya", "ageConfirmedAt": 1, "createdAt": 1]])
+        await session.declineAge()
+        XCTAssertEqual(session.phase, .signedIn(displayName: "Maya"))
+        server.failEverything(with: .unreachable)
+        await session.refresh()
+        XCTAssertEqual(session.phase, .signedIn(displayName: "Maya"))
+        XCTAssertEqual(signIn.signOuts, 0)
     }
 
     func testDecliningTheAgeSignedOutReachesNothing() async {
@@ -185,16 +236,22 @@ private final class StubSignIn: HostSignIn {
     var hasSession: Bool
     var sessionIsKnown = true
     var signOuts = 0
+    var signIns = 0
+    var signOutFails = false
     init(session: Bool) { hasSession = session }
     var suggestedDisplayName: String? { "Maya" }
     func sessionToken() async -> String? { hasSession ? "t" : nil }
     func signInWithApple(identityToken: String, givenName: String?, familyName: String?) async throws { hasSession = true }
     var endsWithoutSession = false
-    func signInWithGoogle() async throws { hasSession = !endsWithoutSession }
-    func sendEmailCode(to address: String) async throws {}
+    func signInWithGoogle() async throws {
+        signIns += 1
+        hasSession = !endsWithoutSession
+    }
+    func sendEmailCode(to address: String) async throws { signIns += 1 }
     func verifyEmailCode(_ code: String) async throws { hasSession = true }
     func signOut() async throws {
         signOuts += 1
+        if signOutFails { throw ServerError.unreachable }
         hasSession = false
     }
 }

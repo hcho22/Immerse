@@ -121,11 +121,12 @@ final class HostingSession {
         } catch {
             // Unreachable, or refused for a moment: nobody is signed out for it.
         }
+        await signOutIfDeclined()
     }
 
     /// Creates the Account once the person signed in and confirmed age 16 or over (V2-FR-03).
     func createAccount(confirmedBy method: AgeConfirmationMethod) async {
-        await run {
+        await runUnlessDeclined {
             let name = HostingSession.displayName(from: self.signIn.suggestedDisplayName)
             try await self.accounts.createAccount(displayName: name, confirmedBy: method)
             await self.refresh()
@@ -134,23 +135,23 @@ final class HostingSession {
 
     func signInWithApple(identityToken: String, givenName: String?, familyName: String?,
                          confirmedBy method: AgeConfirmationMethod) async {
-        await run {
+        await runUnlessDeclined {
             try await self.signIn.signInWithApple(identityToken: identityToken, givenName: givenName, familyName: familyName)
         }
         await finishSignIn(confirmedBy: method)
     }
 
     func signInWithGoogle(confirmedBy method: AgeConfirmationMethod) async {
-        await run { try await self.signIn.signInWithGoogle() }
+        await runUnlessDeclined { try await self.signIn.signInWithGoogle() }
         await finishSignIn(confirmedBy: method)
     }
 
     func sendEmailCode(to address: String) async -> Bool {
-        await run { try await self.signIn.sendEmailCode(to: address) }
+        await runUnlessDeclined { try await self.signIn.sendEmailCode(to: address) }
     }
 
     func verifyEmailCode(_ code: String, confirmedBy method: AgeConfirmationMethod) async {
-        await run { try await self.signIn.verifyEmailCode(code) }
+        await runUnlessDeclined { try await self.signIn.verifyEmailCode(code) }
         await finishSignIn(confirmedBy: method)
     }
 
@@ -168,7 +169,11 @@ final class HostingSession {
     /// session whose Account was never made, as when the server could not be reached after signing in.
     func declineAge() async {
         AgeDecline.record(defaults: defaults)
-        guard phase == .needsAccount else { return }
+        await refresh()
+    }
+
+    private func signOutIfDeclined() async {
+        guard AgeDecline.isRecent(defaults: defaults), signIn.hasSession, !isSignedIn else { return }
         try? await signIn.signOut()
         if !signIn.hasSession { settle(.signedOut) }
     }
@@ -214,6 +219,15 @@ final class HostingSession {
             problem = HostingSession.words(for: error)
             return false
         }
+    }
+
+    @discardableResult
+    private func runUnlessDeclined(_ work: @escaping @MainActor () async throws -> Void) async -> Bool {
+        guard !AgeDecline.isRecent(defaults: defaults) else {
+            await refresh()
+            return false
+        }
+        return await run(work)
     }
 
     /// A display name of 1 to 40 characters from what Clerk knows, or "Host".
