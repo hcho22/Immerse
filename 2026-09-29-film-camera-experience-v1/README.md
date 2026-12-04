@@ -7,7 +7,7 @@
 ## Start here
 
 1. Read the [detailed PRD, version 2.1](2026-10-06-film-camera-experience-v1-prd-version-2.0.md) for the product scope, users, user stories, user journeys, Camera catalog, rules, acceptance criteria, state model, proposed engineering modules, and unresolved decisions. Group and Account requirements are preserved in its "Deferred to v2" section 8. Version 1.5 stays unchanged in [its own file](2026-09-29-film-camera-experience-v1-prd.md) as history; PRD 2.0 supersedes it. Then read the [PRD amendment of 2026-10-26](2026-10-26-film-camera-experience-v1-prd-phone-feedback.md), which amends PRD 2.1 with the captain's decisions of that day as FR-22 to FR-35 and a dated, proposed task list; where the two differ, the amendment applies. Then read the [PRD amendment of 2026-10-29](2026-10-29-film-camera-experience-v1-prd-phone-feedback.md), which amends both with the captain's decisions of that day as FR-36 to FR-41 and the dated tasks of the three changes building them; where it differs from either, it applies. "Version 2.1" is the version of this document set, and "v2" still means the later release with Groups and Accounts.
-   For v2, read the [v2 PRD, version 1.1](2026-11-22-film-camera-experience-v2-prd.md) (2026-11-22): Group Films as photo events modeled on the Once app, sign-in for Hosts and the backend, as the captain settled them on 2026-11-21 and 2026-11-22, with his answers to version 1.0's open questions.
+   For v2, read the [v2 PRD](2026-11-22-film-camera-experience-v2-prd.md) (2026-11-22): Group Films as photo events modeled on the Once app, sign-in for Hosts and the backend, as the captain settled them on 2026-11-21 and 2026-11-22, with his answers to version 1.0's open questions.
    It overtakes PRD 2.1 sections 8 and 8.13, which stay as the parked design, and nothing in it is built until the captain approves it.
    For the name, read the [rename PRD](2026-12-01-immersia-rename-prd.md) and [ADR 0035](adr/0035-the-product-is-named-immersia-and-every-identifier-takes-the-name-before-launch.md): on 2026-12-01 the captain renamed Immerse to Immersia, and older documents and evidence keep the old name.
 2. Use the [task tracker](2026-09-29-film-camera-experience-v1-task-tracker.md) to record implementation progress. Task IDs map to the PRD; completed discovery is separated from unfinished native work, and Group-only and Account-only tasks are listed under Deferred to v2.
@@ -81,7 +81,7 @@ Production implementation tasks remain unchecked. No final pricing, delivery cal
 ## Contents
 
 - Dated PRD (version 2.0, October 6, 2026), its amendments of 2026-10-26 and 2026-10-29, and the unchanged PRD version 1.5 beside it.
-- Dated v2 PRD (version 1.1, November 22, 2026; version 1.0 the same day): Group Films, Accounts and the backend, a draft for the captain's approval.
+- Dated v2 PRD (first dated November 22, 2026; its header states the current version): Group Films, Accounts and the backend, a draft for the captain's approval.
 - Dated task tracker (version 2.0).
 - Clause-level acceptance evidence: 74 personal FR records (the 72 earlier records plus two for PRD 2.0), all nine section 11 invariants, architecture early checks and launch gates; no new product decision.
 - Dated architecture baseline (version 1.1; version 1.0 was added in version 1.3).
