@@ -5,7 +5,7 @@ import { ConvexError } from "convex/values";
 export type RefusalCode =
   // No valid Clerk session (V2-FR-01).
   | "unauthenticated"
-  // A valid Clerk session with no Account yet: the app must confirm age 13 or over and create one (V2-FR-03).
+  // A valid Clerk session with no Account yet: the app must confirm age 16 or over and create one (V2-FR-03).
   | "noAccount"
   // The Account is being deleted, or its Clerk user is still being deleted after Delete Account (V2-FR-05).
   | "accountDeleted"

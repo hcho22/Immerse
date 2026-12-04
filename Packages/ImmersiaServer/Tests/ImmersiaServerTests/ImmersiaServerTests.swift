@@ -284,13 +284,42 @@ final class AgeGateTests: XCTestCase {
         calendar.date(from: DateComponents(year: year, month: month, day: day))!
     }
 
-    func testThirteenCountsFromTheMonthAfterTheThirteenthBirthdayMonth() {
+    func testSixteenCountsFromTheMonthAfterTheSixteenthBirthdayMonth() {
         let today = date(2026, 11, 23)
-        XCTAssertTrue(AgeGate.isOldEnough(birthYear: 2013, birthMonth: 10, on: today, calendar: calendar))
-        XCTAssertFalse(AgeGate.isOldEnough(birthYear: 2013, birthMonth: 11, on: today, calendar: calendar))
-        XCTAssertFalse(AgeGate.isOldEnough(birthYear: 2013, birthMonth: 12, on: today, calendar: calendar))
-        XCTAssertFalse(AgeGate.isOldEnough(birthYear: 2014, birthMonth: 1, on: today, calendar: calendar))
+        XCTAssertTrue(AgeGate.isOldEnough(birthYear: 2010, birthMonth: 10, on: today, calendar: calendar), "Just 16")
+        XCTAssertFalse(AgeGate.isOldEnough(birthYear: 2010, birthMonth: 11, on: today, calendar: calendar), "The birthday month")
+        XCTAssertFalse(AgeGate.isOldEnough(birthYear: 2010, birthMonth: 12, on: today, calendar: calendar), "15")
+        XCTAssertFalse(AgeGate.isOldEnough(birthYear: 2011, birthMonth: 1, on: today, calendar: calendar), "15")
+        XCTAssertFalse(AgeGate.isOldEnough(birthYear: 2013, birthMonth: 1, on: today, calendar: calendar), "13 is no longer enough")
+        XCTAssertFalse(AgeGate.isOldEnough(birthYear: 2026, birthMonth: 12, on: today, calendar: calendar), "Not yet born")
         XCTAssertTrue(AgeGate.isOldEnough(birthYear: 1970, birthMonth: 6, on: today, calendar: calendar))
+    }
+
+    func testTheLastDayOfTheBirthdayMonthIsFifteenAndTheNextDaySixteen() {
+        for (year, month, lastDay, nextYear, nextMonth) in [(2026, 11, 30, 2026, 12), (2026, 12, 31, 2027, 1), (2028, 2, 29, 2028, 3)] {
+            XCTAssertFalse(AgeGate.isOldEnough(birthYear: year - 16, birthMonth: month, on: date(year, month, lastDay), calendar: calendar))
+            XCTAssertTrue(AgeGate.isOldEnough(birthYear: year - 16, birthMonth: month, on: date(nextYear, nextMonth, 1), calendar: calendar))
+        }
+    }
+
+    func testSixteenYearsAreGregorianWhateverTheIPhonesCalendar() {
+        var buddhist = Calendar(identifier: .buddhist)
+        buddhist.timeZone = calendar.timeZone
+        XCTAssertTrue(AgeGate.isOldEnough(birthYear: 2553, birthMonth: 10, on: date(2026, 11, 23), calendar: buddhist))
+        XCTAssertFalse(AgeGate.isOldEnough(birthYear: 2553, birthMonth: 11, on: date(2026, 11, 23), calendar: buddhist))
+        // Sixteen lunar years are about fifteen and a half Gregorian ones.
+        var islamic = Calendar(identifier: .islamicUmmAlQura)
+        islamic.timeZone = calendar.timeZone
+        let today = date(2026, 11, 23)
+        let now = islamic.dateComponents([.year, .month], from: today)
+        XCTAssertFalse(AgeGate.isOldEnough(birthYear: now.year! - 16, birthMonth: 1, on: today, calendar: islamic))
+        XCTAssertTrue(AgeGate.isOldEnough(birthYear: now.year! - 17, birthMonth: 1, on: today, calendar: islamic))
+    }
+
+    func testApplesAgeRangeNeedsALowerBoundOfSixteen() {
+        XCTAssertEqual(AgeGate.minimumAge, 16)
+        for young in [nil, 0, 13, 15] as [Int?] { XCTAssertFalse(AgeGate.isOldEnough(sharedLowerBound: young)) }
+        for old in [16, 17, 18] { XCTAssertTrue(AgeGate.isOldEnough(sharedLowerBound: old)) }
     }
 
     func testAMonthOutsideTheYearIsRefused() {

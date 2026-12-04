@@ -16,7 +16,7 @@ Stage 1 is not proved until the checks in section V of [the manual validation pl
 | `convex/schema.ts` | The records of PRD section 8: Accounts, the guest identity and its tokens, Group Films and their Join Code verifiers, memberships, pictures with their viewing copies, reports, push tokens, and the Roll ledger and subscription link. |
 | `convex/auth.config.ts` | Clerk's sign-in, linked to Convex: Convex verifies each Clerk session token against the instance's issuer and the `convex` audience. |
 | `convex/lib/callers.ts` | Who is asking, resolved on the server for every public function: a verified Clerk session, or a guest token for one event. |
-| `convex/accounts.ts` | The Account: `me`, `createAccount` behind the age 13-or-over confirmation, `setDisplayName`. |
+| `convex/accounts.ts` | The Account: `me`, `createAccount` behind the age 16-or-over confirmation, `setDisplayName`. |
 | `convex/deletion.ts`, `convex/clerk.ts`, `convex/storageQueue.ts` | Delete Account: the server removes what section 8 says, in batches, deletes the Clerk user through Clerk's Backend API, and deletes the R2 objects. |
 | `convex/http.ts` | Clerk's `user.deleted` webhook, verified with Svix's signature. |
 | `convex/guests.ts` | The guest identity's secret exchanged for a short-lived token in one event (section 9.2). |

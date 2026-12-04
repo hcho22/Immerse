@@ -36,7 +36,7 @@ export const reportReasonValidator = v.union(
   v.literal("other"),
 );
 
-// How the age 13-or-over confirmation was made (open check OC-9): Apple's Declared Age Range, where iOS says the
+// How the age 16-or-over confirmation was made (open check OC-9): Apple's Declared Age Range, where iOS says the
 // person is in a region whose law requires it, or the person's own birth month and year, which the app checks and
 // never sends.
 export const ageConfirmationValidator = v.union(v.literal("declaredAgeRange"), v.literal("birthMonthAndYear"));
@@ -52,7 +52,7 @@ export const pictureState = v.union(
 );
 
 export default defineSchema({
-  // Clerk's user id, the confirmation of age 13 or over and when it was given, the display name the Host chose,
+  // Clerk's user id, the confirmation of age 16 or over and when it was given, the display name the Host chose,
   // the creation time. Clerk itself holds the sign-in method and the email, Apple or Google identity.
   accounts: defineTable({
     // Convex's `tokenIdentifier` for the Clerk session (issuer and subject), the key every request is matched by.

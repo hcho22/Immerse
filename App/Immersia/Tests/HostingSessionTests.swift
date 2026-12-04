@@ -114,6 +114,57 @@ final class HostingSessionTests: XCTestCase {
         XCTAssertTrue(server.calls.isEmpty, "No Account is made without a session")
     }
 
+    func testNothingThatReachesClerkComesBeforeTheAgeCheck() {
+        // Never asked: a guest signing in later, a person signing in again, and a Clerk session with no Account yet.
+        XCTAssertEqual(AgeCheck().step(for: .signedOut), .askAge)
+        XCTAssertEqual(AgeCheck().step(for: .needsAccount), .askAge)
+        for method in [AgeConfirmationMethod.birthMonthAndYear, .declaredAgeRange] {
+            XCTAssertEqual(AgeCheck(confirmation: method).step(for: .signedOut), .signIn(method))
+            XCTAssertEqual(AgeCheck(confirmation: method).step(for: .needsAccount), .createAccount(method))
+            // A decline wins over a confirmation, such as a late answer from Apple.
+            XCTAssertEqual(AgeCheck(confirmation: method, tooYoung: true).step(for: .signedOut), .tooYoung)
+            XCTAssertEqual(AgeCheck(confirmation: method, tooYoung: true).step(for: .needsAccount), .tooYoung)
+        }
+        XCTAssertEqual(AgeCheck().step(for: .signedIn(displayName: "Maya")), .signedIn)
+    }
+
+    func testDecliningTheAgeLeavesAClerkSessionWithNoAccountSignedOut() async {
+        let server = ScriptedServer()
+        let signIn = StubSignIn(session: true)
+        let session = HostingSession(signIn: signIn, functions: server, defaults: defaults)
+        XCTAssertEqual(session.phase, .needsAccount)
+        await session.declineAge()
+        XCTAssertEqual(session.phase, .signedOut)
+        XCTAssertEqual(signIn.signOuts, 1)
+        XCTAssertTrue(AgeDecline.isRecent(defaults: defaults))
+        XCTAssertTrue(server.calls.isEmpty, "No Account is made, and nothing is sent")
+    }
+
+    func testDecliningTheAgeSignedOutReachesNothing() async {
+        let server = ScriptedServer()
+        let signIn = StubSignIn(session: false)
+        let session = HostingSession(signIn: signIn, functions: server, defaults: defaults)
+        await session.declineAge()
+        XCTAssertEqual(session.phase, .signedOut)
+        XCTAssertEqual(signIn.signOuts, 0)
+        XCTAssertTrue(server.calls.isEmpty)
+    }
+
+    func testAnAnswerThatComesAfterADeclineSignsNobodyIn() async {
+        let server = ScriptedServer()
+        let signIn = StubSignIn(session: true)
+        let session = HostingSession(signIn: signIn, functions: server, defaults: defaults)
+        server.reply("accounts:me", ["state": "signedIn", "account": ["displayName": "Maya", "ageConfirmedAt": 1, "createdAt": 1]])
+        // The session ends while the server answers.
+        server.onCall("accounts:me") {
+            if Thread.isMainThread { MainActor.assumeIsolated { signIn.hasSession = false } }
+            else { DispatchQueue.main.sync { signIn.hasSession = false } }
+        }
+        await session.refresh()
+        XCTAssertEqual(session.phase, .needsAccount)
+        XCTAssertNil(defaults.string(forKey: "ImmersiaHostDisplayName"))
+    }
+
     func testAgeDeclinesLastADay() {
         let now = Date()
         XCTAssertFalse(AgeDecline.isRecent(defaults: defaults, now: now))

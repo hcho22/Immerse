@@ -77,7 +77,7 @@
 > The Instant's catalog entry, which read "a 1970s instant camera; a 10-Exposure pack of square pictures, each on a white card, with brilliant, warm, saturated color, soft detail, a slight print-to-print variation, and individual Exposure Development.", gained them, and a Relationships rule after the Disposable's says how the Instant's flash develops.
 >
 > **2026-11-22 note (the v2 PRD; ADRs 0025 to 0033).**
-> The captain settled the v2 plan, which the [v2 PRD](../2026-11-22-film-camera-experience-v2-prd.md) states and ADRs 0025 to 0033 record: Group Films are photo events modeled on the Once app, in which each guest takes one **Roll** of the Host's Camera; anyone 13 or over can host after signing in, paying once per event in Rolls; guests join by one lasting link or QR code in a no-install mini-app or the full app, give a name and need no Account; the reveal is automatic at the **End Time** or after a **Reveal Delay**; and pictures are developed on the phone that took them.
+> The captain settled the v2 plan, which the [v2 PRD](../2026-11-22-film-camera-experience-v2-prd.md) states and ADRs 0025 to 0033 record: Group Films are photo events modeled on the Once app, in which each guest takes one **Roll** of the Host's Camera; anyone 13 or over (16 or over since 2026-12-03) can host after signing in, paying once per event in Rolls; guests join by one lasting link or QR code in a no-install mini-app or the full app, give a name and need no Account; the reveal is automatic at the **End Time** or after a **Reveal Delay**; and pictures are developed on the phone that took them.
 > The v2 terms below were rewritten to match: **Group Film**, **Host**, **Join Code**, **Join Film**, **Join Confirmation**, **Guest Identity**, **Claim Guest Identity**, **Account**, **Delete Account**, **Subscription**, **Camera Lock**, **Contributor Attribution**, **Withdraw**, **Report Capture**, **Leave Film**, **Save Originals to Photos**, **Save Developed to Photos**, **Completed Film** and **Cancel Unused Trial**.
 > **Participant** became **Guest**, **Remove Participant** became **Remove Guest**, **Withdraw Unreleased Captures** became **Withdraw Before Reveal**, and **Release Notification** became **Reveal Notification**.
 > New terms: **Member**, **Event**, **Roll**, **Roll Balance**, **Free Rolls**, **Guest Name**, **Mini-app**, **Join Page**, **Pause Joining**, **Replace Join Code**, **End Time**, **Reveal Delay**, **End Early**, **Reveal**, **Sealed**, **Event Album**, **Web Album** and **Delete Event**.
@@ -270,7 +270,7 @@ The **Guest Name** kept with a **Group Film** picture and shown only in its deta
 _Avoid_: Watermark, burned-in credit, anonymous capture
 
 **Account**:
-A v2 persistent identity, signed in through Clerk with Apple, Google or email by a person 13 or over, that hosting a **Group Film** needs and a **Guest** may add to keep their place across phones; v1 has no Account or sign-in, and neither personal Films nor the Trial ever use one.
+A v2 persistent identity, signed in through Clerk with Apple, Google or email by a person 16 or over, that hosting a **Group Film** needs and a **Guest** may add to keep their place across phones; v1 has no Account or sign-in, and neither personal Films nor the Trial ever use one.
 _Avoid_: Guest Identity, Guest Name, role-specific account, sign-in for the Trial
 
 **Delete Account**:
@@ -326,7 +326,7 @@ The everyday word for a **Group Film** and the occasion it is made for; the two 
 _Avoid_: Separate event object, calendar event
 
 **Host**:
-The one signed-in person, 13 or over, who creates a **Group Film**, pays for its **Rolls**, and alone holds its hosting authority for its whole life, with no co-host or handover; the Host may shoot in it by taking one of its Rolls, like any **Guest**.
+The one signed-in person, 16 or over, who creates a **Group Film**, pays for its **Rolls**, and alone holds its hosting authority for its whole life, with no co-host or handover; the Host may shoot in it by taking one of its Rolls, like any **Guest**.
 _Avoid_: Owner, admin, organizer, co-host
 
 **Guest**:
@@ -577,7 +577,7 @@ _Avoid_: Draft, incomplete album
 - Discard creates a **Discarded Frame** in the developed Film while permanently removing the underlying private media.
 - **Group Films (v2).** The rules below state the v2 PRD of 2026-11-22; the parked Group rules they replace are kept verbatim in the section "Superseded by the v2 PRD - the parked Group design".
 - A **Group Film** has exactly one **Host**, the **Account** that created it, for its whole life, with no co-host, handover or replacement, even after the Host deletes their Account.
-- Only hosting needs an **Account**; joining, shooting, saving and every personal Film action never ask anyone to sign in, and an Account is for people 13 or over.
+- Only hosting needs an **Account**; joining, shooting, saving and every personal Film action never ask anyone to sign in, and an Account is for people 16 or over.
 - Hosting needs no **Subscription**; the Host pays for the event's **Rolls** from their **Roll Balance**.
 - **Free Rolls** are given once ever per **Account**, both the small amount for everyone and a Subscription's larger amount; Subscription Rolls already credited stay if the Subscription lapses.
 - Start a Film offers Personal or Group, with Personal selected by default.

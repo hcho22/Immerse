@@ -44,7 +44,7 @@ export const me = query({
   },
 });
 
-// Creates the signed-in person's Account after they confirmed they are 13 or over (V2-FR-03). The age is never
+// Creates the signed-in person's Account after they confirmed they are 16 or over (V2-FR-03). The age is never
 // sent: only that it was confirmed, and how. Repeating it returns the same Account and changes nothing, so an app
 // that lost the reply can send it again (V2-FR-81).
 export const createAccount = mutation({

@@ -88,7 +88,7 @@ It needs identifiers of its own, which only the account's owner can create; noth
 8. Copy the **publishable key** (`pk_test_...` or `pk_live_...`), which the app needs as `IMMERSIA_CLERK_PUBLISHABLE_KEY`, and the **secret key** (`sk_...`), which is `CLERK_SECRET_KEY`.
    The secret key lets the server delete Clerk users during Delete Account; keep it only in the Convex environment.
 9. Under Webhooks, add the endpoint `https://<name>.convex.site/clerk/webhook`, subscribed to `user.deleted` alone, and copy its signing secret (`whsec_...`), which is `CLERK_WEBHOOK_SECRET`.
-10. Write the privacy policy's and the App Store age rating's 13-or-over rule before App Review (V2-FR-03); Clerk itself does not ask for an age.
+10. Write the privacy policy's and the App Store age rating's 16-or-over rule before App Review (V2-FR-03); Clerk itself does not ask for an age, and [its terms](https://clerk.com/legal/standard-terms) bar an end user under 16 without verifiable parental consent.
 
 ## 4. Cloudflare: the private R2 bucket
 

@@ -105,7 +105,10 @@ final class HostingSession {
             return
         }
         do {
-            switch try await accounts.state() {
+            let state = try await accounts.state()
+            // Signed out while the server answered, as by an age decline: its answer is about a session that has gone.
+            guard signIn.hasSession else { return }
+            switch state {
             case .signedIn(let account): settle(.signedIn(displayName: account.displayName))
             case .noAccount: settle(.needsAccount)
             case .signedOut:
@@ -120,7 +123,7 @@ final class HostingSession {
         }
     }
 
-    /// Creates the Account once the person signed in and confirmed age 13 or over (V2-FR-03).
+    /// Creates the Account once the person signed in and confirmed age 16 or over (V2-FR-03).
     func createAccount(confirmedBy method: AgeConfirmationMethod) async {
         await run {
             let name = HostingSession.displayName(from: self.signIn.suggestedDisplayName)
@@ -159,6 +162,15 @@ final class HostingSession {
         }
         await refresh()
         if phase == .needsAccount { await createAccount(confirmedBy: method) }
+    }
+
+    /// The person said they are under `AgeGate.minimumAge`: they are left signed out (V2-FR-03), also out of a Clerk
+    /// session whose Account was never made, as when the server could not be reached after signing in.
+    func declineAge() async {
+        AgeDecline.record(defaults: defaults)
+        guard phase == .needsAccount else { return }
+        try? await signIn.signOut()
+        if !signIn.hasSession { settle(.signedOut) }
     }
 
     /// Signs out of Clerk and drops this installation's push token. Personal Films are untouched (V2-FR-02).

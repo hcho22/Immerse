@@ -1,6 +1,6 @@
 # Film Camera Experience - v2 Product Requirements Document: Group Films, Accounts and the backend
 
-**Document date:** November 22, 2026 · **Version:** 1.2 (version 1.1 with the captain's answer to OQ-12, the last open question) · **Release:** v2\
+**Document date:** November 22, 2026 · **Version:** 1.3 (version 1.2 with the age for Accounts raised from 13 to 16 on December 3, 2026) · **Release:** v2\
 **Platform:** iOS 26, iPhone only, for shooting; a web join page and a view-only web album for viewing\
 **Status:** Planning document; nothing in it is built until the captain approves it.\
 **Scope:** photo events modeled on the Once app, sign-in for Hosts, and the backend those need.\
@@ -13,6 +13,7 @@ This PRD states the v2 plan the captain settled question by question on 2026-11-
 It starts from the parked v2 design in PRD 2.1 section 8, challenges each rule against Once, and keeps a parked rule only where the plan does not overturn it.
 Version 1.1 adds the captain's answers, given on 2026-11-22 after he read version 1.0, to its open questions: section 1's last rows list them, the requirements state them as decided, and section 16 records each answer.
 Version 1.2 adds his answer of 2026-11-23 to OQ-12, the one question version 1.1 left open: reports go to a configurable support address, and Immerse's operator answers support within 48 hours.
+Version 1.3 states his decision of 2026-12-03 ("immersia - make accounts 16+"): hosting and signing in require age 16 or over, where versions 1.0 to 1.2 said 13 or over (V2-FR-03).
 No open question remains.
 "v2" here is the product release after v1, with Group Films and Accounts.
 "Version 1.0" is the version of this document.
@@ -55,7 +56,7 @@ Section 2 onward is the detail.
 | Scope | A new, separate v2 PRD, with the glossary and decision records updated in the same change; nothing built until approval. | Header, Document guide |
 | People | Anyone can host. Only the Host signs in, with Apple, Google or email through Clerk. Guests give a name and may sign in later. | V2-FR-01, V2-FR-02, V2-FR-04, V2-FR-21 |
 | People | Exactly one Host per event. No co-host and no handover. | V2-FR-11 |
-| People | Hosting and signing in require age 13 or over. | V2-FR-03 |
+| People | Hosting and signing in require age 16 or over. | V2-FR-03 |
 | People | Personal Films stay sign-in free. The Trial stays one personal Film per iPhone, and joining an event never uses it. | V2-FR-02, V2-FR-07 |
 | People | Each picture carries the guest's chosen name, shown only in its details and never printed on the image. A guest who loses or replaces their phone without having signed in loses their place, with no recovery. | V2-FR-22, V2-FR-46, V2-FR-04 |
 | Joining | Guests join by QR code or link into a no-install mini-app (App Clip), or the full app when installed. No shooting in a browser. | V2-FR-15, V2-FR-19, V2-FR-20 |
@@ -163,7 +164,7 @@ Immerse's v2 is not a copy of Once: it keeps Immerse's own Cameras, Developed Tr
 
 | Role | Who | Needs an Account | Device |
 | --- | --- | --- | --- |
-| **Host** | The one person who creates a Group Film, sets it up, pays for its rolls and moderates it. Anyone 13 or over can host. | Yes, through Clerk: Apple, Google or email. | iPhone with the full app. |
+| **Host** | The one person who creates a Group Film, sets it up, pays for its rolls and moderates it. Anyone 16 or over can host. | Yes, through Clerk: Apple, Google or email. | iPhone with the full app. |
 | **Guest in the mini-app** | Someone who joins by scanning the QR code or tapping the link without the app installed. | No. May sign in later, in the full app. | iPhone on iOS 26, through the App Clip. |
 | **Guest in the full app** | Someone who joins with Immerse installed, or who installs it after joining in the mini-app. | No. May sign in to keep their place across phones. | iPhone on iOS 26. |
 | **Web-album viewer** | Anyone with the event's link once the Host has switched the web album on: Android guests, people who did not shoot, guests on a computer. | No. | Any current web browser. |
@@ -203,7 +204,7 @@ Each journey cites the requirements it relies on.
 #### Journey H - A Host runs a wedding's Group Film
 
 1. Maya opens Immerse, taps Start a Film and chooses **Group Film**.
-   The app asks her to sign in; she chooses Sign in with Apple and confirms she is 13 or over (V2-FR-01, V2-FR-03).
+   The app asks her to sign in; she chooses Sign in with Apple and confirms she is 16 or over (V2-FR-01, V2-FR-03).
 2. She names it "Ana & Leo", picks the Disposable, sets the End Time to midnight on the wedding day and the Reveal Delay to the next morning, 10 hours later (V2-FR-10, V2-FR-12).
 3. She sets the event's rolls to 60.
    Her balance holds her free rolls and none bought, so the app offers to buy the rest through Apple's in-app purchase; she buys them and confirms (V2-FR-25, V2-FR-60).
@@ -298,18 +299,19 @@ Acceptance criteria:
 - With the network off, every personal Film action works as in v1.
 - Signing out or deleting an Account leaves every personal Film on the iPhone unchanged.
 
-#### V2-FR-03 - Hosting and signing in require age 13 or over
+#### V2-FR-03 - Hosting and signing in require age 16 or over
 
-Signing in and hosting are only for people 13 or over.
-Before an Account is created the person confirms they are 13 or over; a person who says they are not is told they cannot sign in and is not signed up.
+Signing in and hosting are only for people 16 or over.
+Before an Account is created, and before anything about the person reaches Clerk, the person confirms they are 16 or over; a person who says they are not is told they cannot sign in and is not signed up.
+The age is 16 because [Clerk's terms](https://clerk.com/legal/standard-terms) bar storing personal information of an end user under 16 without evidence of verifiable parental consent, and Immersia has no parental consent step; versions 1.0 to 1.2 said 13 (decided by the captain on 2026-12-03).
 Joining as a guest without signing in does not ask for an age.
 How age is confirmed, whether by a statement or a system age signal, is open check OC-9.
 
 Acceptance criteria:
 
-- No Account can be created without the age confirmation.
+- No Account can be created, and no Clerk sign-in started, without the age confirmation, also by a guest who signs in later and by a person signing in again.
 - A person who declines is returned to where they started, signed out, and can still join events as a guest and use personal Films.
-- The App Store age rating and the privacy policy state the 13-or-over rule for Accounts.
+- The App Store age rating and the privacy policy state the 16-or-over rule for Accounts.
 
 #### V2-FR-04 - Guests may sign in later; an unsigned guest's place is bound to the phone
 
@@ -1261,7 +1263,7 @@ It never holds a personal Film, an original capture, a location, a contact list,
 
 | Record | Held | Kept until |
 | --- | --- | --- |
-| Account | Clerk's user id, the confirmation of age 13 or over and when it was given, the display name the Host chose, the creation time. Clerk itself holds the sign-in method and email or Apple or Google identity. | Delete Account. |
+| Account | Clerk's user id, the confirmation of age 16 or over and when it was given, the display name the Host chose, the creation time. Clerk itself holds the sign-in method and email or Apple or Google identity. | Delete Account. |
 | Roll balance and ledger | Each purchase credit, free credit, set-aside, return, refund and reversal, with Apple's transaction id. | Delete Account, except purchase records needed for accounting and refunds, which are kept without the person's name or user id for as long as the law requires. |
 | Subscription link | Apple's original transaction id for a confirmed subscription, linked to one Account. | Delete Account. |
 | Push token | The device token for the alert, per signed-in or joined installation of the full app. | Sign-out, Delete Account, removal, or the token's rejection by Apple. |
@@ -1410,7 +1412,7 @@ Apple's rules below were read on 2026-11-22 from the pages listed in section 17.
 - "If your app supports account creation, you must also offer account deletion within the app." (guideline 5.1.1(v)) - Delete Account is in the app (V2-FR-05).
 - "If your app doesn't include significant account-based features, let people use it without a login." (guideline 5.1.1(v)) - guests and personal Films never sign in (V2-FR-02).
 - Guideline 4.8: an app that uses a third-party login such as Google Sign-In to set up the primary account "must also offer as an equivalent option another login service" that limits data collection to name and email, lets people keep their email private, and does not collect app interactions for advertising without consent - Sign in with Apple is offered beside Google (V2-FR-01).
-- Accounts are for people 13 or over (V2-FR-03); the App Store age rating, the privacy policy and the sign-in screen say so, and how age is confirmed is open check OC-9.
+- Accounts are for people 16 or over (V2-FR-03); the App Store age rating, the privacy policy and the sign-in screen say so, and how age is confirmed is open check OC-9.
 
 ### 11.3 In-app purchase
 
@@ -1542,7 +1544,7 @@ None is settled by this document.
 | OC-6 | What the mini-app can save to Photos, since PhotoKit gives no functionality in an App Clip. | Test, in an App Clip on iOS 26, saving one picture through the share sheet and saving many; if it cannot, the mini-app sends the guest to the full app or the web album to save. | Stage 3. |
 | OC-7 | Whether a Convex action can send to Apple's push service, which needs HTTP/2 and token-based authentication. | Send a test alert from a Convex action in stage 1; if it cannot, add the smallest relay that can, on Cloudflare. | Stage 2. |
 | OC-8 | How a Host stays signed in for an event of 7 days plus a 24-hour delay, when Clerk's free plan fixes sessions at 7 days. | Test the Clerk iOS SDK's session refresh over eight days without opening the app; if the session ends, use Clerk Pro's custom session lifetime. | Stage 1 ends. |
-| OC-9 | How age 13 or over is confirmed: the person's own statement, or a system age signal Apple offers on iOS 26. | Read Apple's current guidance and API for declared age on iOS 26, and choose the least intrusive way that App Review accepts. | Stage 1 ends. |
+| OC-9 | How age 16 or over (13 when this check was read) is confirmed: the person's own statement, or a system age signal Apple offers on iOS 26. | Read Apple's current guidance and API for declared age on iOS 26, and choose the least intrusive way that App Review accepts. | Stage 1 ends. |
 | OC-10 | How long iOS keeps an App Clip's data when it is not used, and whether pictures waiting in it survive until the guest returns. | Read Apple's current documentation and test on iOS 26 over days; use the result in the mini-app's warnings. | Stage 3. |
 
 ## 16. Open questions and readings
@@ -1615,6 +1617,7 @@ Vendor and Apple pages, read on 2026-11-22:
 - Apple, choosing the right functionality for your App Clip (size limits, unavailable frameworks, background limits, in-app purchases): https://developer.apple.com/documentation/appclip/choosing-the-right-functionality-for-your-app-clip
 - Apple, enabling notifications in App Clips: https://developer.apple.com/documentation/appclip/enabling-notifications-in-app-clips
 - Apple, creating an App Clip with Xcode (measuring its size): https://developer.apple.com/documentation/appclip/creating-an-app-clip-with-xcode
+- Clerk, standard terms, on end users under 16: https://clerk.com/legal/standard-terms
 - Apple, App Store Review Guidelines (1.2, 2.5.16, 3.1.1, 4.8, 5.1.1(v)): https://developer.apple.com/app-store/review/guidelines/
 - Apple, App Store Server Notifications types (REFUND, REFUND_REVERSED): https://developer.apple.com/documentation/appstoreservernotifications/notificationtype
 - Apple, StoreKit purchase option app account token: https://developer.apple.com/documentation/storekit/product/purchaseoption/appaccounttoken(_:)
